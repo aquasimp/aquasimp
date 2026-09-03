@@ -3,160 +3,175 @@
 # Anurag Anand
 
 <p align="center">
-  <img src="assets/vanish-title.svg" alt="Anurag Anand — Roles" width="540" />
+  <img src="assets/vanish-title.svg" alt="Anurag Anand — Roles" width="520" />
 </p>
 
+### *Build. Break. Fix.*
+
 <p align="center">
-  <strong>Building autonomous incident intelligence, static analysis tooling, and full-stack AI systems.</strong>
+  I build systems that combine machine learning, systems engineering, and intelligent developer tooling — from causal incident investigation to static AST analysis and secure full-stack architectures.
 </p>
 
 <p align="center">
   <a href="https://github.com/aquasimp">
     <img src="https://img.shields.io/badge/GitHub-aquasimp-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
   </a>
-  <img src="https://img.shields.io/badge/Focus-Systems%20%7C%20AI%20Engineering-0ea5e9?style=flat-square" alt="Focus" />
-  <img src="https://img.shields.io/badge/Stack-Python%20%7C%20TypeScript%20%7C%20Next.js-8b5cf6?style=flat-square" alt="Stack" />
+  <img src="https://img.shields.io/badge/Focus-AI%20%26%20Systems%20Engineering-0ea5e9?style=flat-square" alt="Focus" />
+  <img src="https://img.shields.io/badge/Stack-Python%20%7C%20TypeScript%20%7C%20FastAPI%20%7C%20Next.js-8b5cf6?style=flat-square" alt="Stack" />
 </p>
 
 ---
 
 </div>
 
-## 📌 About Me
-
-I am a software and systems engineer building production-grade full-stack applications, developer tooling, and causal incident intelligence platforms. My work focuses on causal queueing simulation, statistical anomaly detection, static AST dependency analysis, and secure real-time web architectures.
-
-- 🔭 **Currently Engineering:** Causal microservice telemetry propagation, harmonic anomaly detection, and automated incident triage in [NEXUS AI](https://github.com/aquasimp/NexusAI).
-- 🧩 **Static Analysis:** Function-level dependency mapping and blast radius calculation for Python via [Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper).
-- 🔐 **Secure Platforms:** End-to-end encrypted campus communication and AI career analysis in [Qwack](https://github.com/aquasimp/quack).
-- 🌍 **Social Impact:** Data-driven volunteer allocation with Gemini AI and Firebase in [ImpactBridge](https://github.com/aquasimp/ImpactBridge).
-
----
-
-## 🚀 Featured Engineering Projects
+## 🚀 Flagship Project: NEXUS AI
 
 ### [NEXUS AI](https://github.com/aquasimp/NexusAI)
-> **Autonomous Incident Intelligence Platform over Causal Telemetry Simulation**
+> **Autonomous Incident Intelligence & Causal Remediation Platform**
 
-An incident triage and root-cause analysis system operating over a synthetic microservice mesh with realistic queueing physics.
+An autonomous Site Reliability Engineering (SRE) platform prototype that couples a closed-loop causal telemetry simulation engine with a multi-stage statistical and machine learning pipeline to detect distributed microservice failures, isolate root-cause services, diagnose faults, retrieve actionable runbooks, and safely execute human-approved remediation.
 
-* **Causal Queueing Simulator:** Simulates an 8-node microservice network with $M/M/k$ queueing dynamics, diurnal Poisson arrival traffic, caller retry amplification, and circuit breakers.
-* **Harmonic Anomaly Detection:** Real-time diurnal harmonic regression with dynamic residual thresholding, filtering out normal periodic traffic swings while catching genuine degradation.
-* **Root Cause Localization:** 35-dimensional feature extractor feeding Random Forest classifiers alongside deterministic rule engines to rank probable root-cause services.
-* **In-Memory Hybrid RAG:** BM25 lexical ranking combined with TruncatedSVD semantic search over an indexed runbook corpus for actionable mitigation procedures.
-* **Investigation Orchestrator:** 15-stage stateful agent workflow generating human-in-the-loop remediation proposals with closed-loop verification.
-* **Real-Time Command Center:** Next.js 16 dashboard with interactive SVG topology graphs and WebSocket telemetry feeds.
+```
+Causal Simulation ──► Anomaly Detection ──► Topological Localization ──► RCA Classification
+                                                                                │
+Incident Closed ◄── Recovery Verified ◄── Human Approval ◄── Runbook Retrieval ◄┘
+```
 
-`Python 3.11` · `FastAPI` · `Next.js 16` · `TypeScript` · `scikit-learn` · `NumPy` · `SciPy` · `SQLite` · `WebSockets`
+#### Measured Benchmark Results (108-Episode Evaluation)
+All results are scientifically evaluated across **12 seeds × 7 fault scenarios + 24 clean baseline episodes = 108 episodes** in a closed-loop queueing simulation environment:
 
----
+| Subsystem | Metric | Measured Value | Methodology / Notes |
+| :--- | :--- | :--- | :--- |
+| **Detection Engine** | Precision | **1.0000** | Zero false alarms across 24 clean baseline episodes |
+| | Recall | **0.7143** | 95% Wilson CI: `[0.6100, 0.7999]` (60/84 incident episodes detected) |
+| | F1 Score | **0.8333** | Fourier harmonic baselines ($H=3$) + AR(1) whitening + Mahalanobis/IF |
+| **Fault Localization** | Top-1 Accuracy | **71.67%** | 95% CI: `[59.23%, 81.49%]` (Two-sided CUSUM + topological blame graph) |
+| | Top-3 Accuracy | **88.33%** | 53 of 60 detected root-cause services in top 3 |
+| **Root Cause Analysis**| Learned Model Accuracy | **95.00%** | Seed-grouped 4-fold cross-validation (`GroupKFold(n_splits=4)`) |
+| | Macro F1 | **0.9500** | Balanced across all 7 fault classes (Rule baseline: 53.33%) |
+| **Runbook Retrieval** | Recall@3 | **0.6000** | Pure-Python BM25 + TruncatedSVD with Reciprocal Rank Fusion |
+| | MRR (Mean Reciprocal Rank) | **0.7653** | Indexed over 10 Markdown runbooks / 40 actionable chunks |
+| **End-to-End System** | Joint Success Rate | **32.14%** | Strict end-to-end resolution (Detection ∧ Loc ∧ RCA ∧ RAG ∧ Recovery) |
+| **Code Quality** | Test & CI Status | **25/25 Passing** | Pytest passed · TypeScript typecheck clean · GitHub Actions green |
 
-### [Qwack](https://github.com/aquasimp/quack) &nbsp; [![Live Demo](https://img.shields.io/badge/Live_Demo-quack--aquasimp.vercel.app-0070f3?style=flat-square&logo=vercel&logoColor=white)](https://quack-aquasimp.vercel.app)
-> **AI-Powered Campus Communication & Career Intelligence Platform**
-
-A campus collaboration ecosystem with end-to-end encryption and AI-assisted career tooling.
-
-* **End-to-End Encryption:** Client-side ECDH key exchange combined with AES-256-GCM authenticated encryption via the Web Crypto API.
-* **Hierarchical Communication:** Structured channel organization (Academics, Placements, Sports, Hostels) with real-time Socket.io messaging.
-* **AI Career Intelligence:** Google Gemini integration for automated resume parsing, readiness scoring, and natural-language candidate search for campus recruiters.
-
-`Next.js 16` · `React 19` · `TypeScript 5` · `MongoDB` · `Mongoose` · `Socket.io` · `Google Gemini API` · `Web Crypto API`
-
----
-
-### [Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper)
-> **Local Function-Level Static Analysis for Python Codebases**
-
-A developer tool that computes the downstream impact of code changes before modifying a function.
-
-* **AST Call Graph Extraction:** Inspects Python Abstract Syntax Trees locally to identify direct callers and transitive dependents across the full call hierarchy.
-* **Impact & Confidence Scoring:** Analyzes test coverage gaps and call depth to output a deterministic risk assessment score for safe refactoring.
-
-`Python 3` · `AST Static Analysis` · `Call Graph Algorithms`
+*Note: Evaluated in a closed-loop simulated microservice environment; not claimed as multi-tenant production performance.*
 
 ---
 
-### [ImpactBridge](https://github.com/aquasimp/ImpactBridge)
-> **Data-Driven Volunteer Coordination for Social Impact (Google Solution Challenge 2026)**
+## ⚡ Technical Highlights
 
-A humanitarian logistics platform translating unstructured field reports into rapid disaster relief coordination.
+What makes the systems engineering in my work technically rigorous:
 
-* **Multimodal Need Extraction:** Gemini 2.0 Flash parses unstructured surveys and incident text into geocoded, categorized assistance requests with dynamic urgency scores.
-* **Smart Matching:** Proximity and skill-matching algorithms paired with an interactive canvas map and real-time Firebase Firestore synchronization.
-
-`JavaScript (ES6+)` · `Google Gemini 2.0 Flash` · `Firebase Firestore & Auth` · `Google Maps Platform` · `Chart.js`
+* **Causal Simulation over Replay**: Built an $M/M/1$ queueing network simulating 9 services across 4 architectural tiers with diurnal Poisson traffic, worker pool saturation, and cascading retry storms — interventions causally change future states rather than replaying static CSVs.
+* **Statistics Before Neural Models**: Uses classical signal processing (Fourier harmonic regression for diurnal seasonality, lag-1 AR(1) whitening of autocorrelated residuals, Ledoit-Wolf covariance shrinkage) to detect and localize anomalies in sub-millisecond compute time.
+* **Leakage-Safe ML Evaluation**: RCA classification uses 35 class-agnostic, service-anonymized features evaluated strictly with `GroupKFold(4)` grouped by simulation random seed, ensuring zero fold contamination.
+* **Deterministic Hybrid Retrieval**: Pure-Python BM25 exact term matching fused with TruncatedSVD latent semantic analysis via Reciprocal Rank Fusion (RRF) over structured playbooks — zero external vector DB dependencies and zero hallucination.
+* **Approval-Gated Autonomous Actuation**: High-risk actions on Tier-0/1 services require an explicit operator approval barrier (`asyncio.Event`), followed by automated post-mitigation detector verification.
 
 ---
 
-## 🛠️ Technical Stack
+## 🛠️ Selected Engineering Projects
 
 <table>
   <tr>
-    <td width="22%"><strong>Languages</strong></td>
-    <td>
-      <code>Python</code> &nbsp; 
-      <code>TypeScript</code> &nbsp; 
-      <code>JavaScript (ES6+)</code> &nbsp; 
-      <code>SQL</code> &nbsp; 
-      <code>HTML5</code> &nbsp; 
-      <code>CSS3</code>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/aquasimp/NexusAI">NEXUS AI</a></h3>
+      <p><strong>Autonomous Incident Intelligence Platform</strong></p>
+      <p>Closed-loop SRE platform coupling causal telemetry simulation with multi-stage statistical anomaly detection, topological localization, and ML root cause analysis.</p>
+      <p><code>Python 3.11</code> · <code>FastAPI</code> · <code>Next.js 16</code> · <code>React 19</code> · <code>scikit-learn</code> · <code>TypeScript</code> · <code>Tailwind v4</code></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/aquasimp/blast-radius-mapper">Blast Radius Mapper</a></h3>
+      <p><strong>Local Static Analysis Tooling</strong></p>
+      <p>Function-level static analysis for Python codebases that extracts AST call graphs to compute direct callers, transitive dependents, and refactoring risk scores.</p>
+      <p><code>Python 3</code> · <code>AST Static Analysis</code> · <code>Call Graph Traversal</code> · <code>CLI Tooling</code></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3><a href="https://github.com/aquasimp/quack">Qwack</a></h3>
+      <p><strong>Secure Campus Communication Platform</strong></p>
+      <p>Campus collaboration ecosystem featuring client-side ECDH + AES-256-GCM end-to-end encryption, real-time channels, and Gemini AI career readiness scoring.</p>
+      <p><code>Next.js 16</code> · <code>TypeScript</code> · <code>MongoDB</code> · <code>Socket.io</code> · <code>Web Crypto API</code> · <code>Gemini API</code></p>
     </td>
   </tr>
   <tr>
-    <td><strong>Frameworks &amp; Web</strong></td>
-    <td>
-      <code>Next.js 16 (App Router)</code> &nbsp; 
-      <code>React 19</code> &nbsp; 
-      <code>FastAPI</code> &nbsp; 
-      <code>Node.js</code> &nbsp; 
-      <code>Express.js</code> &nbsp; 
-      <code>Tailwind CSS</code> &nbsp; 
-      <code>Framer Motion</code>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>AI, ML &amp; Systems</strong></td>
-    <td>
-      <code>scikit-learn</code> &nbsp; 
-      <code>NumPy</code> &nbsp; 
-      <code>SciPy</code> &nbsp; 
-      <code>Google Gemini API</code> &nbsp; 
-      <code>Hybrid RAG (BM25 + SVD)</code> &nbsp; 
-      <code>AST Static Analysis</code> &nbsp; 
-      <code>Harmonic Anomaly Detection</code>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Databases &amp; State</strong></td>
-    <td>
-      <code>MongoDB (Mongoose)</code> &nbsp; 
-      <code>PostgreSQL</code> &nbsp; 
-      <code>SQLite</code> &nbsp; 
-      <code>Firebase Firestore</code>
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Tools &amp; Protocols</strong></td>
-    <td>
-      <code>Docker &amp; Compose</code> &nbsp; 
-      <code>Git &amp; GitHub Actions</code> &nbsp; 
-      <code>WebSockets</code> &nbsp; 
-      <code>Web Crypto API (ECDH, AES-256)</code> &nbsp; 
-      <code>Pytest</code> &nbsp; 
-      <code>Vercel</code>
+    <td colspan="3" valign="top">
+      <h3><a href="https://github.com/aquasimp/ImpactBridge">ImpactBridge</a></h3>
+      <p><strong>Data-Driven Volunteer Coordination Platform · Google Solution Challenge 2026</strong></p>
+      <p>Humanitarian resource allocation platform translating unstructured field incident reports into geocoded assistance requests via Gemini 2.0 Flash and Firebase Firestore.</p>
+      <p><code>JavaScript (ES6+)</code> · <code>Google Gemini 2.0 Flash</code> · <code>Firebase Firestore</code> · <code>Google Maps Platform</code></p>
     </td>
   </tr>
 </table>
 
 ---
 
-## 📈 Activity & Repositories
+## 💻 Technical Stack
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=aquasimp&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0B0F17&title_color=38BDF8&text_color=94A3B8&icon_color=818CF8" alt="aquasimp GitHub Stats" height="155" />
-  &nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=aquasimp&layout=compact&theme=tokyonight&hide_border=true&bg_color=0B0F17&title_color=38BDF8&text_color=94A3B8" alt="Top Languages" height="155" />
-</div>
+<table>
+  <tr>
+    <td width="22%"><strong>Languages</strong></td>
+    <td>
+      <code>Python</code> &nbsp;
+      <code>TypeScript</code> &nbsp;
+      <code>JavaScript (ES6+)</code> &nbsp;
+      <code>SQL</code> &nbsp;
+      <code>HTML5</code> &nbsp;
+      <code>CSS3</code>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Frameworks &amp; Web</strong></td>
+    <td>
+      <code>Next.js 16 (App Router)</code> &nbsp;
+      <code>React 19</code> &nbsp;
+      <code>FastAPI</code> &nbsp;
+      <code>Node.js</code> &nbsp;
+      <code>Express.js</code> &nbsp;
+      <code>Tailwind CSS v4</code> &nbsp;
+      <code>Framer Motion</code>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>AI, ML &amp; Systems</strong></td>
+    <td>
+      <code>scikit-learn (LogisticRegression, IsolationForest, LedoitWolf, TruncatedSVD)</code> &nbsp;
+      <code>NumPy</code> &nbsp;
+      <code>SciPy</code> &nbsp;
+      <code>Google Gemini API</code> &nbsp;
+      <code>Hybrid RAG (BM25 + SVD)</code> &nbsp;
+      <code>AST Static Analysis</code> &nbsp;
+      <code>Signal Processing (Harmonic Regression, AR(1) Whitening)</code>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Databases &amp; State</strong></td>
+    <td>
+      <code>PostgreSQL</code> &nbsp;
+      <code>SQLite</code> &nbsp;
+      <code>MongoDB (Mongoose)</code> &nbsp;
+      <code>Firebase Firestore</code>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Tools &amp; Protocols</strong></td>
+    <td>
+      <code>Git &amp; GitHub Actions</code> &nbsp;
+      <code>Docker &amp; Compose</code> &nbsp;
+      <code>Server-Sent Events (SSE)</code> &nbsp;
+      <code>WebSockets</code> &nbsp;
+      <code>Web Crypto API (ECDH, AES-256-GCM)</code> &nbsp;
+      <code>Pytest</code>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🎯 Current Focus
+
+* Developing statistical anomaly detection and causal fault localization models for distributed systems.
+* Building local-first developer tooling and static AST analysis for code refactoring and dependency tracking.
+* Engineering resilient full-stack web applications with modern Next.js architectures and verified cryptographic primitives.
 
 ---
 
@@ -164,6 +179,6 @@ A humanitarian logistics platform translating unstructured field reports into ra
 
 <p align="left">
   <a href="https://github.com/aquasimp">
-    <img src="https://img.shields.io/badge/GitHub-aquasimp-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
+    <img src="https://img.shields.io/badge/GitHub-aquasimp-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Profile" />
   </a>
 </p>
