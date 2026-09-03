@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 64" width="100%" height="64" fill="none">
+  <defs>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#C084FC" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+  <style>
+    .role-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", sans-serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    
+    @keyframes cycle1 {
+      0% { opacity: 0; transform: translateY(6px); }
+      3.5% { opacity: 1; transform: translateY(0); }
+      26.5% { opacity: 1; transform: translateY(0); }
+      30% { opacity: 0; transform: translateY(-6px); }
+      30.1%, 100% { opacity: 0; transform: translateY(6px); }
+    }
+
+    @keyframes cycle2 {
+      0%, 33.3% { opacity: 0; transform: translateY(6px); }
+      36.8% { opacity: 1; transform: translateY(0); }
+      59.8% { opacity: 1; transform: translateY(0); }
+      63.3% { opacity: 0; transform: translateY(-6px); }
+      63.4%, 100% { opacity: 0; transform: translateY(6px); }
+    }
+
+    @keyframes cycle3 {
+      0%, 66.6% { opacity: 0; transform: translateY(6px); }
+      70.1% { opacity: 1; transform: translateY(0); }
+      93.1% { opacity: 1; transform: translateY(0); }
+      96.6% { opacity: 0; transform: translateY(-6px); }
+      96.7%, 100% { opacity: 0; transform: translateY(6px); }
+    }
+
+    .role-1 { animation: cycle1 9s cubic-bezier(0.25, 0.1, 0.25, 1) infinite; }
+    .role-2 { animation: cycle2 9s cubic-bezier(0.25, 0.1, 0.25, 1) infinite; }
+    .role-3 { animation: cycle3 9s cubic-bezier(0.25, 0.1, 0.25, 1) infinite; }
+  </style>
+
+  <!-- Grounded subtle backdrop badge -->
+  <rect x="235" y="11" width="380" height="42" rx="21" fill="#0B0F17" stroke="url(#borderGrad)" stroke-width="1.2" />
+  
+  <!-- Role 1 -->
+  <g class="role-1">
+    <text x="425" y="32" class="role-text" fill="url(#textGrad)">Full-Stack Developer</text>
+  </g>
+
+  <!-- Role 2 -->
+  <g class="role-2">
+    <text x="425" y="32" class="role-text" fill="url(#textGrad)">AI &amp; Systems Engineer</text>
+  </g>
+
+  <!-- Role 3 -->
+  <g class="role-3">
+    <text x="425" y="32" class="role-text" fill="url(#textGrad)">Software Engineer</text>
+  </g>
+</svg>
