@@ -140,25 +140,25 @@ Causal Simulation ──► Detection ──► Localization ──► RCA ─�
     </td>
     <td width="50%" valign="top">
       <h3>🧩 <a href="https://github.com/aquasimp/blast-radius-mapper">Blast Radius Mapper</a></h3>
-      <p><strong>Local Static Analysis Tooling</strong></p>
-      <p>Function-level static analysis for Python codebases that extracts AST call graphs to compute direct callers, transitive dependents, and refactoring risk scores.</p>
-      <p><code>Python 3</code> · <code>AST Static Analysis</code> · <code>Call Graph Traversal</code> · <code>CLI Tooling</code></p>
+      <p><strong>Local Static Analysis & Impact Mapping Tooling</strong></p>
+      <p>Function-level static analysis for Python codebases that extracts AST call graphs, computes C3 MRO diamond linearization, traces transitive dependents via O(V+E) reverse BFS, and generates 5-factor safety confidence scores.</p>
+      <p><code>Python 3.11</code> • <code>NetworkX</code> • <code>AST Static Analysis</code> • <code>C3 Linearization</code> • <code>Pytest (42 tests)</code> • <code>Sub-Second Benchmarks</code></p>
       <p><a href="https://github.com/aquasimp/blast-radius-mapper"><strong>View Repository →</strong></a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>⚡ <a href="https://github.com/aquasimp/quack">Qwack</a></h3>
-      <p><strong>Secure Campus Communication Platform</strong></p>
-      <p>Campus collaboration ecosystem featuring client-side ECDH + AES-256-GCM end-to-end encryption, real-time channels, and Gemini AI career readiness scoring.</p>
-      <p><code>Next.js 16</code> · <code>TypeScript</code> · <code>MongoDB</code> · <code>Socket.io</code> · <code>Web Crypto API</code> · <code>Gemini API</code></p>
+      <p><strong>Secure Campus Communication & Career Platform</strong></p>
+      <p>Campus collaboration ecosystem featuring client-side ECDH P-256 + AES-256-GCM end-to-end encryption, default-deny NoSQL query sanitization, token-bucket rate limiting, IDOR guards, and Gemini AI career scoring.</p>
+      <p><code>Next.js 16</code> • <code>TypeScript</code> • <code>MongoDB</code> • <code>Socket.io</code> • <code>Web Crypto API</code> • <code>Default-Deny Security (37 tests)</code></p>
       <p><a href="https://github.com/aquasimp/quack"><strong>View Repository →</strong></a></p>
     </td>
     <td width="50%" valign="top">
       <h3>🌍 <a href="https://github.com/aquasimp/ImpactBridge">ImpactBridge</a></h3>
-      <p><strong>Data-Driven Humanitarian Resource Coordination · Google Solution Challenge 2026</strong></p>
-      <p>Disaster relief platform translating unstructured incident reports into geocoded assistance requests via Gemini 2.0 Flash and Firebase Firestore.</p>
-      <p><code>JavaScript (ES6+)</code> · <code>Google Gemini 2.0 Flash</code> · <code>Firebase Firestore</code> · <code>Google Maps Platform</code></p>
+      <p><strong>Data-Driven Humanitarian Resource Coordination • Google Solution Challenge 2026</strong></p>
+      <p>Disaster relief platform translating unstructured incident reports into geocoded assistance requests with local fallback heuristics, XSS sanitization, accessible modal controls, and Playwright E2E test verification.</p>
+      <p><code>JavaScript (ES6+)</code> • <code>Google Gemini 2.0 Flash</code> • <code>Firebase Firestore</code> • <code>Playwright E2E Suite</code> • <code>Accessible UI</code></p>
       <p><a href="https://github.com/aquasimp/ImpactBridge"><strong>View Repository →</strong></a></p>
     </td>
   </tr>
