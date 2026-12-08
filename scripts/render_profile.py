@@ -1,288 +1,693 @@
-"""Rebuild the desktop and phone SVGs from the portrait and the recorded project data."""
+"""Generate responsive, accessible, animated GitHub profile SVGs for Anurag Anand (@aquasimp)."""
+
+from __future__ import annotations
 
 import base64
 from html import escape
+import math
 from pathlib import Path
 
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets" / "profile"
-PORTRAIT = "data:image/jpeg;base64," + base64.b64encode((ASSETS / "portrait.jpg").read_bytes()).decode()
-WHITE, MUTED, LINE = "#f4f7ff", "#bdcbe0", "#35455e"
-MINT, PEACH, BLUE, LILAC = "#86e5ce", "#ffab91", "#9dbdff", "#cfb5ff"
-FONT = "Segoe UI,Arial,sans-serif"
-MONO = "Consolas,Menlo,monospace"
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "assets" / "profile"
+PORTRAIT_PATH = ASSETS / "portrait-studio.webp"
 
+# Real decimetre elevations downsampled to 15x15 from DepthWizard v1.1.0
+# Philadelphia test tile prediction raster (test_PHL_4517_crop0_pred.tif).
+HEIGHTS = [
+    [1, 1, 1, 1, 1, 1, 6, 24, 8, 6, 12, 15, 24, 3, 1],
+    [1, 1, 1, 137, 142, 119, 65, 33, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 15, 193, 202, 193, 152, 110, 1, 26, 43, 10, 10, 1, 0],
+    [2, 1, 7, 75, 111, 169, 165, 105, 1, 41, 64, 50, 79, 63, 22],
+    [82, 91, 68, 10, 2, 156, 189, 105, 18, 38, 24, 51, 30, 34, 10],
+    [96, 113, 114, 31, 4, 185, 204, 95, 8, 26, 40, 45, 26, 69, 8],
+    [88, 98, 34, 3, 10, 201, 198, 68, 5, 32, 13, 17, 41, 68, 2],
+    [88, 93, 32, 27, 45, 208, 187, 27, 19, 73, 24, 27, 57, 64, 1],
+    [98, 74, 17, 12, 77, 207, 167, 8, 46, 72, 19, 10, 68, 58, 8],
+    [28, 7, 11, 5, 101, 183, 131, 2, 43, 62, 12, 42, 66, 38, 32],
+    [1, 0, 1, 2, 116, 166, 110, 1, 52, 70, 32, 46, 77, 29, 39],
+    [1, 2, 8, 9, 129, 146, 85, 5, 68, 65, 27, 60, 84, 14, 61],
+    [1, 7, 3, 16, 167, 153, 49, 7, 74, 58, 8, 43, 84, 3, 61],
+    [21, 1, 1, 38, 174, 161, 31, 27, 77, 59, 19, 52, 69, 5, 78],
+    [5, 1, 1, 57, 174, 160, 15, 27, 70, 43, 15, 13, 17, 13, 77],
+]
 
-def rect(x, y, w, h, fill, radius=0, stroke="none"):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}" stroke="{stroke}"/>'
+MILESTONES = [
+    ("2025", "Started B.Tech CSE (AI & ML)", ["GEC Jamui · Python, Java, and full-stack web systems."]),
+    ("2026", "India Innovates, New Delhi", ["Presented SurakshaAI R&D at Bharat Mandapam."]),
+    ("2026", "Chief Coordinator, TEJAS India", ["Led college hackathon ops, evaluation & registration."]),
+    ("Now", "Shipping applied AI systems", ["KaushalYuva (live), NEXUS AI, and DepthWizard 3D."]),
+]
 
+AXES = [
+    {
+        "label": "Languages",
+        "color": "#F2AD9F",
+        "mark": '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-3 16"/>',
+        "skills": ["Python", "TypeScript", "JavaScript (ES6+)", "Java", "SQL"],
+    },
+    {
+        "label": "ML & Data",
+        "color": "#ABC8F8",
+        "mark": (
+            '<path d="m5 16 7-10 7 10H5Z"/>'
+            '<g fill="#1B2637"><circle cx="5" cy="16" r="2.4"/><circle cx="12" cy="6" r="2.4"/><circle cx="19" cy="16" r="2.4"/></g>'
+        ),
+        "skills": ["PyTorch", "LightGBM", "scikit-learn", "statsmodels", "TreeSHAP", "PuLP", "Pandas", "NumPy"],
+    },
+    {
+        "label": "Web & Backend",
+        "color": "#8CD4BD",
+        "mark": '<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h2m-2 11h2"/>',
+        "skills": ["Next.js", "React", "FastAPI", "Node.js", "Spring Boot", "Tailwind CSS", "Three.js", "SSE / REST"],
+    },
+    {
+        "label": "Geo, Data & Ops",
+        "color": "#CEB4F0",
+        "mark": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-14 1v9"/>',
+        "skills": ["PostgreSQL", "SQLite", "MongoDB", "rasterio", "Docker", "GitHub Actions", "pytest", "Playwright"],
+    },
+]
 
-def path(d, stroke, width=1, fill="none", extra=""):
-    return f'<path d="{d}" stroke="{stroke}" stroke-width="{width}" fill="{fill}" stroke-linecap="round" stroke-linejoin="round" {extra}/>'
-
-
-def circle(x, y, radius, fill, stroke="none", width=1):
-    return f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{fill}" stroke="{stroke}" stroke-width="{width}"/>'
-
-
-def text(x, y, content, size, color=WHITE, weight=400, mono=False, align="start", spacing=0):
-    return (f'<text x="{x}" y="{y}" fill="{color}" font-family="{MONO if mono else FONT}" '
-            f'font-size="{size}" font-weight="{weight}" text-anchor="{align}" letter-spacing="{spacing}">'
-            f'{escape(content)}</text>')
-
-
-def group(x, y, body):
-    return f'<g transform="translate({x} {y})">{body}</g>'
-
-
-DEFS = """
-<linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
-  <stop stop-color="#202e49"/><stop offset=".48" stop-color="#141f33"/><stop offset="1" stop-color="#101925"/>
-</linearGradient>
-<linearGradient id="card" x2="0" y2="1"><stop stop-color="#283a54"/><stop offset="1" stop-color="#182535"/></linearGradient>
-<linearGradient id="ribbon"><stop stop-color="#4d6593"/><stop offset=".48" stop-color="#a6bde3"/><stop offset="1" stop-color="#506b9a"/></linearGradient>
-<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#819bbb" opacity=".18" stroke-width=".8"/></pattern>
-<style>
-  .swing {transform-origin:161px 3px;animation:swing 4.5s ease-in-out 2}
-  .satellite {transform-origin:center;transform-box:fill-box;animation:orbit 14s linear 1}
-  .signal {stroke-dasharray:4 110;animation:signal 3.3s linear 3}
-  @keyframes swing{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
-  @keyframes orbit{to{transform:rotate(360deg)}}
-  @keyframes signal{to{stroke-dashoffset:-114}}
-  @media(prefers-reduced-motion:reduce){.swing,.satellite,.signal{animation:none!important}}
-</style>
-"""
-
-
-def write(name, w, h, title, desc, body):
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-           f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">\n'
-           f'<title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc>\n'
-           f'<defs>{DEFS}</defs>\n{rect(1,1,w-2,h-2,"url(#bg)",16,LINE)}\n{body}\n</svg>\n')
-    (ASSETS / (name + ".svg")).write_text(svg, encoding="utf-8")
-
-
-def photo(x, y, w, h, radius, zoom=1.0):
-    """The crop and its centre are layout choices; the source photograph stays intact."""
-    photo_width = max(w, h * 630 / 605) * zoom
-    photo_height = photo_width * 605 / 630
-    left = x + w / 2 - photo_width * .52
-    top = min(y, max(y + h - photo_height, y + h / 2 - photo_height * .475))
-    return (f'<defs><clipPath id="photo"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}"/></clipPath></defs>'
-            f'<image x="{left:.2f}" y="{top:.2f}" width="{photo_width:.2f}" height="{photo_height:.2f}" '
-            f'xlink:href="{PORTRAIT}" clip-path="url(#photo)"/>')
-
-
-def barcode(x, y):
-    widths = [2, 1, 3, 1, 1, 4, 2, 1, 3, 2, 1, 2, 3, 1, 2]
-    bars = []
-    for i, width in enumerate(widths):
-        bars.append(rect(x, y, width, 13, [MINT, BLUE, WHITE][i % 3]))
-        x += width + 2
-    return "".join(bars)
-
-
-TIMELINE = [
-    ("2025", "Started at GEC Jamui", "Computer science, specialising in AI and ML."),
-    ("2026", "Presented SurakshaAI", "India Innovates, Bharat Mandapam, New Delhi."),
-    ("2026", "Coordinated TEJAS India", "Chief hackathon coordinator at my college."),
-    ("NOW", "Building applied ML projects", "Forecasts, incident diagnosis and satellite imagery."),
+AWARDS = [
+    ("Presenter", "India Innovates", "Bharat Mandapam, New Delhi", "#E99183", "#F2AB9E"),
+    ("Chief coordinator", "TEJAS India", "GEC Jamui · Judging & ops", "#AEC1F1", "#C2CFF2"),
+    ("Systems builder", "SIH 2026", "MSDE, ISRO/SAC & AICTE tracks", "#8CD4BD", "#9CE0CB"),
+    ("Participant", "IIT Bombay × AWS", "Techfest Campus to Cloud", "#CEB4F0", "#DBC7F5"),
 ]
 
 
-def journey():
-    card = (rect(50,99,225,290,"#0b111b",14) + rect(47,94,225,290,"url(#card)",14,"#658196")
-            + rect(47,94,225,41,MINT,13) + rect(47,116,225,17,MINT)
-            + text(60,121,"ENGINEERING PASS",13,"#142d31",700,True,spacing=1)
-            + text(256,121,"GEC",13,"#142d31",700,True,align="end")
-            + rect(61,145,197,145,"#121a28",7,"#60758b") + photo(63,147,193,141,6,1.18)
-            + text(62,321,"Anurag Anand",26,WHITE,700) + text(63,344,"Computer science · AI / ML",14,MUTED)
-            + path("M63 354H257",LINE) + text(63,374,"@aquasimp",13,MINT,600,True) + barcode(194,361))
-    collar = (path("M133 1L152 82H168L154 1","none",0,"url(#ribbon)")
-              + path("M187 1L168 82H152L166 1","none",0,"url(#ribbon)")
-              + path("M145 3L160 74M176 3L160 74","#d5e0f0",.8,extra='stroke-dasharray="3 4"')
-              + rect(150,75,20,24,"#b5cad3",6,"#d8e6e8") + rect(155,79,10,13,"#283550",3)
-              + rect(142,96,36,6,"#10252c",3))
-    left = (rect(14,14,299,398,"#17243a",12,LINE) + rect(15,15,297,396,"url(#grid)",12)
-            + '<g class="swing">' + card + collar + '</g>')
-    right = (text(345,48,"JAMUI, BIHAR  /  INDIA",12,MINT,650,True,spacing=1.7)
-             + text(342,100,"My engineering journey",39,WHITE,730,spacing=-1.1)
-             + path("M345 122H868",LINE) + path("M354 156V357","#687f9d",1.8))
-    for i,(year,title,sub) in enumerate(TIMELINE):
-        y = 160 + i * 66
-        right += (circle(354,y-4,5,MINT if i==3 else "#1b2637",MINT if i==3 else BLUE,2)
-                  + text(372,y,year,13,MINT if i==3 else BLUE,700,True)
-                  + text(432,y+2,title,21,WHITE,650) + text(432,y+25,sub,15,MUTED))
-    desc = "Anurag Anand’s engineering pass and timeline, from joining GEC Jamui in 2025 to SurakshaAI, TEJAS and applied ML."
-    write("journey",896,426,"Anurag Anand’s engineering journey",desc,left+right)
-
-    phone = (rect(13,13,364,150,"url(#card)",12,LINE) + rect(14,14,361,148,"url(#grid)",12)
-             + photo(24,24,104,127,8,1.65) + text(145,44,"ENGINEERING PASS",12,MINT,650,True,spacing=1)
-             + text(143,78,"Anurag Anand",28,WHITE,700) + text(145,102,"GEC Jamui  ·  AI / ML",15,MUTED)
-             + text(145,132,"@aquasimp",13,BLUE,550,True) + barcode(306,118)
-             + text(22,203,"My engineering journey",27,WHITE,700,spacing=-.6)
-             + path("M27 234V371","#7586a2",1.7))
-    for i,(year,title,_) in enumerate(TIMELINE):
-        y=239+i*45
-        phone += (circle(27,y-5,4.5,MINT if i==3 else "#1b2637",MINT if i==3 else BLUE,1.6)
-                  + text(40,y,year,13,BLUE if i<3 else MINT,640,True) + text(90,y,title,16,WHITE,600))
-    write("journey-phone",390,404,"Anurag Anand’s engineering journey",desc,phone)
+def load_portrait_b64() -> str:
+    if not PORTRAIT_PATH.exists():
+        raise FileNotFoundError(f"Missing studio portrait at {PORTRAIT_PATH}")
+    return base64.b64encode(PORTRAIT_PATH.read_bytes()).decode("ascii")
 
 
-STACK = [
-    ("Languages", BLUE, [["Python","TypeScript"],["Java","JavaScript","SQL"]]),
-    ("ML & data", MINT, [["PyTorch","LightGBM"],["scikit-learn","pandas"]]),
-    ("Web apps", PEACH, [["Next.js","React","FastAPI"],["Node.js","Three.js"]]),
-    ("Tools & storage", LILAC, [["PostgreSQL","Docker"],["GitHub Actions","pytest"]]),
-]
+def write_svg(filename: str, content: str) -> None:
+    (ASSETS / filename).write_text(content.strip() + "\n", encoding="utf-8")
 
 
-def skill_box(x,y,w,h,cat,compact):
-    title,color,rows=cat
-    out = rect(x,y,w,h,"#1c2b40",10,LINE) + rect(x+1,y+15,3,21,color,1)
-    out += text(x+14,y+30,title,17 if compact else 20,color,680)
-    out += path(f"M{x+14} {y+43}h{w-28}",LINE)
-    for r,tags in enumerate([] if compact else rows):
-        pos=x+15
-        for tag in tags:
-            width=round(len(tag)*8.0)+20
-            out += rect(pos,y+54+r*31,width,24,"#182438",5,"#455872")
-            out += text(pos+10,y+71+r*31,tag,13.2,WHITE,450,True)
-            pos += width+7
-    if compact:
-        lines = [item for row in rows for item in row]
-        for i, tag in enumerate(lines):
-            out+=text(x+14,y+64+i*17,tag,14,MUTED,450)
-    return out
+def builder_pass(portrait_b64: str) -> str:
+    return f'''<g class="pass">
+    <rect x="137" y="-18" width="28" height="93" rx="2" fill="url(#strap)" />
+    <path d="M143 -14v76m16 -76v76" stroke="#9DAEDC" stroke-opacity=".32" stroke-dasharray="1 3" />
+    <rect x="142" y="66" width="18" height="33" rx="5" fill="#7B899D" />
+    <rect x="133" y="62" width="36" height="17" rx="5" fill="url(#metal)" stroke="#C3D0E1" />
+    <rect x="49" y="93" width="210" height="285" rx="15" fill="#070D16" opacity=".65" />
+    <g clip-path="url(#pass-edge)">
+      <rect x="46" y="88" width="210" height="285" fill="#181F2A" />
+      <rect x="46" y="88" width="210" height="36" fill="#E99183" />
+      <rect x="132" y="96" width="38" height="6" rx="3" fill="#181F2A" />
+      <text x="60" y="114" class="mono" font-size="10.5" fill="#201B24">BUILDER PASS</text>
+      <text x="242" y="114" class="mono" font-size="10.5" fill="#201B24" text-anchor="end">2026</text>
+      <rect x="60" y="137" width="182" height="134" rx="8" fill="url(#photo)" />
+      <g clip-path="url(#portrait-edge)">
+        <circle cx="151" cy="212" r="59" fill="none" stroke="#97AEF5" stroke-opacity=".28" />
+        <image href="data:image/webp;base64,{portrait_b64}" x="79" y="135" width="144" height="144" />
+      </g>
+      <rect x="60.5" y="137.5" width="181" height="133" rx="7.5" fill="none" stroke="#8393BA" stroke-opacity=".37" />
+      <text x="60" y="298" fill="#F4F4F2" font-size="25" font-weight="700" letter-spacing="-.7">Anurag Anand</text>
+      <text x="61" y="318" fill="#B9C5D8" font-size="13.8">AI / ML &amp; Full-Stack</text>
+      <path d="M61 333H241" stroke="#384557" />
+      <text x="61" y="355" class="mono" fill="#C2CEF1" font-size="12">@aquasimp</text>
+      <path d="M183 342v14m8 -14v14m9 -14v14m8 -14v14m7 -14v14m8 -14v14m10 -14v14m7 -14v14" stroke="#BCC7DE" stroke-width="1.3" />
+      <path d="M187 342v14m11 -14v14m14 -14v14m7 -14v14m8 -14v14m10 -14v14" stroke="#E99183" stroke-width="2.2" />
+    </g>
+    <rect x="46.5" y="88.5" width="209" height="284" rx="14.5" fill="none" stroke="#7989A9" stroke-opacity=".58" />
+  </g>'''
 
 
-def tech_stack():
-    w,h=896,340
-    body=rect(1,1,w-2,h-2,"url(#grid)",16)
-    for left,top,cat in zip([True,False,True,False],[True,True,False,False],STACK):
-        x=18 if left else 604
-        y=18 if top else 183
-        body+=skill_box(x,y,274,138,cat,False)
-        sx=292 if left else 604
-        sy=y+69
-        dx=396 if left else 500
-        dy=149 if top else 191
-        sign=1 if left else -1
-        d=f"M{sx} {sy}h{20*sign}L{dx-11*sign} {dy}H{dx}"
-        body+=path(d,cat[1],1.4)+path(d,WHITE,2,extra='class="signal"')+circle(sx,sy,3.2,"#141e31",cat[1],1.5)
-    body+=circle(448,170,57,"#172438","#59748b",1)
-    body+=circle(448,170,52,"#172438",MINT,1.4)
-    body+=photo(403,125,90,90,45,2.4)
-    body+=('<g class="satellite">'+path("M390 170a58 58 0 0 1 22-45 M506 170a58 58 0 0 1-22 45",MINT,3)+'</g>')
-    desc="Four groups around Anurag’s portrait show the languages, ML libraries, web frameworks and tools used in his projects."
-    write("stack",w,h,"Tools I use",desc,body)
-    phone=rect(1,1,388,442,"url(#grid)",16)+circle(195,50,31,"#1c2b40",MINT,1.5)+photo(168,23,54,54,27,2.4)
-    phone+=path("M195 82v6H102v12m93-12h93v12",BLUE,1.5)
-    for i,cat in enumerate(STACK):
-        phone+=skill_box(13+(i%2)*187,101+(i//2)*167,177,155,cat,True)
-    write("stack-phone",390,436,"Tools I use",desc,phone)
+def build_journey(portrait_b64: str) -> None:
+    layouts = [
+        {
+            "file": "journey.svg",
+            "width": 896,
+            "height": 432,
+            "stage": (16, 16, 302, 400),
+            "pass": "",
+            "content": (356, 48),
+            "heading_size": 48,
+            "compact": False,
+        },
+        {
+            "file": "journey-phone.svg",
+            "width": 420,
+            "height": 748,
+            "stage": (12, 12, 396, 326),
+            "pass": "translate(71 0) scale(.84)",
+            "content": (22, 372),
+            "heading_size": 38,
+            "compact": True,
+        },
+    ]
+
+    for layout in layouts:
+        w, h = layout["width"], layout["height"]
+        sx, sy, sw, sh = layout["stage"]
+        cx, cy = layout["content"]
+        compact = layout["compact"]
+        rule_w = w - cx - sx - (10 if compact else 14)
+
+        row_positions = [122, 184, 246, 314] if compact else [132, 193, 254, 325]
+        spine_top = row_positions[0] - 5
+        spine_len = row_positions[-1] - row_positions[0]
+        rows = []
+        for idx, (date, title, details) in enumerate(MILESTONES):
+            current = idx == len(MILESTONES) - 1
+            detail_lines = "".join(
+                f'\n      <text x="66" y="{22 + li * 17}" class="detail">{escape(line)}</text>'
+                for li, line in enumerate(details)
+            )
+            rows.append(
+                f'''<g transform="translate(0 {row_positions[idx]})">
+      <circle cx="5" cy="-5" r="5" class="{'current-dot' if current else 'milestone-dot'}" />
+      <text x="19" y="0" class="mono {'current-date' if current else 'date'}">{escape(date)}</text>
+      <text x="66" y="0" class="milestone">{escape(title)}</text>{detail_lines}
+    </g>'''
+            )
+
+        timeline_markup = f'''<path d="M5 {spine_top}v{spine_len}" fill="none" stroke="#43516A" stroke-width="1.5" />
+    <path class="timeline-trace" d="M5 {spine_top}v{spine_len}" pathLength="{spine_len}" fill="none" stroke="#E99183" stroke-width="2.2" stroke-linecap="round" />
+    ''' + "\n    ".join(rows)
+
+        pass_attr = f' transform="{layout["pass"]}"' if layout["pass"] else ""
+        sub_txt = (
+            "Applied ML, full-stack systems &amp; verifiable results."
+            if compact
+            else "Applied machine learning, full-stack web apps, and verifiable results."
+        )
+        eyebrow_y = -4 if compact else 0
+        head_y = 32 if compact else 44
+        sub_y = 58 if compact else 72
+        rule_y = 82 if compact else 96
+
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" id="still" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title description">
+  <title id="title">Anurag Anand — The journey so far</title>
+  <desc id="description">A hanging builder pass for Anurag Anand next to a timeline from GEC Jamui to India Innovates, TEJAS India Hackathon, and applied AI systems.</desc>
+  <defs>
+    <style>
+      svg {{ font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F4F2; }}
+      .mono {{ font-family: ui-monospace, Consolas, monospace; font-weight: 700; }}
+      .eyebrow {{ font-size: 11.5px; letter-spacing: 1.4px; fill: #8CD4BD; }}
+      .headline {{ font-size: {layout["heading_size"]}px; font-weight: 700; letter-spacing: -1.6px; }}
+      .subtitle {{ font-size: {13.5 if compact else 14.5}px; fill: #B7C2D2; }}
+      .date, .current-date {{ font-size: 13px; fill: #B8C8F8; }}
+      .current-date {{ fill: #F3A99A; }}
+      .milestone {{ font-size: {16 if compact else 17}px; font-weight: 650; }}
+      .detail {{ font-size: {12.5 if compact else 13.8}px; fill: #B7C2D2; }}
+      .milestone-dot {{ fill: #141A24; stroke: #A6B9F1; stroke-width: 1.5; }}
+      .current-dot {{ fill: #F3A99A; }}
+      .live-dot {{ fill: #8CD4BD; }}
+      .pass {{ transform-origin: 151px 0; transform: rotate(-3.5deg); }}
+      .timeline-trace {{ opacity: 0; stroke-dasharray: 18 {spine_len + 12}; stroke-dashoffset: 19; }}
+      @media (prefers-reduced-motion: no-preference) {{
+        .pass {{ animation: settle 2.8s ease-in-out; }}
+        .timeline-trace {{ animation: trace 1.6s .45s ease-in-out; }}
+        .current-dot {{ animation: arrive .65s 1.6s ease-out; }}
+        .live-dot {{ animation: pulse 2.4s ease-in-out infinite; }}
+      }}
+      svg:target .pass, svg:target .timeline-trace, svg:target .current-dot, svg:target .live-dot {{ animation: none; }}
+      @keyframes settle {{
+        0%, 100% {{ transform: rotate(-3.5deg); }}
+        23% {{ transform: rotate(2.3deg); }}
+        49% {{ transform: rotate(-6.4deg); }}
+        71% {{ transform: rotate(-2.4deg); }}
+        88% {{ transform: rotate(-4.1deg); }}
+      }}
+      @keyframes trace {{
+        0% {{ opacity: 0; stroke-dashoffset: 19; }}
+        15%, 78% {{ opacity: 1; }}
+        100% {{ opacity: 0; stroke-dashoffset: -{spine_len + 2}; }}
+      }}
+      @keyframes arrive {{
+        0%, 100% {{ stroke: #F3A99A; stroke-width: 0; stroke-opacity: 0; }}
+        30% {{ stroke: #F3A99A; stroke-width: 7; stroke-opacity: .35; }}
+      }}
+      @keyframes pulse {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: .35; }}
+      }}
+    </style>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#1C2533" />
+      <stop offset=".68" stop-color="#141A24" />
+      <stop offset="1" stop-color="#171C27" />
+    </linearGradient>
+    <radialGradient id="stage" cx=".5" cy=".4" r=".74">
+      <stop stop-color="#293754" />
+      <stop offset="1" stop-color="#171E2E" />
+    </radialGradient>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <path d="M23 0H0V23" fill="none" stroke="#A5B6E7" stroke-opacity=".11" />
+    </pattern>
+    <linearGradient id="strap">
+      <stop stop-color="#475C96" />
+      <stop offset=".53" stop-color="#647DB7" />
+      <stop offset="1" stop-color="#495C93" />
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#B0BCCE" />
+      <stop offset="1" stop-color="#778699" />
+    </linearGradient>
+    <linearGradient id="photo" x2="1" y2="1">
+      <stop stop-color="#162033" />
+      <stop offset="1" stop-color="#0E1522" />
+    </linearGradient>
+    <clipPath id="stage-edge"><rect width="{sw}" height="{sh}" rx="13" /></clipPath>
+    <clipPath id="pass-edge"><rect x="46" y="88" width="210" height="285" rx="15" /></clipPath>
+    <clipPath id="portrait-edge"><rect x="60" y="137" width="182" height="134" rx="8" /></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="20" fill="url(#background)" stroke="#3E4A60" />
+  <g transform="translate({sx} {sy})">
+    <g clip-path="url(#stage-edge)">
+      <rect width="{sw}" height="{sh}" fill="url(#stage)" />
+      <rect width="{sw}" height="{sh}" fill="url(#grid)" />
+      <g{pass_attr}>
+        {builder_pass(portrait_b64)}
+      </g>
+    </g>
+    <rect x=".5" y=".5" width="{sw - 1}" height="{sh - 1}" rx="12.5" fill="none" stroke="#566584" stroke-opacity=".58" />
+  </g>
+  <g transform="translate({cx} {cy})">
+    <circle cx="4" cy="{eyebrow_y - 4}" r="3.5" class="live-dot" />
+    <text x="14" y="{eyebrow_y}" class="mono eyebrow">GEC JAMUI · BIHAR, INDIA</text>
+    <text x="0" y="{head_y}" class="headline">The journey so far</text>
+    <text x="1" y="{sub_y}" class="subtitle">{sub_txt}</text>
+    <path d="M0 {rule_y}H{rule_w}" stroke="#3B475D" />
+    {timeline_markup}
+  </g>
+</svg>'''
+        write_svg(layout["file"], svg)
 
 
-# Mean elevations in decimetres, reduced to a 15x15 grid from the released
-# DepthWizard v1.1.0 prediction raster test_PHL_4517_crop0_pred.tif.
-HEIGHTS = [[1,1,1,1,1,1,6,24,8,6,12,15,24,3,1],[1,1,1,137,142,119,65,33,1,1,1,1,1,1,1],[1,1,15,193,202,193,152,110,1,26,43,10,10,1,0],[2,1,7,75,111,169,165,105,1,41,64,50,79,63,22],[82,91,68,10,2,156,189,105,18,38,24,51,30,34,10],[96,113,114,31,4,185,204,95,8,26,40,45,26,69,8],[88,98,34,3,10,201,198,68,5,32,13,17,41,68,2],[88,93,32,27,45,208,187,27,19,73,24,27,57,64,1],[98,74,17,12,77,207,167,8,46,72,19,10,68,58,8],[28,7,11,5,101,183,131,2,43,62,12,42,66,38,32],[1,0,1,2,116,166,110,1,52,70,32,46,77,29,39],[1,2,8,9,129,146,85,5,68,65,27,60,84,14,61],[1,7,3,16,167,153,49,7,74,58,8,43,84,3,61],[21,1,1,38,174,161,31,27,77,59,19,52,69,5,78],[5,1,1,57,174,160,15,27,70,43,15,13,17,13,77]]
+def layout_badges(skills: list[str], available: float, compact: bool) -> tuple[float, str]:
+    font_size = 12 if compact else 13.5
+    badge_height = 22 if compact else 26
+    gap = 5 if compact else 6
+    x, y = 0.0, 0.0
+    badges: list[str] = []
+    for idx, name in enumerate(skills):
+        width = math.ceil(len(name) * font_size * 0.62) + (12 if compact else 18)
+        if x > 0 and x + width > available:
+            x = 0.0
+            y += badge_height + gap
+        badges.append(
+            f'''<g class="badge" transform="translate({x:g} {y:g})" style="--stagger:{idx * 65}ms">
+      <rect class="badge-light" width="{width}" height="{badge_height}" rx="6" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".43"/>
+      <text x="{width / 2:g}" y="{badge_height / 2:g}" dy=".34em" class="skill" text-anchor="middle" font-size="{font_size}">{escape(name)}</text>
+    </g>'''
+        )
+        x += width + gap
+    return y + badge_height, "\n      ".join(badges)
 
 
-def relief():
-    def project(row,col):
-        return (130+(col-row)*7.5, 40+(row+col)*2.45-HEIGHTS[row][col]*.18)
-    drawing = ""
+def circuit_branch(cx: float, cy: float, rim: float, end_x: float, end_y: float, color: str, delay: str, compact: bool) -> tuple[str, str]:
+    sx = 1 if end_x >= cx else -1
+    sy = 1 if end_y >= cy else -1
+    x = cx + sx * rim * math.sqrt(0.5)
+    y = cy + sy * rim * math.sqrt(0.5)
+    dx = abs(end_x - x) - (0 if compact else 14)
+    dy = abs(end_y - y) - (10 if compact else 0)
+    diagonal = min(dx, dy)
+    route = (
+        f"M{x:.3f} {y:.3f} h{sx * (dx - diagonal):.3f} v{sy * (dy - diagonal):.3f} "
+        f"l{sx * diagonal:.3f} {sy * diagonal:.3f} L{end_x:.3f} {end_y:.3f}"
+    )
+    angle = math.degrees(math.atan2(sy, sx))
+    trace = f'''<g fill="none" stroke="{color}" stroke-linecap="round" stroke-linejoin="round" style="{delay}">
+      <path d="{route}" stroke-width="7" opacity=".09"/>
+      <path d="{route}" stroke-width="1.8" opacity=".75"/>
+      <path class="signal" d="{route}" pathLength="100"/>
+      <path class="spark" d="{route}" pathLength="100" stroke="#F4F8FF"/>
+    </g>'''
+    sockets = f'''<g stroke="{color}" style="{delay}">
+      <g transform="rotate({angle - 21.6:.2f} {cx:.2f} {cy:.2f})" fill="none" stroke-linecap="round">
+        <circle cx="{cx:.2f}" cy="{cy:.2f}" r="{rim}" stroke-width="2.2" pathLength="100" stroke-dasharray="12 88"/>
+        <circle class="launch" cx="{cx:.2f}" cy="{cy:.2f}" r="{rim}" stroke-width="7" pathLength="100" stroke-dasharray="12 88"/>
+      </g>
+      <circle cx="{x:.3f}" cy="{y:.3f}" r="3.3" fill="#141F30" stroke-width="1.7"/>
+      <circle class="arrival" cx="{end_x:.3f}" cy="{end_y:.3f}" r="8" fill="none" stroke-width="2"/>
+      <circle cx="{end_x:.3f}" cy="{end_y:.3f}" r="4.3" fill="#172132" stroke-width="1.7"/>
+      <circle cx="{end_x:.3f}" cy="{end_y:.3f}" r="1.5" fill="{color}" stroke="none"/>
+    </g>'''
+    return trace, sockets
+
+
+def build_stack(portrait_b64: str) -> None:
+    for compact, filename in [(False, "stack.svg"), (True, "stack-phone.svg")]:
+        width = 420 if compact else 896
+        margin = 12 if compact else 20
+        box_width = 191 if compact else 312
+        indent = 10 if compact else 16
+        badge_top = 42 if compact else 46
+        layouts = [layout_badges(axis["skills"], box_width - 2 * indent, compact) for axis in AXES]
+        top_height = badge_top + max(layouts[0][0], layouts[1][0]) + indent
+        bottom_height = badge_top + max(layouts[2][0], layouts[3][0]) + indent
+        gutter = 126 if compact else 24
+        height = round(2 * margin + top_height + gutter + bottom_height)
+        cx = width / 2
+        cy = margin + top_height + gutter / 2
+        radius = 32 if compact else 55
+        rim = radius + 12
+
+        traces: list[str] = []
+        sockets_list: list[str] = []
+        cards: list[str] = []
+        for idx, axis in enumerate(AXES):
+            left = idx % 2 == 0
+            top = idx < 2
+            box_height = top_height if top else bottom_height
+            x = margin if left else width - margin - box_width
+            y = margin if top else height - margin - box_height
+            end_x = x + box_width / 2 if compact else x + (box_width if left else 0)
+            end_y = y + (box_height if top else 0) if compact else y + box_height / 2
+            delay = f"--delay:{idx * 3 - 12}s"
+            tr, sk = circuit_branch(cx, cy, rim, end_x, end_y, axis["color"], delay, compact)
+            traces.append(tr)
+            sockets_list.append(sk)
+
+            side = box_width - 4 if left else 4
+            entry = (
+                f"M{box_width / 2:g} {box_height if top else 0:g} v{-4 if top else 4} H{side}"
+                if compact
+                else f"M{end_x - x:g} {end_y - y:g} H{side}"
+            )
+            bus = f"{entry} V{badge_top - 6} H{indent if left else box_width - indent}"
+            cards.append(
+                f'''<g class="axis" transform="translate({x:g} {y:g})" style="{delay}">
+      <rect x=".5" y=".5" width="{box_width - 1:g}" height="{box_height - 1:g}" rx="10" fill="#1A2433" stroke="#445268"/>
+      <g fill="none" stroke="{axis["color"]}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="{bus}" stroke-opacity=".22"/>
+        <path d="{bus}" class="bus-pulse" pathLength="100" stroke-width="2"/>
+      </g>
+      <g transform="translate({indent} 12) scale(.77)" stroke="{axis["color"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">{axis["mark"]}</g>
+      <text x="{indent + 26}" y="28" class="heading" fill="{axis["color"]}">{escape(axis["label"])}</text>
+      <g transform="translate({indent} {badge_top})" color="{axis["color"]}">{layouts[idx][1]}</g>
+    </g>'''
+            )
+
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" id="still" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+  <title id="title">Anurag Anand’s tech stack</title>
+  <desc id="desc">Four separate circuit axes connect Anurag to Languages, ML &amp; Data, Web &amp; Backend, and Geo, Data &amp; Ops.</desc>
+  <style>
+    text {{ font-family: system-ui, "Segoe UI", sans-serif; }}
+    .heading {{ font-size: {14.5 if compact else 18.5}px; font-weight: 700; }}
+    .skill {{ font-family: ui-monospace, Consolas, "Liberation Mono", monospace; fill: #EDF1F7; }}
+    .signal, .spark, .arrival, .launch, .bus-pulse {{ opacity: 0; }}
+    .signal {{ stroke-width: 4; stroke-dasharray: 12 120; }}
+    .spark {{ stroke-width: 2; stroke-dasharray: 3 129; }}
+    .bus-pulse {{ stroke-dasharray: 20 110; }}
+    @media (prefers-reduced-motion: no-preference) {{
+      .launch {{ animation: send 12s var(--delay) ease-in-out infinite; }}
+      .signal, .spark {{ animation: travel 12s var(--delay) linear infinite; }}
+      .arrival {{ animation: receive 12s var(--delay) ease-out infinite; }}
+      .bus-pulse {{ animation: distribute 12s var(--delay) linear infinite; }}
+      .badge-light {{ animation: acknowledge 12s calc(var(--delay) + var(--stagger)) ease-in-out infinite; }}
+    }}
+    svg:target * {{ animation: none; }}
+    @keyframes travel {{
+      0% {{ opacity: 0; stroke-dashoffset: 12; }}
+      2%, 9% {{ opacity: .95; }}
+      11%, 100% {{ opacity: 0; stroke-dashoffset: -100; }}
+    }}
+    @keyframes send {{ 0%, 8%, 100% {{ opacity: 0; }} 2.5% {{ opacity: .42; }} }}
+    @keyframes receive {{ 0%, 9%, 18%, 100% {{ opacity: 0; }} 11.5% {{ opacity: .72; }} }}
+    @keyframes distribute {{
+      0%, 10% {{ opacity: 0; stroke-dashoffset: 20; }}
+      12%, 16% {{ opacity: .9; }}
+      19%, 100% {{ opacity: 0; stroke-dashoffset: -100; }}
+    }}
+    @keyframes acknowledge {{
+      0%, 14%, 21%, 100% {{ fill-opacity: .07; stroke-opacity: .43; }}
+      17% {{ fill-opacity: .24; stroke-opacity: .98; }}
+    }}
+  </style>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#2A3952"/><stop offset="1" stop-color="#121A26"/></radialGradient>
+    <clipPath id="face"><circle r="{radius}"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="15" fill="url(#night)" stroke="#47556B"/>
+  {chr(10).join("  " + t for t in traces)}
+  {chr(10).join("  " + c for c in cards)}
+  <g transform="translate({cx:g} {cy:g})">
+    <circle r="{rim}" fill="none" stroke="#627289" stroke-dasharray="1 3"/>
+    <circle r="{radius + 6}" fill="#1B2535" stroke="#92A4C2"/>
+    <circle r="{radius}" fill="#141C2B"/>
+    <image href="data:image/webp;base64,{portrait_b64}" x="{-radius * 1.15:.2f}" y="{-radius * 1.05:.2f}" width="{radius * 2.30:.2f}" height="{radius * 2.30:.2f}" clip-path="url(#face)"/>
+    <circle r="{radius}" fill="none" stroke="#D4B5AE"/>
+  </g>
+  {chr(10).join("  " + s for s in sockets_list)}
+</svg>'''
+        write_svg(filename, svg)
+
+
+def panel_shell(width: int, height: int, title: str, extra_css: str, contents: str) -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title">
+  <title id="title">{escape(title)}</title>
+  <style>
+    text {{ font-family: system-ui, "Segoe UI", sans-serif; fill: #f4f4f2; }}
+    .mono {{ font-family: ui-monospace, Consolas, monospace; }}
+    .label {{ font-weight: 700; }}
+    .detail {{ fill: #c1cbdc; }}
+    .accent {{ stroke: #f0a195; }}
+    .glyph {{ fill: none; stroke: #afc1f2; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }}
+    @media (prefers-reduced-motion: no-preference) {{
+      .glyph .accent {{ animation: highlight 2.2s ease-in-out infinite; }}
+      {extra_css}
+    }}
+    svg:target * {{ animation: none !important; }}
+    @keyframes highlight {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: .45; }} }}
+    @keyframes packet {{ 0% {{ stroke-dashoffset: 18; opacity: 0; }} 15%, 85% {{ opacity: 1; }} 100% {{ stroke-dashoffset: -102; opacity: 0; }} }}
+    @keyframes ring {{ 0%, 100% {{ stroke-opacity: .85; r: 16; }} 50% {{ stroke-opacity: .2; r: 20; }} }}
+    @keyframes dot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: .35; }} }}
+  </style>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#222d40"/><stop offset=".65" stop-color="#161d29"/><stop offset="1" stop-color="#1a202b"/></linearGradient>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#acbce0" stroke-opacity=".14"/></pattern>
+  </defs>
+  <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="14" fill="url(#surface)" stroke="#47546a"/>
+  {contents.strip()}
+</svg>'''
+
+
+def kaushalyuva_chart() -> str:
+    # Inner coordinate space: 292 x 122
+    bars = [
+        ("Strict", 97, "#8FA5D8", 0.44),
+        ("Moderate", 140, "#8CD4BD", 0.64),
+        ("Permissive", 218, "#EFA598", 1.00),
+    ]
+    rows = []
+    for i, (label, val, color, ratio) in enumerate(bars):
+        y = 44 + i * 25
+        bar_w = round(136 * ratio, 1)
+        rows.append(
+            f'<text x="12" y="{y + 9}" font-size="11.5" fill="#C1CBDC">{label}</text>'
+            f'<rect x="92" y="{y}" width="136" height="9" rx="4.5" fill="#1F2D42"/>'
+            f'<rect x="92" y="{y}" width="{bar_w}" height="9" rx="4.5" fill="{color}"/>'
+            f'<text x="278" y="{y + 9}" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">{val}</text>'
+        )
+    return (
+        '<rect x="12" y="10" width="268" height="22" rx="6" fill="#142334" stroke="#2D4A5E"/>'
+        '<text x="146" y="25" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#8CD4BD">'
+        '12M WAPE: 6.93% naive → 3.41% (-50.8%)</text>'
+        + "".join(rows)
+    )
+
+
+def nexus_chart() -> str:
+    # Inner coordinate space: 292 x 122
+    return '''<g class="glyph">
+      <path d="M52 46 H240" stroke="#536685" stroke-width="2"/>
+      <path d="M52 46 H240" stroke="#E99183" stroke-width="3" stroke-dasharray="16 105" pathLength="100" class="packet"/>
+      <path d="M92 42 l6 4 -6 4 M192 42 l6 4 -6 4" stroke="#E99183" stroke-width="1.7"/>
+      <circle cx="50" cy="46" r="16" fill="none" stroke="#E99183" stroke-width="1.3" class="fault-ring"/>
+      <circle cx="50" cy="46" r="11" fill="#2A1C24" stroke="#E99183" stroke-width="1.8"/>
+      <circle cx="50" cy="46" r="3.5" fill="#E99183" stroke="none"/>
+      <circle cx="146" cy="46" r="11" fill="#1D263B" stroke="#CEB4F0" stroke-width="1.8"/>
+      <circle cx="146" cy="46" r="3.5" fill="#CEB4F0" stroke="none"/>
+      <circle cx="242" cy="46" r="11" fill="#1A273B" stroke="#ABC8F8" stroke-width="1.8"/>
+      <circle cx="242" cy="46" r="3.5" fill="#ABC8F8" stroke="none"/>
+    </g>
+    <text x="50" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#F2AB9E">Stripe API</text>
+    <text x="146" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#C1CBDC">Payments</text>
+    <text x="242" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#C1CBDC">Gateway</text>
+    <rect x="12" y="88" width="268" height="22" rx="6" fill="#131E2E" stroke="#3B4B66"/>
+    <text x="146" y="103" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#ABC8F8">0 FP · 72 ms delay · 53/60 Top-3</text>'''
+
+
+def depthwizard_chart() -> str:
+    # Real 15x15 Philadelphia elevation wireframe inside 292 x 122
+    def project(row: int, col: int) -> tuple[float, float]:
+        return (148 + (col - row) * 8.0, 41 + (row + col) * 2.45 - HEIGHTS[row][col] * 0.165)
+
+    polys: list[str] = []
     for row in range(14):
         for col in range(14):
-            points=[project(row,col),project(row,col+1),project(row+1,col+1),project(row+1,col)]
-            d="M"+"L".join(f"{x:.1f},{y:.1f}" for x,y in points)+"Z"
-            height=sum(HEIGHTS[rr][cc] for rr,cc in [(row,col),(row,col+1),(row+1,col+1),(row+1,col)])/4
-            stroke=LILAC if height<60 else PEACH
-            fill="#22344c" if height<60 else "#463d52"
-            drawing+=path(d,stroke,.72,fill)
-    return drawing
+            pts = [project(row, col), project(row, col + 1), project(row + 1, col + 1), project(row + 1, col)]
+            d = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z"
+            avg = (HEIGHTS[row][col] + HEIGHTS[row][col + 1] + HEIGHTS[row + 1][col + 1] + HEIGHTS[row + 1][col]) / 4
+            stroke = "#9DBEFF" if avg < 60 else "#E99F91"
+            fill = "#1D2E46" if avg < 60 else "#423346"
+            cls = ' class="roof"' if avg >= 60 else ""
+            polys.append(f'<path{cls} d="{d}" stroke="{stroke}" stroke-width=".72" fill="{fill}"/>')
+    return (
+        '<text x="12" y="17" class="mono" font-size="9.6" fill="#B7C2D2">PHL tile · 0–21 m</text>'
+        + "".join(polys)
+    )
 
 
-def seats():
-    parts = []
-    for i,(name,n) in enumerate([("Strict",97),("Moderate",140),("Permissive",218)]):
-        y=21+i*28
-        parts.append(text(9,y+9,name,13.5,MUTED,450))
-        parts.append(rect(87,y,n*.52,10,[BLUE,MINT,PEACH][i],3))
-        parts.append(text(97+n*.52,y+9,str(n),14,WHITE,650,True))
-    return "".join(parts)
+def build_projects() -> None:
+    projects = [
+        {
+            "slug": "kaushalyuva",
+            "eyebrow": "SIH 2026 · PS 26246 · LIVE ON VERCEL",
+            "eyebrow_color": "#8CD4BD",
+            "live": True,
+            "name": "KaushalYuva",
+            "result": "3.41% 12M forecast WAPE · 97–218 seats rebalanced",
+            "drawing": kaushalyuva_chart(),
+            "extra_css": ".live-pill { animation: dot 2s ease-in-out infinite; }",
+        },
+        {
+            "slug": "nexus",
+            "eyebrow": "AUTONOMOUS SRE · 108 EPISODE BENCHMARK",
+            "eyebrow_color": "#ABC8F8",
+            "live": False,
+            "name": "NEXUS AI",
+            "result": "95.0% RCA accuracy · 88.3% top-3 localization",
+            "drawing": nexus_chart(),
+            "extra_css": ".packet { animation: packet 2.2s linear infinite; } .fault-ring { animation: ring 2.2s ease-in-out infinite; }",
+        },
+        {
+            "slug": "depth",
+            "eyebrow": "SIH 2026 · PS 26175 · ISRO / SAC",
+            "eyebrow_color": "#CEB4F0",
+            "live": False,
+            "name": "DepthWizard",
+            "result": "2.23 m median error · 0.88 Pearson r (670k px)",
+            "drawing": depthwizard_chart(),
+            "extra_css": ".roof { animation: highlight 3.6s ease-in-out infinite; }",
+        },
+    ]
+
+    for p in projects:
+        # Desktop: 896 x 148
+        eyebrow_x = 40 if p["live"] else 28
+        live_dot = '<circle cx="32" cy="29" r="3.5" fill="#8CD4BD" class="live-pill"/>' if p["live"] else ""
+        desktop = panel_shell(
+            896,
+            148,
+            p["name"],
+            p["extra_css"],
+            f'''<rect x="1" y="1" width="5" height="146" rx="2" fill="{p["eyebrow_color"]}"/>
+  {live_dot}
+  <text x="{eyebrow_x}" y="33" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{p["eyebrow_color"]}">{escape(p["eyebrow"])}</text>
+  <text x="28" y="76" font-size="33" class="label">{escape(p["name"])}</text>
+  <text x="28" y="110" font-size="18.5" fill="#EFAC9E">{escape(p["result"])}</text>
+  <g transform="translate(578 13)">
+    <rect width="292" height="122" rx="9" fill="#141E2D" stroke="#46536b"/>
+    <rect width="292" height="122" rx="9" fill="url(#grid)"/>
+    {p["drawing"]}
+  </g>''',
+        )
+        write_svg(f'{p["slug"]}.svg', desktop)
+
+        # Mobile: 380 x 246
+        m_eyebrow_x = 29 if p["live"] else 18
+        m_live_dot = '<circle cx="21" cy="24" r="3" fill="#8CD4BD" class="live-pill"/>' if p["live"] else ""
+        mobile = panel_shell(
+            380,
+            246,
+            p["name"],
+            p["extra_css"],
+            f'''{m_live_dot}
+  <text x="{m_eyebrow_x}" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing=".8" fill="{p["eyebrow_color"]}">{escape(p["eyebrow"])}</text>
+  <text x="18" y="57" font-size="25" class="label">{escape(p["name"])}</text>
+  <text x="18" y="80" font-size="13.8" fill="#EFAC9E">{escape(p["result"])}</text>
+  <g transform="translate(24 94) scale(1.137)">
+    <rect width="292" height="122" rx="9" fill="#141E2D" stroke="#46536b"/>
+    <rect width="292" height="122" rx="9" fill="url(#grid)"/>
+    {p["drawing"]}
+  </g>''',
+        )
+        write_svg(f'{p["slug"]}-phone.svg', mobile)
 
 
-def outage():
-    d="M37 53H220"
-    body=path(d,"#638097",2)+path(d,PEACH,3,extra='class="signal"')
-    for x in [78,170]:
-        body+=path(f"M{x} 49l5 4-5 4",PEACH,1.6)
-    for name,x,color in [("Stripe",36,PEACH),("Payments",128,LILAC),("Gateway",220,BLUE)]:
-        body+=circle(x,53,12,"#1a273b",color,1.5)+circle(x,53,3.5,color)
-        body+=text(x,85,name,14,MUTED,550,align="middle")
-    return body
+def build_campus() -> None:
+    for compact, filename in [(False, "campus.svg"), (True, "campus-phone.svg")]:
+        width = 380 if compact else 896
+        height = len(AWARDS) * 84 if compact else 128
+        entries: list[str] = []
+        for idx, (role, event, context, bar_col, txt_col) in enumerate(AWARDS):
+            x = 0 if compact else round(idx * width / len(AWARDS))
+            y = idx * 84 if compact else 0
+            sep = "M18 0h344" if compact else "M0 18v92"
+            divider = f'\n      <path d="{sep}" stroke="#43516a"/>' if idx else ""
+            entries.append(
+                f'''<g transform="translate({x} {y})">{divider}
+      <path d="M21 {18 if compact else 23}v13" stroke="{bar_col}" stroke-width="3"/>
+      <text x="31" y="{29 if compact else 34}" fill="{txt_col}" font-size="13.5" font-weight="700">{escape(role)}</text>
+      <text x="19" y="{54 if compact else 70}" class="label" font-size="{20.5 if compact else 22.5}">{escape(event)}</text>
+      <text x="20" y="{73 if compact else 96}" class="detail" font-size="{14 if compact else 13}">{escape(context)}</text>
+    </g>'''
+            )
+        write_svg(filename, panel_shell(width, height, "Hackathons and leadership", "", "\n  ".join(entries)))
 
 
-PROJECTS = [
-    ("kaushalyuva","KaushalYuva","Training seats in Gorakhpur","97 to 218 seats under different donor rules",MINT,seats),
-    ("nexus","NEXUS AI","Tracing a service outage","Faulty service in the top three in 53 of 60 cases",PEACH,outage),
-    ("depth","Depth Wizard","Height from a single image","2.23 m median absolute error on 20 test crops",LILAC,relief),
-]
+def build_contacts() -> None:
+    buttons = [
+        (
+            "contact-email.svg",
+            "Email me",
+            '<rect x="1" y="4" width="22" height="16" rx="3"/><path d="m2 6 10 7L22 6"/>',
+            True,
+            116,
+        ),
+        (
+            "contact-linkedin.svg",
+            "LinkedIn",
+            '<rect x="1" y="1" width="22" height="22" rx="4"/><path d="M7 10v8m5-8v8m0-5c0-4 6-4 6 0v5"/><circle cx="7" cy="6.5" r=".8"/>',
+            False,
+            116,
+        ),
+        (
+            "contact-github.svg",
+            "GitHub",
+            '<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="17" cy="5" r="2.5"/><path d="M6 8v8m11-8c0 6-9 6-11 8"/>',
+            False,
+            116,
+        ),
+        (
+            "contact-live.svg",
+            "Live App",
+            '<circle cx="12" cy="12" r="9"/><path d="M9 12l6-4v8z" fill="#8CD4BD" stroke="none"/>',
+            False,
+            116,
+        ),
+    ]
+    for filename, label, glyph, primary, width in buttons:
+        bg = "#EBA397" if primary else "#1A2433"
+        stroke = "#F5BBAF" if primary else "#52627D"
+        ink = "#211C24" if primary else "#E4EAF6"
+        icon_stroke = ink if primary else ("#8CD4BD" if label == "Live App" else "#E4EAF6")
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="44" viewBox="0 0 {width} 44" role="img" aria-label="{escape(label)}">
+  <rect x=".5" y=".5" width="{width - 1}" height="43" rx="9" fill="{bg}" stroke="{stroke}"/>
+  <g transform="translate(11 12) scale(.82)" fill="none" stroke="{icon_stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{glyph}</g>
+  <text x="37" y="28" font-family="system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="650" fill="{ink}">{escape(label)}</text>
+</svg>'''
+        write_svg(filename, svg)
 
 
-def project_banners():
-    for key,title,subject,metric,color,chart in PROJECTS:
-        body=(rect(1,1,5,142,color,2)+text(26,35,subject.upper(),13,color,650,True,spacing=1.5)
-              + text(24,83,title,38,WHITE,700,spacing=-.8) + text(26,116,metric,17,MUTED)
-              + rect(602,12,275,121,"#121e31",10,LINE)+rect(603,13,273,119,"url(#grid)",10)
-              + group(609,15,chart()))
-        write(key,896,146,title,metric,body)
-        phone=(text(18,29,subject.upper(),11,color,650,True,spacing=.7)
-               + text(17,63,title,30,WHITE,700) + text(18,89,metric,14,MUTED)
-               + rect(14,103,362,111,"#121e31",10,LINE)+rect(15,104,360,109,"url(#grid)",10)
-               + group(68,104,chart()))
-        write(key+"-phone",390,227,title,metric,phone)
-
-
-EVENTS=[
-    ("PRESENTER","India Innovates","Bharat Mandapam, New Delhi",MINT),
-    ("CHIEF COORDINATOR","TEJAS India","GEC Jamui",PEACH),
-    ("ORGANISER","InnovateX 2.0","24-hour national hackathon",LILAC),
-]
-
-
-def events():
-    for phone in [False,True]:
-        body=""
-        for i,(role,event,venue,color) in enumerate(EVENTS):
-            x=20 if phone else 20+294*i
-            y=16+76*i if phone else 22
-            if not phone and i:
-                body+=path(f"M{x-13} 23v73",LINE)
-            if phone and i:
-                body+=path(f"M20 {y-7}h350",LINE)
-            body+=rect(x,y+1,3,14,color,1)+text(x+10,y+13,role,12,color,650,True,spacing=.65)
-            body+=text(x,y+(38 if phone else 51),event,21 if phone else 25,WHITE,670)
-            body+=text(x,y+(58 if phone else 76),venue,14 if phone else 16,MUTED)
-        write("campus"+("-phone" if phone else ""),390 if phone else 896,242 if phone else 125,
-              "Hackathons and campus","Roles in India Innovates, TEJAS India and InnovateX 2.0.",body)
-
-
-def contacts():
-    icons = {
-        "Email": path("M2 5h20v14H2z M2 5l10 8L22 5",MINT,1.6),
-        "LinkedIn": rect(2,2,20,20,"none",3,BLUE)+text(4,18,"in",16,BLUE,700),
-        "GitHub": path("M6 5v13m12-13v3c0 5-12 2-12 8",LILAC,1.8)+circle(6,4,2.2,"#192538",LILAC,1.7)+circle(6,19,2.2,"#192538",LILAC,1.7)+circle(18,4,2.2,"#192538",LILAC,1.7),
-    }
-    for name,icon in icons.items():
-        body=group(11,10,icon)+text(44,27,name,15,WHITE,600)
-        write("contact-"+name.lower(),122,42,name,name,body)
+def main() -> None:
+    portrait_b64 = load_portrait_b64()
+    build_journey(portrait_b64)
+    build_stack(portrait_b64)
+    build_projects()
+    build_campus()
+    build_contacts()
+    print("Generated all profile SVGs successfully.")
 
 
 if __name__ == "__main__":
-    journey()
-    tech_stack()
-    project_banners()
-    events()
-    contacts()
+    main()

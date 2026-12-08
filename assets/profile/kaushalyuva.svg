@@ -1,22 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="896" height="146" viewBox="0 0 896 146" role="img" aria-labelledby="t d">
-<title id="t">KaushalYuva</title><desc id="d">97 to 218 seats under different donor rules</desc>
-<defs>
-<linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
-  <stop stop-color="#202e49"/><stop offset=".48" stop-color="#141f33"/><stop offset="1" stop-color="#101925"/>
-</linearGradient>
-<linearGradient id="card" x2="0" y2="1"><stop stop-color="#283a54"/><stop offset="1" stop-color="#182535"/></linearGradient>
-<linearGradient id="ribbon"><stop stop-color="#4d6593"/><stop offset=".48" stop-color="#a6bde3"/><stop offset="1" stop-color="#506b9a"/></linearGradient>
-<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#819bbb" opacity=".18" stroke-width=".8"/></pattern>
-<style>
-  .swing {transform-origin:161px 3px;animation:swing 4.5s ease-in-out 2}
-  .satellite {transform-origin:center;transform-box:fill-box;animation:orbit 14s linear 1}
-  .signal {stroke-dasharray:4 110;animation:signal 3.3s linear 3}
-  @keyframes swing{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
-  @keyframes orbit{to{transform:rotate(360deg)}}
-  @keyframes signal{to{stroke-dashoffset:-114}}
-  @media(prefers-reduced-motion:reduce){.swing,.satellite,.signal{animation:none!important}}
-</style>
-</defs>
-<rect x="1" y="1" width="894" height="144" rx="16" fill="url(#bg)" stroke="#35455e"/>
-<rect x="1" y="1" width="5" height="142" rx="2" fill="#86e5ce" stroke="none"/><text x="26" y="35" fill="#86e5ce" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="650" text-anchor="start" letter-spacing="1.5">TRAINING SEATS IN GORAKHPUR</text><text x="24" y="83" fill="#f4f7ff" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" text-anchor="start" letter-spacing="-0.8">KaushalYuva</text><text x="26" y="116" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">97 to 218 seats under different donor rules</text><rect x="602" y="12" width="275" height="121" rx="10" fill="#121e31" stroke="#35455e"/><rect x="603" y="13" width="273" height="119" rx="10" fill="url(#grid)" stroke="none"/><g transform="translate(609 15)"><text x="9" y="30" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="450" text-anchor="start" letter-spacing="0">Strict</text><rect x="87" y="21" width="50.440000000000005" height="10" rx="3" fill="#9dbdff" stroke="none"/><text x="147.44" y="30" fill="#f4f7ff" font-family="Consolas,Menlo,monospace" font-size="14" font-weight="650" text-anchor="start" letter-spacing="0">97</text><text x="9" y="58" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="450" text-anchor="start" letter-spacing="0">Moderate</text><rect x="87" y="49" width="72.8" height="10" rx="3" fill="#86e5ce" stroke="none"/><text x="169.8" y="58" fill="#f4f7ff" font-family="Consolas,Menlo,monospace" font-size="14" font-weight="650" text-anchor="start" letter-spacing="0">140</text><text x="9" y="86" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="450" text-anchor="start" letter-spacing="0">Permissive</text><rect x="87" y="77" width="113.36" height="10" rx="3" fill="#ffab91" stroke="none"/><text x="210.36" y="86" fill="#f4f7ff" font-family="Consolas,Menlo,monospace" font-size="14" font-weight="650" text-anchor="start" letter-spacing="0">218</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 896 148" width="896" height="148" role="img" aria-labelledby="title">
+  <title id="title">KaushalYuva</title>
+  <style>
+    text { font-family: system-ui, "Segoe UI", sans-serif; fill: #f4f4f2; }
+    .mono { font-family: ui-monospace, Consolas, monospace; }
+    .label { font-weight: 700; }
+    .detail { fill: #c1cbdc; }
+    .accent { stroke: #f0a195; }
+    .glyph { fill: none; stroke: #afc1f2; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: no-preference) {
+      .glyph .accent { animation: highlight 2.2s ease-in-out infinite; }
+      .live-pill { animation: dot 2s ease-in-out infinite; }
+    }
+    svg:target * { animation: none !important; }
+    @keyframes highlight { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    @keyframes packet { 0% { stroke-dashoffset: 18; opacity: 0; } 15%, 85% { opacity: 1; } 100% { stroke-dashoffset: -102; opacity: 0; } }
+    @keyframes ring { 0%, 100% { stroke-opacity: .85; r: 16; } 50% { stroke-opacity: .2; r: 20; } }
+    @keyframes dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  </style>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#222d40"/><stop offset=".65" stop-color="#161d29"/><stop offset="1" stop-color="#1a202b"/></linearGradient>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#acbce0" stroke-opacity=".14"/></pattern>
+  </defs>
+  <rect x=".5" y=".5" width="895" height="147" rx="14" fill="url(#surface)" stroke="#47546a"/>
+  <rect x="1" y="1" width="5" height="146" rx="2" fill="#8CD4BD"/>
+  <circle cx="32" cy="29" r="3.5" fill="#8CD4BD" class="live-pill"/>
+  <text x="40" y="33" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#8CD4BD">SIH 2026 · PS 26246 · LIVE ON VERCEL</text>
+  <text x="28" y="76" font-size="33" class="label">KaushalYuva</text>
+  <text x="28" y="110" font-size="18.5" fill="#EFAC9E">3.41% 12M forecast WAPE · 97–218 seats rebalanced</text>
+  <g transform="translate(578 13)">
+    <rect width="292" height="122" rx="9" fill="#141E2D" stroke="#46536b"/>
+    <rect width="292" height="122" rx="9" fill="url(#grid)"/>
+    <rect x="12" y="10" width="268" height="22" rx="6" fill="#142334" stroke="#2D4A5E"/><text x="146" y="25" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#8CD4BD">12M WAPE: 6.93% naive → 3.41% (-50.8%)</text><text x="12" y="53" font-size="11.5" fill="#C1CBDC">Strict</text><rect x="92" y="44" width="136" height="9" rx="4.5" fill="#1F2D42"/><rect x="92" y="44" width="59.8" height="9" rx="4.5" fill="#8FA5D8"/><text x="278" y="53" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">97</text><text x="12" y="78" font-size="11.5" fill="#C1CBDC">Moderate</text><rect x="92" y="69" width="136" height="9" rx="4.5" fill="#1F2D42"/><rect x="92" y="69" width="87.0" height="9" rx="4.5" fill="#8CD4BD"/><text x="278" y="78" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">140</text><text x="12" y="103" font-size="11.5" fill="#C1CBDC">Permissive</text><rect x="92" y="94" width="136" height="9" rx="4.5" fill="#1F2D42"/><rect x="92" y="94" width="136.0" height="9" rx="4.5" fill="#EFA598"/><text x="278" y="103" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">218</text>
+  </g>
 </svg>

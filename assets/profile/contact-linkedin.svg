@@ -1,22 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="122" height="42" viewBox="0 0 122 42" role="img" aria-labelledby="t d">
-<title id="t">LinkedIn</title><desc id="d">LinkedIn</desc>
-<defs>
-<linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
-  <stop stop-color="#202e49"/><stop offset=".48" stop-color="#141f33"/><stop offset="1" stop-color="#101925"/>
-</linearGradient>
-<linearGradient id="card" x2="0" y2="1"><stop stop-color="#283a54"/><stop offset="1" stop-color="#182535"/></linearGradient>
-<linearGradient id="ribbon"><stop stop-color="#4d6593"/><stop offset=".48" stop-color="#a6bde3"/><stop offset="1" stop-color="#506b9a"/></linearGradient>
-<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#819bbb" opacity=".18" stroke-width=".8"/></pattern>
-<style>
-  .swing {transform-origin:161px 3px;animation:swing 4.5s ease-in-out 2}
-  .satellite {transform-origin:center;transform-box:fill-box;animation:orbit 14s linear 1}
-  .signal {stroke-dasharray:4 110;animation:signal 3.3s linear 3}
-  @keyframes swing{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
-  @keyframes orbit{to{transform:rotate(360deg)}}
-  @keyframes signal{to{stroke-dashoffset:-114}}
-  @media(prefers-reduced-motion:reduce){.swing,.satellite,.signal{animation:none!important}}
-</style>
-</defs>
-<rect x="1" y="1" width="120" height="40" rx="16" fill="url(#bg)" stroke="#35455e"/>
-<g transform="translate(11 10)"><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="#9dbdff"/><text x="4" y="18" fill="#9dbdff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start" letter-spacing="0">in</text></g><text x="44" y="27" fill="#f4f7ff" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start" letter-spacing="0">LinkedIn</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="44" viewBox="0 0 116 44" role="img" aria-label="LinkedIn">
+  <rect x=".5" y=".5" width="115" height="43" rx="9" fill="#1A2433" stroke="#52627D"/>
+  <g transform="translate(11 12) scale(.82)" fill="none" stroke="#E4EAF6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="22" height="22" rx="4"/><path d="M7 10v8m5-8v8m0-5c0-4 6-4 6 0v5"/><circle cx="7" cy="6.5" r=".8"/></g>
+  <text x="37" y="28" font-family="system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="650" fill="#E4EAF6">LinkedIn</text>
 </svg>
