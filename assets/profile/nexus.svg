@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="896" height="146" viewBox="0 0 896 146" role="img" aria-labelledby="t d">
+<title id="t">NEXUS AI</title><desc id="d">Faulty service in the top three in 53 of 60 cases</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#202e49"/><stop offset=".48" stop-color="#141f33"/><stop offset="1" stop-color="#101925"/>
+</linearGradient>
+<linearGradient id="card" x2="0" y2="1"><stop stop-color="#283a54"/><stop offset="1" stop-color="#182535"/></linearGradient>
+<linearGradient id="ribbon"><stop stop-color="#4d6593"/><stop offset=".48" stop-color="#a6bde3"/><stop offset="1" stop-color="#506b9a"/></linearGradient>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#819bbb" opacity=".18" stroke-width=".8"/></pattern>
+<style>
+  .swing {transform-origin:161px 3px;animation:swing 4.5s ease-in-out 2}
+  .satellite {transform-origin:center;transform-box:fill-box;animation:orbit 14s linear 1}
+  .signal {stroke-dasharray:4 110;animation:signal 3.3s linear 3}
+  @keyframes swing{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes signal{to{stroke-dashoffset:-114}}
+  @media(prefers-reduced-motion:reduce){.swing,.satellite,.signal{animation:none!important}}
+</style>
+</defs>
+<rect x="1" y="1" width="894" height="144" rx="16" fill="url(#bg)" stroke="#35455e"/>
+<rect x="1" y="1" width="5" height="142" rx="2" fill="#ffab91" stroke="none"/><text x="26" y="35" fill="#ffab91" font-family="Consolas,Menlo,monospace" font-size="13" font-weight="650" text-anchor="start" letter-spacing="1.5">TRACING A SERVICE OUTAGE</text><text x="24" y="83" fill="#f4f7ff" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" text-anchor="start" letter-spacing="-0.8">NEXUS AI</text><text x="26" y="116" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Faulty service in the top three in 53 of 60 cases</text><rect x="602" y="12" width="275" height="121" rx="10" fill="#121e31" stroke="#35455e"/><rect x="603" y="13" width="273" height="119" rx="10" fill="url(#grid)" stroke="none"/><g transform="translate(609 15)"><path d="M37 53H220" stroke="#638097" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M37 53H220" stroke="#ffab91" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="signal"/><path d="M78 49l5 4-5 4" stroke="#ffab91" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M170 49l5 4-5 4" stroke="#ffab91" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="36" cy="53" r="12" fill="#1a273b" stroke="#ffab91" stroke-width="1.5"/><circle cx="36" cy="53" r="3.5" fill="#ffab91" stroke="none" stroke-width="1"/><text x="36" y="85" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="550" text-anchor="middle" letter-spacing="0">Stripe</text><circle cx="128" cy="53" r="12" fill="#1a273b" stroke="#cfb5ff" stroke-width="1.5"/><circle cx="128" cy="53" r="3.5" fill="#cfb5ff" stroke="none" stroke-width="1"/><text x="128" y="85" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="550" text-anchor="middle" letter-spacing="0">Payments</text><circle cx="220" cy="53" r="12" fill="#1a273b" stroke="#9dbdff" stroke-width="1.5"/><circle cx="220" cy="53" r="3.5" fill="#9dbdff" stroke="none" stroke-width="1"/><text x="220" y="85" fill="#bdcbe0" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="550" text-anchor="middle" letter-spacing="0">Gateway</text></g>
+</svg>
