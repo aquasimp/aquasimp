@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="154" viewBox="0 0 800 154" role="img" aria-labelledby="title desc">
+  <title id="title">How the simulated dependency outage spreads</title>
+  <desc id="desc">Timeouts start at the Stripe API, cause payment errors, and reach the API gateway. Arrows show the direction of the failure.</desc>
+  <style>
+    .label { font: bold 30px Arial, sans-serif; fill: #f9f5e9 }
+    .signal { font: 24px Consolas, monospace; fill: #ffad8d }
+    .pulse { animation: travel 3.4s ease-out 2; opacity: 0 }
+    @keyframes travel { 0% { transform: translateX(0); opacity: 0 } 12% { opacity: 1 } 75% { opacity: 1 } 100% { transform: translateX(494px); opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none } }
+  </style>
+  <rect width="800" height="154" rx="10" fill="#222321"/>
+  <path d="M145 76H641" fill="none" stroke="#9e8d7f" stroke-width="2"/>
+  <path d="m259 69 10 7-10 7m243-14 10 7-10 7" fill="none" stroke="#ffad8d" stroke-width="3"/>
+  <g fill="#222321" stroke="#ffad8d" stroke-width="3">
+    <circle cx="150" cy="76" r="8"/><circle cx="397" cy="76" r="8"/><circle cx="644" cy="76" r="8"/>
+  </g>
+  <circle class="pulse" cx="150" cy="76" r="4.5" fill="#fff6dd"/>
+  <g text-anchor="middle">
+    <g class="label"><text x="150" y="46">Stripe API</text><text x="397" y="46">Payments</text><text x="644" y="46">API gateway</text></g>
+    <g class="signal"><text x="150" y="124">times out</text><text x="397" y="124">calls fail</text><text x="644" y="124">errors surface</text></g>
+  </g>
+</svg>
