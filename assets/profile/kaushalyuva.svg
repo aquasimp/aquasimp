@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 896 148" width="896" height="148" role="img" aria-labelledby="title">
   <title id="title">KaushalYuva</title>
   <style>
-    text { font-family: system-ui, "Segoe UI", sans-serif; fill: #f4f4f2; }
+    text { font-family: system-ui, "Segoe UI", sans-serif; fill: #F4F4F4; }
     .mono { font-family: ui-monospace, Consolas, monospace; }
     .label { font-weight: 700; }
-    .detail { fill: #c1cbdc; }
-    .accent { stroke: #f0a195; }
-    .glyph { fill: none; stroke: #afc1f2; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { fill: #CACACA; }
+    .accent { stroke: #B1B1B1; }
+    .glyph { fill: none; stroke: #C1C1C1; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     @media (prefers-reduced-motion: no-preference) {
       .glyph .accent { animation: highlight 2.2s ease-in-out infinite; }
       .live-pill { animation: dot 2s ease-in-out infinite; }
@@ -18,18 +18,18 @@
     @keyframes dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
   </style>
   <defs>
-    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#222d40"/><stop offset=".65" stop-color="#161d29"/><stop offset="1" stop-color="#1a202b"/></linearGradient>
-    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#acbce0" stroke-opacity=".14"/></pattern>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#2D2D2D"/><stop offset=".65" stop-color="#1B1B1B"/><stop offset="1" stop-color="#232323"/></linearGradient>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#BBBBBB" stroke-opacity=".14"/></pattern>
   </defs>
-  <rect x=".5" y=".5" width="895" height="147" rx="14" fill="url(#surface)" stroke="#47546a"/>
-  <rect x="1" y="1" width="5" height="146" rx="2" fill="#8CD4BD"/>
-  <circle cx="32" cy="29" r="3.5" fill="#8CD4BD" class="live-pill"/>
-  <text x="40" y="33" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#8CD4BD">SIH 2026 · PS 26246 · LIVE ON VERCEL</text>
+  <rect x=".5" y=".5" width="895" height="147" rx="14" fill="url(#surface)" stroke="#535353"/>
+  <rect x="1" y="1" width="5" height="146" rx="2" fill="#BEBEBE"/>
+  <circle cx="32" cy="29" r="3.5" fill="#BEBEBE" class="live-pill"/>
+  <text x="40" y="33" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#BEBEBE">SIH 2026 · PS 26246 · LIVE ON VERCEL</text>
   <text x="28" y="76" font-size="33" class="label">KaushalYuva</text>
-  <text x="28" y="110" font-size="18.5" fill="#EFAC9E">3.41% 12M forecast WAPE · 97–218 seats rebalanced</text>
+  <text x="28" y="110" font-size="18.5" fill="#B9B9B9">3.41% 12M forecast WAPE · 97–218 seats rebalanced</text>
   <g transform="translate(578 13)">
-    <rect width="292" height="122" rx="9" fill="#141E2D" stroke="#46536b"/>
+    <rect width="292" height="122" rx="9" fill="#1D1D1D" stroke="#525252"/>
     <rect width="292" height="122" rx="9" fill="url(#grid)"/>
-    <rect x="12" y="10" width="268" height="22" rx="6" fill="#142334" stroke="#2D4A5E"/><text x="146" y="25" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#8CD4BD">12M WAPE: 6.93% naive → 3.41% (-50.8%)</text><text x="12" y="53" font-size="11.5" fill="#C1CBDC">Strict</text><rect x="92" y="44" width="136" height="9" rx="4.5" fill="#1F2D42"/><rect x="92" y="44" width="59.8" height="9" rx="4.5" fill="#8FA5D8"/><text x="278" y="53" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">97</text><text x="12" y="78" font-size="11.5" fill="#C1CBDC">Moderate</text><rect x="92" y="69" width="136" height="9" rx="4.5" fill="#1F2D42"/><rect x="92" y="69" width="87.0" height="9" rx="4.5" fill="#8CD4BD"/><text x="278" y="78" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">140</text><text x="12" y="103" font-size="11.5" fill="#C1CBDC">Permissive</text><rect x="92" y="94" width="136" height="9" rx="4.5" fill="#1F2D42"/><rect x="92" y="94" width="136.0" height="9" rx="4.5" fill="#EFA598"/><text x="278" y="103" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">218</text>
+    <rect x="12" y="10" width="268" height="22" rx="6" fill="#212121" stroke="#454545"/><text x="146" y="25" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#BEBEBE">12M WAPE: 6.93% naive → 3.41% (-50.8%)</text><text x="12" y="53" font-size="11.5" fill="#CACACA">Strict</text><rect x="92" y="44" width="136" height="9" rx="4.5" fill="#2C2C2C"/><rect x="92" y="44" width="59.8" height="9" rx="4.5" fill="#949494"/><text x="278" y="53" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F4">97</text><text x="12" y="78" font-size="11.5" fill="#CACACA">Moderate</text><rect x="92" y="69" width="136" height="9" rx="4.5" fill="#2C2C2C"/><rect x="92" y="69" width="87.0" height="9" rx="4.5" fill="#BEBEBE"/><text x="278" y="78" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F4">140</text><text x="12" y="103" font-size="11.5" fill="#CACACA">Permissive</text><rect x="92" y="94" width="136" height="9" rx="4.5" fill="#2C2C2C"/><rect x="92" y="94" width="136.0" height="9" rx="4.5" fill="#EFEFEF"/><text x="278" y="103" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F4">218</text>
   </g>
 </svg>

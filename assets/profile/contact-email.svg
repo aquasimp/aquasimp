@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="116" height="44" viewBox="0 0 116 44" role="img" aria-label="Email me">
-  <rect x=".5" y=".5" width="115" height="43" rx="9" fill="#EBA397" stroke="#F5BBAF"/>
-  <g transform="translate(11 12) scale(.82)" fill="none" stroke="#211C24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="m2 6 10 7L22 6"/></g>
-  <text x="37" y="28" font-family="system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="650" fill="#211C24">Email me</text>
+  <rect x=".5" y=".5" width="115" height="43" rx="9" fill="#D7D7D7" stroke="#E7E7E7"/>
+  <g transform="translate(11 12) scale(.82)" fill="none" stroke="#1E1E1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"/><path d="m2 6 10 7L22 6"/></g>
+  <text x="37" y="28" font-family="system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="650" fill="#1E1E1E">Email me</text>
 </svg>

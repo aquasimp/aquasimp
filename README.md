@@ -7,13 +7,15 @@
 
 # Anurag Anand
 
-Computer science (**AI & ML**) undergraduate at **Government Engineering College, Jamui** — building **applied ML pipelines** and the **full-stack web interfaces** people use to inspect and test them.
+I study computer science (AI and ML) at Government Engineering College, Jamui. My projects include Java backends, web apps, and machine learning systems I can test against real data or known cases.
 
-[Try KaushalYuva Live ↗](https://kaushalyuva.vercel.app/scenarios?preset=rec01) · [Try AICTE Scrutiny ↗](https://aicte-scrutiny.vercel.app) · [Selected projects](#selected-projects) · [Hackathons](#hackathons-and-leadership) · [Contact](#contact)
+[Invictus](#invictus) · [Selected projects](#selected-projects) · [Hackathons](#hackathons-and-leadership) · [Contact](#contact)
 
-## About me
+## Invictus
 
-I build systems where every prediction can be checked against ground truth. In **KaushalYuva**, a linear-programming solver lets policymakers adjust donor-protection rules and watch district seat allocations change in real time. In **NEXUS AI**, I plant faults across a nine-service queueing simulator to verify whether the investigator pinpoints the true root cause. In **DepthWizard**, I put predicted rooftop elevations next to airborne LiDAR rasters to measure exactly where single-view vision holds—and where skyscrapers still under-predict.
+I built [Invictus](https://github.com/aquasimp/Invictus) to run a college hackathon from check-in to certificates. It uses Java 21, Spring Boot, Thymeleaf, and H2. Each scorecard refers to the revision the judge actually reviewed. The app publishes results once every current submission has been scored by the same panel.
+
+[Run the seeded event](https://github.com/aquasimp/Invictus#run-the-seeded-event) · [Read the workflow tests](https://github.com/aquasimp/Invictus/blob/main/src/test/java/college/invictus/EventWorkflowTest.java)
 
 ## Tech stack
 
@@ -106,7 +108,6 @@ I build systems where every prediction can be checked against ground truth. In *
 | **[GoldenHour](https://github.com/aquasimp/IIT-Bombay-Hackathon)** | Built for **IIT Bombay Techfest × AWS Campus to Cloud**: bilingual post-debit cyber-fraud recovery pipeline using `AWS Step Functions`, `Textract`, `Bedrock`, `Transcribe` (`hi-IN`), and S3 Object Lock. |
 | **[PashuPoshan](https://github.com/aquasimp/PashuPoshan)** | Offline-first dairy feed & silage quality PWA + Android app (`FastAPI`, `Next.js 14`, `Capacitor`) combining NIR chemometrics (`PLSR`, `SVR`, `Random Forest`) and computer vision with **64 automated tests**. |
 | **[Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper)** | Python AST + C3 MRO refactoring-risk CLI (`NetworkX`, `Tree-sitter`) with **51 ms–488 ms** latency benchmarks, **39 pytest tests**, and green CI. [Try fixture](https://github.com/aquasimp/blast-radius-mapper/tree/master/tests/fixtures/simple_project) |
-| **[Invictus](https://github.com/aquasimp/Invictus)** | College hackathon backend (`Java 21`, `Spring Boot`, `H2`) tracking submission revision locks, judge scorecard parity, tie-breaking rules, and verifiable PDF certificates. [Workflow test](https://github.com/aquasimp/Invictus/blob/main/src/test/java/college/invictus/EventWorkflowTest.java) |
 | **[Qwack](https://github.com/aquasimp/quack)** · [Live ↗](https://quack-rose.vercel.app) | Campus messaging platform (`Next.js 16`, `Web Crypto`, `MongoDB`) with client-side `ECDH + AES-256-GCM` encryption, **68 passing tests**, and green CI. |
 
 <details>

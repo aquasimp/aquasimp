@@ -42,38 +42,38 @@ MILESTONES = [
 AXES = [
     {
         "label": "Languages",
-        "color": "#F2AD9F",
+        "color": "#CCCCCC",
         "mark": '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-3 16"/>',
         "skills": ["Python", "TypeScript", "JavaScript (ES6+)", "Java", "SQL"],
     },
     {
         "label": "ML & Data",
-        "color": "#ABC8F8",
+        "color": "#DDDDDD",
         "mark": (
             '<path d="m5 16 7-10 7 10H5Z"/>'
-            '<g fill="#1B2637"><circle cx="5" cy="16" r="2.4"/><circle cx="12" cy="6" r="2.4"/><circle cx="19" cy="16" r="2.4"/></g>'
+            '<g fill="#252525"><circle cx="5" cy="16" r="2.4"/><circle cx="12" cy="6" r="2.4"/><circle cx="19" cy="16" r="2.4"/></g>'
         ),
         "skills": ["PyTorch", "LightGBM", "scikit-learn", "statsmodels", "TreeSHAP", "PuLP", "Pandas", "NumPy"],
     },
     {
         "label": "Web & Backend",
-        "color": "#8CD4BD",
+        "color": "#BEBEBE",
         "mark": '<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h2m-2 11h2"/>',
         "skills": ["Next.js", "React", "FastAPI", "Node.js", "Spring Boot", "Tailwind CSS", "Three.js", "SSE / REST"],
     },
     {
         "label": "Geo, Data & Ops",
-        "color": "#CEB4F0",
+        "color": "#AFAFAF",
         "mark": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-14 1v9"/>',
         "skills": ["PostgreSQL", "SQLite", "MongoDB", "rasterio", "Docker", "GitHub Actions", "pytest", "Playwright"],
     },
 ]
 
 AWARDS = [
-    ("Presenter", "India Innovates", "Bharat Mandapam, New Delhi", "#E99183", "#F2AB9E"),
-    ("Chief coordinator", "TEJAS India", "GEC Jamui · Judging & ops", "#AEC1F1", "#C2CFF2"),
-    ("Systems builder", "SIH 2026", "MSDE, ISRO/SAC & AICTE tracks", "#8CD4BD", "#9CE0CB"),
-    ("Participant", "IIT Bombay × AWS", "Techfest Campus to Cloud", "#CEB4F0", "#DBC7F5"),
+    ("Presenter", "India Innovates", "Bharat Mandapam, New Delhi", "#D2D2D2", "#B9B9B9"),
+    ("Chief coordinator", "TEJAS India", "GEC Jamui · Judging & ops", "#C0C0C0", "#CFCFCF"),
+    ("Systems builder", "SIH 2026", "MSDE, ISRO/SAC & AICTE tracks", "#BEBEBE", "#D0D0D0"),
+    ("Participant", "IIT Bombay × AWS", "Techfest Campus to Cloud", "#AFAFAF", "#CFCFCF"),
 ]
 
 
@@ -90,30 +90,31 @@ def write_svg(filename: str, content: str) -> None:
 def builder_pass(portrait_b64: str) -> str:
     return f'''<g class="pass">
     <rect x="137" y="-18" width="28" height="93" rx="2" fill="url(#strap)" />
-    <path d="M143 -14v76m16 -76v76" stroke="#9DAEDC" stroke-opacity=".32" stroke-dasharray="1 3" />
-    <rect x="142" y="66" width="18" height="33" rx="5" fill="#7B899D" />
-    <rect x="133" y="62" width="36" height="17" rx="5" fill="url(#metal)" stroke="#C3D0E1" />
-    <rect x="49" y="93" width="210" height="285" rx="15" fill="#070D16" opacity=".65" />
+    <path d="M143 -14v76m16 -76v76" stroke="#AEAEAE" stroke-opacity=".32" stroke-dasharray="1 3" />
+    <rect x="142" y="66" width="18" height="33" rx="5" fill="#878787" />
+    <rect x="133" y="62" width="36" height="17" rx="5" fill="url(#metal)" stroke="#CECECE" />
+    <rect x="49" y="93" width="210" height="285" rx="15" fill="#0E0E0E" opacity=".65" />
     <g clip-path="url(#pass-edge)">
-      <rect x="46" y="88" width="210" height="285" fill="#181F2A" />
-      <rect x="46" y="88" width="210" height="36" fill="#E99183" />
-      <rect x="132" y="96" width="38" height="6" rx="3" fill="#181F2A" />
-      <text x="60" y="114" class="mono" font-size="10.5" fill="#201B24">BUILDER PASS</text>
-      <text x="242" y="114" class="mono" font-size="10.5" fill="#201B24" text-anchor="end">2026</text>
+      <rect x="46" y="88" width="210" height="285" fill="#222222" />
+      <rect x="46" y="88" width="210" height="36" fill="#D2D2D2" />
+      <rect x="132" y="96" width="38" height="6" rx="3" fill="#222222" />
+      <text x="60" y="114" class="mono" font-size="10.5" fill="#1D1D1D">BUILDER PASS</text>
+      <text x="242" y="114" class="mono" font-size="10.5" fill="#1D1D1D" text-anchor="end">2026</text>
       <rect x="60" y="137" width="182" height="134" rx="8" fill="url(#photo)" />
       <g clip-path="url(#portrait-edge)">
-        <circle cx="151" cy="212" r="59" fill="none" stroke="#97AEF5" stroke-opacity=".28" />
-        <image href="data:image/webp;base64,{portrait_b64}" x="79" y="135" width="144" height="144" />
+        <circle cx="151" cy="212" r="59" fill="none" stroke="#AEAEAE" stroke-opacity=".28" />
+        <image class="portrait" href="data:image/webp;base64,{portrait_b64}" x="79" y="135" width="144" height="144" />
       </g>
-      <rect x="60.5" y="137.5" width="181" height="133" rx="7.5" fill="none" stroke="#8393BA" stroke-opacity=".37" />
-      <text x="60" y="298" fill="#F4F4F2" font-size="25" font-weight="700" letter-spacing="-.7">Anurag Anand</text>
-      <text x="61" y="318" fill="#B9C5D8" font-size="13.8">AI / ML &amp; Full-Stack</text>
-      <path d="M61 333H241" stroke="#384557" />
-      <text x="61" y="355" class="mono" fill="#C2CEF1" font-size="12">@aquasimp</text>
-      <path d="M183 342v14m8 -14v14m9 -14v14m8 -14v14m7 -14v14m8 -14v14m10 -14v14m7 -14v14" stroke="#BCC7DE" stroke-width="1.3" />
-      <path d="M187 342v14m11 -14v14m14 -14v14m7 -14v14m8 -14v14m10 -14v14" stroke="#E99183" stroke-width="2.2" />
+      <rect x="60.5" y="137.5" width="181" height="133" rx="7.5" fill="none" stroke="#929292" stroke-opacity=".37" />
+      <text x="60" y="298" fill="#F4F4F4" font-size="25" font-weight="700" letter-spacing="-.7">Anurag Anand</text>
+      <text x="61" y="318" fill="#C4C4C4" font-size="13.8">AI / ML &amp; Full-Stack</text>
+      <path d="M61 333H241" stroke="#444444" />
+      <text x="61" y="355" class="mono" fill="#CECECE" font-size="12">@aquasimp</text>
+      <path d="M183 342v14m8 -14v14m9 -14v14m8 -14v14m7 -14v14m8 -14v14m10 -14v14m7 -14v14" stroke="#C6C6C6" stroke-width="1.3" />
+      <path d="M187 342v14m11 -14v14m14 -14v14m7 -14v14m8 -14v14m10 -14v14" stroke="#D2D2D2" stroke-width="2.2" />
+      <rect x="0" y="88" width="74" height="285" fill="url(#pass-light)" class="pass-sheen" />
     </g>
-    <rect x="46.5" y="88.5" width="209" height="284" rx="14.5" fill="none" stroke="#7989A9" stroke-opacity=".58" />
+    <rect x="46.5" y="88.5" width="209" height="284" rx="14.5" fill="none" stroke="#888888" stroke-opacity=".58" />
   </g>'''
 
 
@@ -166,8 +167,8 @@ def build_journey(portrait_b64: str) -> None:
     </g>'''
             )
 
-        timeline_markup = f'''<path d="M5 {spine_top}v{spine_len}" fill="none" stroke="#43516A" stroke-width="1.5" />
-    <path class="timeline-trace" d="M5 {spine_top}v{spine_len}" pathLength="{spine_len}" fill="none" stroke="#E99183" stroke-width="2.2" stroke-linecap="round" />
+        timeline_markup = f'''<path d="M5 {spine_top}v{spine_len}" fill="none" stroke="#505050" stroke-width="1.5" />
+    <path class="timeline-trace" d="M5 {spine_top}v{spine_len}" pathLength="{spine_len}" fill="none" stroke="#D2D2D2" stroke-width="2.2" stroke-linecap="round" />
     ''' + "\n    ".join(rows)
 
         pass_attr = f' transform="{layout["pass"]}"' if layout["pass"] else ""
@@ -186,27 +187,35 @@ def build_journey(portrait_b64: str) -> None:
   <desc id="description">A hanging builder pass for Anurag Anand next to a timeline from GEC Jamui to India Innovates, TEJAS India Hackathon, and applied AI systems.</desc>
   <defs>
     <style>
-      svg {{ font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F4F2; }}
+      svg {{ font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #F4F4F4; }}
       .mono {{ font-family: ui-monospace, Consolas, monospace; font-weight: 700; }}
-      .eyebrow {{ font-size: 11.5px; letter-spacing: 1.4px; fill: #8CD4BD; }}
+      .eyebrow {{ font-size: 11.5px; letter-spacing: 1.4px; fill: #BEBEBE; }}
       .headline {{ font-size: {layout["heading_size"]}px; font-weight: 700; letter-spacing: -1.6px; }}
-      .subtitle {{ font-size: {13.5 if compact else 14.5}px; fill: #B7C2D2; }}
-      .date, .current-date {{ font-size: 13px; fill: #B8C8F8; }}
-      .current-date {{ fill: #F3A99A; }}
+      .subtitle {{ font-size: {13.5 if compact else 14.5}px; fill: #C1C1C1; }}
+      .date, .current-date {{ font-size: 13px; fill: #C8C8C8; }}
+      .current-date {{ fill: #EEEEEE; }}
       .milestone {{ font-size: {16 if compact else 17}px; font-weight: 650; }}
-      .detail {{ font-size: {12.5 if compact else 13.8}px; fill: #B7C2D2; }}
-      .milestone-dot {{ fill: #141A24; stroke: #A6B9F1; stroke-width: 1.5; }}
-      .current-dot {{ fill: #F3A99A; }}
-      .live-dot {{ fill: #8CD4BD; }}
+      .detail {{ font-size: {12.5 if compact else 13.8}px; fill: #C1C1C1; }}
+      .milestone-dot {{ fill: #171717; stroke: #B9B9B9; stroke-width: 1.5; }}
+      .current-dot {{ fill: #EEEEEE; }}
+      .live-dot {{ fill: #BEBEBE; }}
       .pass {{ transform-origin: 151px 0; transform: rotate(-3.5deg); }}
+      .portrait {{ filter: grayscale(1); }}
+      .pass-sheen {{ opacity: 0; }}
       .timeline-trace {{ opacity: 0; stroke-dasharray: 18 {spine_len + 12}; stroke-dashoffset: 19; }}
       @media (prefers-reduced-motion: no-preference) {{
         .pass {{ animation: settle 2.8s ease-in-out; }}
+        .pass-sheen {{ animation: pass-light 1.25s .46s ease-in-out; }}
         .timeline-trace {{ animation: trace 1.6s .45s ease-in-out; }}
         .current-dot {{ animation: arrive .65s 1.6s ease-out; }}
         .live-dot {{ animation: pulse 2.4s ease-in-out infinite; }}
       }}
-      svg:target .pass, svg:target .timeline-trace, svg:target .current-dot, svg:target .live-dot {{ animation: none; }}
+      svg:target * {{ animation: none; }}
+      @keyframes pass-light {{
+        0% {{ transform: translateX(-25px) skewX(-12deg); opacity: 0; }}
+        32%, 66% {{ opacity: .32; }}
+        100% {{ transform: translateX(345px) skewX(-12deg); opacity: 0; }}
+      }}
       @keyframes settle {{
         0%, 100% {{ transform: rotate(-3.5deg); }}
         23% {{ transform: rotate(2.3deg); }}
@@ -220,8 +229,8 @@ def build_journey(portrait_b64: str) -> None:
         100% {{ opacity: 0; stroke-dashoffset: -{spine_len + 2}; }}
       }}
       @keyframes arrive {{
-        0%, 100% {{ stroke: #F3A99A; stroke-width: 0; stroke-opacity: 0; }}
-        30% {{ stroke: #F3A99A; stroke-width: 7; stroke-opacity: .35; }}
+        0%, 100% {{ stroke: #EEEEEE; stroke-width: 0; stroke-opacity: 0; }}
+        30% {{ stroke: #EEEEEE; stroke-width: 7; stroke-opacity: .35; }}
       }}
       @keyframes pulse {{
         0%, 100% {{ opacity: 1; }}
@@ -229,35 +238,40 @@ def build_journey(portrait_b64: str) -> None:
       }}
     </style>
     <linearGradient id="background" x2="1" y2="1">
-      <stop stop-color="#1C2533" />
-      <stop offset=".68" stop-color="#141A24" />
-      <stop offset="1" stop-color="#171C27" />
+      <stop stop-color="#262626" />
+      <stop offset=".68" stop-color="#171717" />
+      <stop offset="1" stop-color="#1D1D1D" />
     </linearGradient>
     <radialGradient id="stage" cx=".5" cy=".4" r=".74">
-      <stop stop-color="#293754" />
-      <stop offset="1" stop-color="#171E2E" />
+      <stop stop-color="#393939" />
+      <stop offset="1" stop-color="#202020" />
     </radialGradient>
     <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
-      <path d="M23 0H0V23" fill="none" stroke="#A5B6E7" stroke-opacity=".11" />
+      <path d="M23 0H0V23" fill="none" stroke="#B6B6B6" stroke-opacity=".11" />
     </pattern>
     <linearGradient id="strap">
-      <stop stop-color="#475C96" />
-      <stop offset=".53" stop-color="#647DB7" />
-      <stop offset="1" stop-color="#495C93" />
+      <stop stop-color="#454545" />
+      <stop offset=".53" stop-color="#737373" />
+      <stop offset="1" stop-color="#3C3C3C" />
     </linearGradient>
     <linearGradient id="metal" x2="0" y2="1">
-      <stop stop-color="#B0BCCE" />
-      <stop offset="1" stop-color="#778699" />
+      <stop stop-color="#D9D9D9" />
+      <stop offset="1" stop-color="#777777" />
     </linearGradient>
     <linearGradient id="photo" x2="1" y2="1">
-      <stop stop-color="#162033" />
-      <stop offset="1" stop-color="#0E1522" />
+      <stop stop-color="#242424" />
+      <stop offset="1" stop-color="#151515" />
+    </linearGradient>
+    <linearGradient id="pass-light">
+      <stop stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset=".52" stop-color="#FFFFFF" stop-opacity=".72" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
     <clipPath id="stage-edge"><rect width="{sw}" height="{sh}" rx="13" /></clipPath>
     <clipPath id="pass-edge"><rect x="46" y="88" width="210" height="285" rx="15" /></clipPath>
     <clipPath id="portrait-edge"><rect x="60" y="137" width="182" height="134" rx="8" /></clipPath>
   </defs>
-  <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="20" fill="url(#background)" stroke="#3E4A60" />
+  <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="20" fill="url(#background)" stroke="#494949" />
   <g transform="translate({sx} {sy})">
     <g clip-path="url(#stage-edge)">
       <rect width="{sw}" height="{sh}" fill="url(#stage)" />
@@ -266,14 +280,14 @@ def build_journey(portrait_b64: str) -> None:
         {builder_pass(portrait_b64)}
       </g>
     </g>
-    <rect x=".5" y=".5" width="{sw - 1}" height="{sh - 1}" rx="12.5" fill="none" stroke="#566584" stroke-opacity=".58" />
+    <rect x=".5" y=".5" width="{sw - 1}" height="{sh - 1}" rx="12.5" fill="none" stroke="#646464" stroke-opacity=".58" />
   </g>
   <g transform="translate({cx} {cy})">
     <circle cx="4" cy="{eyebrow_y - 4}" r="3.5" class="live-dot" />
     <text x="14" y="{eyebrow_y}" class="mono eyebrow">GEC JAMUI · BIHAR, INDIA</text>
     <text x="0" y="{head_y}" class="headline">The journey so far</text>
     <text x="1" y="{sub_y}" class="subtitle">{sub_txt}</text>
-    <path d="M0 {rule_y}H{rule_w}" stroke="#3B475D" />
+    <path d="M0 {rule_y}H{rule_w}" stroke="#464646" />
     {timeline_markup}
   </g>
 </svg>'''
@@ -318,16 +332,16 @@ def circuit_branch(cx: float, cy: float, rim: float, end_x: float, end_y: float,
       <path d="{route}" stroke-width="7" opacity=".09"/>
       <path d="{route}" stroke-width="1.8" opacity=".75"/>
       <path class="signal" d="{route}" pathLength="100"/>
-      <path class="spark" d="{route}" pathLength="100" stroke="#F4F8FF"/>
+      <path class="spark" d="{route}" pathLength="100" stroke="#F8F8F8"/>
     </g>'''
     sockets = f'''<g stroke="{color}" style="{delay}">
       <g transform="rotate({angle - 21.6:.2f} {cx:.2f} {cy:.2f})" fill="none" stroke-linecap="round">
         <circle cx="{cx:.2f}" cy="{cy:.2f}" r="{rim}" stroke-width="2.2" pathLength="100" stroke-dasharray="12 88"/>
         <circle class="launch" cx="{cx:.2f}" cy="{cy:.2f}" r="{rim}" stroke-width="7" pathLength="100" stroke-dasharray="12 88"/>
       </g>
-      <circle cx="{x:.3f}" cy="{y:.3f}" r="3.3" fill="#141F30" stroke-width="1.7"/>
+      <circle cx="{x:.3f}" cy="{y:.3f}" r="3.3" fill="#1E1E1E" stroke-width="1.7"/>
       <circle class="arrival" cx="{end_x:.3f}" cy="{end_y:.3f}" r="8" fill="none" stroke-width="2"/>
-      <circle cx="{end_x:.3f}" cy="{end_y:.3f}" r="4.3" fill="#172132" stroke-width="1.7"/>
+      <circle cx="{end_x:.3f}" cy="{end_y:.3f}" r="4.3" fill="#202020" stroke-width="1.7"/>
       <circle cx="{end_x:.3f}" cy="{end_y:.3f}" r="1.5" fill="{color}" stroke="none"/>
     </g>'''
     return trace, sockets
@@ -375,7 +389,7 @@ def build_stack(portrait_b64: str) -> None:
             bus = f"{entry} V{badge_top - 6} H{indent if left else box_width - indent}"
             cards.append(
                 f'''<g class="axis" transform="translate({x:g} {y:g})" style="{delay}">
-      <rect x=".5" y=".5" width="{box_width - 1:g}" height="{box_height - 1:g}" rx="10" fill="#1A2433" stroke="#445268"/>
+      <rect x=".5" y=".5" width="{box_width - 1:g}" height="{box_height - 1:g}" rx="10" fill="#252525" stroke="#515151"/>
       <g fill="none" stroke="{axis["color"]}" stroke-linecap="round" stroke-linejoin="round">
         <path d="{bus}" stroke-opacity=".22"/>
         <path d="{bus}" class="bus-pulse" pathLength="100" stroke-width="2"/>
@@ -392,7 +406,8 @@ def build_stack(portrait_b64: str) -> None:
   <style>
     text {{ font-family: system-ui, "Segoe UI", sans-serif; }}
     .heading {{ font-size: {14.5 if compact else 18.5}px; font-weight: 700; }}
-    .skill {{ font-family: ui-monospace, Consolas, "Liberation Mono", monospace; fill: #EDF1F7; }}
+    .skill {{ font-family: ui-monospace, Consolas, "Liberation Mono", monospace; fill: #F1F1F1; }}
+    .portrait {{ filter: grayscale(1); }}
     .signal, .spark, .arrival, .launch, .bus-pulse {{ opacity: 0; }}
     .signal {{ stroke-width: 4; stroke-dasharray: 12 120; }}
     .spark {{ stroke-width: 2; stroke-dasharray: 3 129; }}
@@ -423,18 +438,18 @@ def build_stack(portrait_b64: str) -> None:
     }}
   </style>
   <defs>
-    <radialGradient id="night"><stop stop-color="#2A3952"/><stop offset="1" stop-color="#121A26"/></radialGradient>
+    <radialGradient id="night"><stop stop-color="#373737"/><stop offset="1" stop-color="#1B1B1B"/></radialGradient>
     <clipPath id="face"><circle r="{radius}"/></clipPath>
   </defs>
-  <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="15" fill="url(#night)" stroke="#47556B"/>
+  <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="15" fill="url(#night)" stroke="#545454"/>
   {chr(10).join("  " + t for t in traces)}
   {chr(10).join("  " + c for c in cards)}
   <g transform="translate({cx:g} {cy:g})">
-    <circle r="{rim}" fill="none" stroke="#627289" stroke-dasharray="1 3"/>
-    <circle r="{radius + 6}" fill="#1B2535" stroke="#92A4C2"/>
-    <circle r="{radius}" fill="#141C2B"/>
-    <image href="data:image/webp;base64,{portrait_b64}" x="{-radius * 1.15:.2f}" y="{-radius * 1.05:.2f}" width="{radius * 2.30:.2f}" height="{radius * 2.30:.2f}" clip-path="url(#face)"/>
-    <circle r="{radius}" fill="none" stroke="#D4B5AE"/>
+    <circle r="{rim}" fill="none" stroke="#707070" stroke-dasharray="1 3"/>
+    <circle r="{radius + 6}" fill="#242424" stroke="#A2A2A2"/>
+    <circle r="{radius}" fill="#1B1B1B"/>
+    <image class="portrait" href="data:image/webp;base64,{portrait_b64}" x="{-radius * 1.15:.2f}" y="{-radius * 1.05:.2f}" width="{radius * 2.30:.2f}" height="{radius * 2.30:.2f}" clip-path="url(#face)"/>
+    <circle r="{radius}" fill="none" stroke="#BBBBBB"/>
   </g>
   {chr(10).join("  " + s for s in sockets_list)}
 </svg>'''
@@ -445,12 +460,12 @@ def panel_shell(width: int, height: int, title: str, extra_css: str, contents: s
     return f'''<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title">
   <title id="title">{escape(title)}</title>
   <style>
-    text {{ font-family: system-ui, "Segoe UI", sans-serif; fill: #f4f4f2; }}
+    text {{ font-family: system-ui, "Segoe UI", sans-serif; fill: #F4F4F4; }}
     .mono {{ font-family: ui-monospace, Consolas, monospace; }}
     .label {{ font-weight: 700; }}
-    .detail {{ fill: #c1cbdc; }}
-    .accent {{ stroke: #f0a195; }}
-    .glyph {{ fill: none; stroke: #afc1f2; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }}
+    .detail {{ fill: #CACACA; }}
+    .accent {{ stroke: #B1B1B1; }}
+    .glyph {{ fill: none; stroke: #C1C1C1; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }}
     @media (prefers-reduced-motion: no-preference) {{
       .glyph .accent {{ animation: highlight 2.2s ease-in-out infinite; }}
       {extra_css}
@@ -462,10 +477,10 @@ def panel_shell(width: int, height: int, title: str, extra_css: str, contents: s
     @keyframes dot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: .35; }} }}
   </style>
   <defs>
-    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#222d40"/><stop offset=".65" stop-color="#161d29"/><stop offset="1" stop-color="#1a202b"/></linearGradient>
-    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#acbce0" stroke-opacity=".14"/></pattern>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#2D2D2D"/><stop offset=".65" stop-color="#1B1B1B"/><stop offset="1" stop-color="#232323"/></linearGradient>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#BBBBBB" stroke-opacity=".14"/></pattern>
   </defs>
-  <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="14" fill="url(#surface)" stroke="#47546a"/>
+  <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="14" fill="url(#surface)" stroke="#535353"/>
   {contents.strip()}
 </svg>'''
 
@@ -473,23 +488,23 @@ def panel_shell(width: int, height: int, title: str, extra_css: str, contents: s
 def kaushalyuva_chart() -> str:
     # Inner coordinate space: 292 x 122
     bars = [
-        ("Strict", 97, "#8FA5D8", 0.44),
-        ("Moderate", 140, "#8CD4BD", 0.64),
-        ("Permissive", 218, "#EFA598", 1.00),
+        ("Strict", 97, "#949494", 0.44),
+        ("Moderate", 140, "#BEBEBE", 0.64),
+        ("Permissive", 218, "#EFEFEF", 1.00),
     ]
     rows = []
     for i, (label, val, color, ratio) in enumerate(bars):
         y = 44 + i * 25
         bar_w = round(136 * ratio, 1)
         rows.append(
-            f'<text x="12" y="{y + 9}" font-size="11.5" fill="#C1CBDC">{label}</text>'
-            f'<rect x="92" y="{y}" width="136" height="9" rx="4.5" fill="#1F2D42"/>'
+            f'<text x="12" y="{y + 9}" font-size="11.5" fill="#CACACA">{label}</text>'
+            f'<rect x="92" y="{y}" width="136" height="9" rx="4.5" fill="#2C2C2C"/>'
             f'<rect x="92" y="{y}" width="{bar_w}" height="9" rx="4.5" fill="{color}"/>'
-            f'<text x="278" y="{y + 9}" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F2">{val}</text>'
+            f'<text x="278" y="{y + 9}" class="mono" font-size="11.5" font-weight="700" text-anchor="end" fill="#F4F4F4">{val}</text>'
         )
     return (
-        '<rect x="12" y="10" width="268" height="22" rx="6" fill="#142334" stroke="#2D4A5E"/>'
-        '<text x="146" y="25" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#8CD4BD">'
+        '<rect x="12" y="10" width="268" height="22" rx="6" fill="#212121" stroke="#454545"/>'
+        '<text x="146" y="25" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#BEBEBE">'
         '12M WAPE: 6.93% naive → 3.41% (-50.8%)</text>'
         + "".join(rows)
     )
@@ -498,22 +513,22 @@ def kaushalyuva_chart() -> str:
 def nexus_chart() -> str:
     # Inner coordinate space: 292 x 122
     return '''<g class="glyph">
-      <path d="M52 46 H240" stroke="#536685" stroke-width="2"/>
-      <path d="M52 46 H240" stroke="#E99183" stroke-width="3" stroke-dasharray="16 105" pathLength="100" class="packet"/>
-      <path d="M92 42 l6 4 -6 4 M192 42 l6 4 -6 4" stroke="#E99183" stroke-width="1.7"/>
-      <circle cx="50" cy="46" r="16" fill="none" stroke="#E99183" stroke-width="1.3" class="fault-ring"/>
-      <circle cx="50" cy="46" r="11" fill="#2A1C24" stroke="#E99183" stroke-width="1.8"/>
-      <circle cx="50" cy="46" r="3.5" fill="#E99183" stroke="none"/>
-      <circle cx="146" cy="46" r="11" fill="#1D263B" stroke="#CEB4F0" stroke-width="1.8"/>
-      <circle cx="146" cy="46" r="3.5" fill="#CEB4F0" stroke="none"/>
-      <circle cx="242" cy="46" r="11" fill="#1A273B" stroke="#ABC8F8" stroke-width="1.8"/>
-      <circle cx="242" cy="46" r="3.5" fill="#ABC8F8" stroke="none"/>
+      <path d="M52 46 H240" stroke="#646464" stroke-width="2"/>
+      <path d="M52 46 H240" stroke="#D2D2D2" stroke-width="3" stroke-dasharray="16 105" pathLength="100" class="packet"/>
+      <path d="M92 42 l6 4 -6 4 M192 42 l6 4 -6 4" stroke="#D2D2D2" stroke-width="1.7"/>
+      <circle cx="50" cy="46" r="16" fill="none" stroke="#D2D2D2" stroke-width="1.3" class="fault-ring"/>
+      <circle cx="50" cy="46" r="11" fill="#202020" stroke="#D2D2D2" stroke-width="1.8"/>
+      <circle cx="50" cy="46" r="3.5" fill="#D2D2D2" stroke="none"/>
+      <circle cx="146" cy="46" r="11" fill="#262626" stroke="#AFAFAF" stroke-width="1.8"/>
+      <circle cx="146" cy="46" r="3.5" fill="#AFAFAF" stroke="none"/>
+      <circle cx="242" cy="46" r="11" fill="#262626" stroke="#DDDDDD" stroke-width="1.8"/>
+      <circle cx="242" cy="46" r="3.5" fill="#DDDDDD" stroke="none"/>
     </g>
-    <text x="50" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#F2AB9E">Stripe API</text>
-    <text x="146" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#C1CBDC">Payments</text>
-    <text x="242" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#C1CBDC">Gateway</text>
-    <rect x="12" y="88" width="268" height="22" rx="6" fill="#131E2E" stroke="#3B4B66"/>
-    <text x="146" y="103" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#ABC8F8">0 FP · 72 ms delay · 53/60 Top-3</text>'''
+    <text x="50" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#B9B9B9">Stripe API</text>
+    <text x="146" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#CACACA">Payments</text>
+    <text x="242" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#CACACA">Gateway</text>
+    <rect x="12" y="88" width="268" height="22" rx="6" fill="#1D1D1D" stroke="#4A4A4A"/>
+    <text x="146" y="103" class="mono" font-size="10.2" font-weight="700" text-anchor="middle" fill="#DDDDDD">0 FP · 72 ms delay · 53/60 Top-3</text>'''
 
 
 def depthwizard_chart() -> str:
@@ -527,12 +542,12 @@ def depthwizard_chart() -> str:
             pts = [project(row, col), project(row, col + 1), project(row + 1, col + 1), project(row + 1, col)]
             d = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z"
             avg = (HEIGHTS[row][col] + HEIGHTS[row][col + 1] + HEIGHTS[row + 1][col + 1] + HEIGHTS[row + 1][col]) / 4
-            stroke = "#9DBEFF" if avg < 60 else "#E99F91"
-            fill = "#1D2E46" if avg < 60 else "#423346"
+            stroke = "#A0A0A0" if avg < 60 else "#F2F2F2"
+            fill = "#292929" if avg < 60 else "#464646"
             cls = ' class="roof"' if avg >= 60 else ""
             polys.append(f'<path{cls} d="{d}" stroke="{stroke}" stroke-width=".72" fill="{fill}"/>')
     return (
-        '<text x="12" y="17" class="mono" font-size="9.6" fill="#B7C2D2">PHL tile · 0–21 m</text>'
+        '<text x="12" y="17" class="mono" font-size="9.6" fill="#C1C1C1">PHL tile · 0–21 m</text>'
         + "".join(polys)
     )
 
@@ -542,7 +557,7 @@ def build_projects() -> None:
         {
             "slug": "kaushalyuva",
             "eyebrow": "SIH 2026 · PS 26246 · LIVE ON VERCEL",
-            "eyebrow_color": "#8CD4BD",
+            "eyebrow_color": "#BEBEBE",
             "live": True,
             "name": "KaushalYuva",
             "result": "3.41% 12M forecast WAPE · 97–218 seats rebalanced",
@@ -552,7 +567,7 @@ def build_projects() -> None:
         {
             "slug": "nexus",
             "eyebrow": "AUTONOMOUS SRE · 108 EPISODE BENCHMARK",
-            "eyebrow_color": "#ABC8F8",
+            "eyebrow_color": "#DDDDDD",
             "live": False,
             "name": "NEXUS AI",
             "result": "95.0% RCA accuracy · 88.3% top-3 localization",
@@ -562,7 +577,7 @@ def build_projects() -> None:
         {
             "slug": "depth",
             "eyebrow": "SIH 2026 · PS 26175 · ISRO / SAC",
-            "eyebrow_color": "#CEB4F0",
+            "eyebrow_color": "#AFAFAF",
             "live": False,
             "name": "DepthWizard",
             "result": "2.23 m median error · 0.88 Pearson r (670k px)",
@@ -574,7 +589,7 @@ def build_projects() -> None:
     for p in projects:
         # Desktop: 896 x 148
         eyebrow_x = 40 if p["live"] else 28
-        live_dot = '<circle cx="32" cy="29" r="3.5" fill="#8CD4BD" class="live-pill"/>' if p["live"] else ""
+        live_dot = '<circle cx="32" cy="29" r="3.5" fill="#BEBEBE" class="live-pill"/>' if p["live"] else ""
         desktop = panel_shell(
             896,
             148,
@@ -584,9 +599,9 @@ def build_projects() -> None:
   {live_dot}
   <text x="{eyebrow_x}" y="33" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{p["eyebrow_color"]}">{escape(p["eyebrow"])}</text>
   <text x="28" y="76" font-size="33" class="label">{escape(p["name"])}</text>
-  <text x="28" y="110" font-size="18.5" fill="#EFAC9E">{escape(p["result"])}</text>
+  <text x="28" y="110" font-size="18.5" fill="#B9B9B9">{escape(p["result"])}</text>
   <g transform="translate(578 13)">
-    <rect width="292" height="122" rx="9" fill="#141E2D" stroke="#46536b"/>
+    <rect width="292" height="122" rx="9" fill="#1D1D1D" stroke="#525252"/>
     <rect width="292" height="122" rx="9" fill="url(#grid)"/>
     {p["drawing"]}
   </g>''',
@@ -595,7 +610,7 @@ def build_projects() -> None:
 
         # Mobile: 380 x 246
         m_eyebrow_x = 29 if p["live"] else 18
-        m_live_dot = '<circle cx="21" cy="24" r="3" fill="#8CD4BD" class="live-pill"/>' if p["live"] else ""
+        m_live_dot = '<circle cx="21" cy="24" r="3" fill="#BEBEBE" class="live-pill"/>' if p["live"] else ""
         mobile = panel_shell(
             380,
             246,
@@ -604,9 +619,9 @@ def build_projects() -> None:
             f'''{m_live_dot}
   <text x="{m_eyebrow_x}" y="28" class="mono" font-size="10.5" font-weight="700" letter-spacing=".8" fill="{p["eyebrow_color"]}">{escape(p["eyebrow"])}</text>
   <text x="18" y="57" font-size="25" class="label">{escape(p["name"])}</text>
-  <text x="18" y="80" font-size="13.8" fill="#EFAC9E">{escape(p["result"])}</text>
+  <text x="18" y="80" font-size="13.8" fill="#B9B9B9">{escape(p["result"])}</text>
   <g transform="translate(24 94) scale(1.137)">
-    <rect width="292" height="122" rx="9" fill="#141E2D" stroke="#46536b"/>
+    <rect width="292" height="122" rx="9" fill="#1D1D1D" stroke="#525252"/>
     <rect width="292" height="122" rx="9" fill="url(#grid)"/>
     {p["drawing"]}
   </g>''',
@@ -623,7 +638,7 @@ def build_campus() -> None:
             x = 0 if compact else round(idx * width / len(AWARDS))
             y = idx * 84 if compact else 0
             sep = "M18 0h344" if compact else "M0 18v92"
-            divider = f'\n      <path d="{sep}" stroke="#43516a"/>' if idx else ""
+            divider = f'\n      <path d="{sep}" stroke="#505050"/>' if idx else ""
             entries.append(
                 f'''<g transform="translate({x} {y})">{divider}
       <path d="M21 {18 if compact else 23}v13" stroke="{bar_col}" stroke-width="3"/>
@@ -661,16 +676,16 @@ def build_contacts() -> None:
         (
             "contact-live.svg",
             "Live App",
-            '<circle cx="12" cy="12" r="9"/><path d="M9 12l6-4v8z" fill="#8CD4BD" stroke="none"/>',
+            '<circle cx="12" cy="12" r="9"/><path d="M9 12l6-4v8z" fill="#BEBEBE" stroke="none"/>',
             False,
             116,
         ),
     ]
     for filename, label, glyph, primary, width in buttons:
-        bg = "#EBA397" if primary else "#1A2433"
-        stroke = "#F5BBAF" if primary else "#52627D"
-        ink = "#211C24" if primary else "#E4EAF6"
-        icon_stroke = ink if primary else ("#8CD4BD" if label == "Live App" else "#E4EAF6")
+        bg = "#D7D7D7" if primary else "#252525"
+        stroke = "#E7E7E7" if primary else "#616161"
+        ink = "#1E1E1E" if primary else "#EAEAEA"
+        icon_stroke = ink if primary else ("#BEBEBE" if label == "Live App" else "#EAEAEA")
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="44" viewBox="0 0 {width} 44" role="img" aria-label="{escape(label)}">
   <rect x=".5" y=".5" width="{width - 1}" height="43" rx="9" fill="{bg}" stroke="{stroke}"/>
   <g transform="translate(11 12) scale(.82)" fill="none" stroke="{icon_stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{glyph}</g>
