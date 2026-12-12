@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="108"
+     viewBox="0 0 480 108" role="img">
+<title>KaushalYuva · Next.js · FastAPI · PuLP</title>
+<defs><clipPath id="frame"><rect width="480" height="108" rx="18"/></clipPath></defs>
+<g clip-path="url(#frame)">
+<rect width="480" height="108" fill="#dbf5ed"/>
+<g transform="translate(279 16) scale(.57)"><g stroke="#186968" stroke-width="2" stroke-linejoin="round">
+  <circle cx="235" cy="51" r="35" fill="#ffce64" stroke="none"/>
+  <path d="M60 94h228M38 103h166m18 0h82" fill="none" stroke-linecap="round"/>
+  <path d="M83 93V65h26v28m12 0V49h26v44m12 0V29h26v64" fill="#57c1aa"/>
+  <path d="M54 48l51-23 24 5 30-19m-12-1 12 1-4 12" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <g transform="translate(196 43)">
+    <path d="M42 30v20h14V30" fill="#fff9e6"/>
+    <path d="M0 37 19 0h82L82 37Z" fill="#206e85"/>
+    <path d="M6 25h82M13 12h82M40 0 21 37M60 0 41 37M81 0 62 37" stroke="#c0f7ec" stroke-width="1.6"/>
+  </g>
+</g></g>
+<text x="24" y="56" font-family="Georgia, 'Times New Roman', serif" font-weight="400" font-size="38" fill="#123658" letter-spacing="-1">KaushalYuva</text>
+<text x="25" y="86" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="18" fill="#15655c" letter-spacing="0">Next.js · FastAPI · PuLP</text>
+</g>
+</svg>

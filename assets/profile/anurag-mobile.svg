@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="242"
+     viewBox="0 0 480 242" role="img">
+<title>Anurag Anand · Backend engineering &amp; applied ML</title>
+<defs><clipPath id="frame"><rect width="480" height="242" rx="18"/></clipPath></defs>
+<g clip-path="url(#frame)">
+<defs>
+  <linearGradient id="sky" x1="0" y1=".5" x2="1" y2="0">
+    <stop stop-color="#fff9e9"/><stop offset=".36" stop-color="#f7f8ed"/>
+    <stop offset=".72" stop-color="#c9ecf4"/><stop offset="1" stop-color="#99d7f3"/>
+  </linearGradient>
+</defs>
+<rect width="480" height="242" fill="url(#sky)"/>
+<g transform="translate(-10 112) scale(.51)"><defs>
+  <linearGradient id="sun" x2="0" y2="1">
+    <stop stop-color="#ffb14d"/><stop offset="1" stop-color="#ffe49a"/>
+  </linearGradient>
+  <path id="pine" d="M0 0l-4 11 2-1-5 10 4-2-6 12 8-2v6h2v-6l8 2-6-12 4 2-5-10 2 1Z"/>
+</defs>
+<circle cx="758" cy="123" r="99" fill="#fff4d2" opacity=".52"/>
+<circle cx="758" cy="123" r="82" fill="url(#sun)"/>
+<g fill="#fffefa" opacity=".92">
+  <path d="M457 77q6-9 25-8 8-16 30-12 19-35 52-10 16-1 23 12 22-4 30 9 22 0 27 9Z"/>
+  <path d="M825 61q10-12 31-10 16-23 38-12 22-41 66-27v49Z"/>
+  <path d="M573 89h143q-12-7-33-6-22-17-38-1-50-4-72 7Z"/>
+</g>
+<g transform="translate(102 -172)" stroke="#214966" fill="none" stroke-width="2" stroke-linecap="round">
+  <path d="M634 48q6-1 10 5 3-7 11-8M661 63q5 0 8 4 2-5 8-6M676 32q5 1 7 5 3-5 9-5"/>
+</g>
+<path fill="#a4cfda" d="M345 242l170-102 30 5 47-28 20 4 24-13 64 35 55-40 36 22 55-36 47 12 67-42v201H345Z"/>
+<path fill="#75b3c6" d="M420 230l151-87 28 7 84-34 65 47 48-33 47-10 56-36 15 3 46-15v188H420Z"/>
+<path fill="#448cac" d="M359 256l149-67 113-54 55 25 43 6 79 43 162-81v132H359Z"/>
+<path fill="#316995" d="M594 260l151-87 54-17 69-45 20 8 34-22 38-7v170Z"/>
+<path fill="#85caba" d="M156 260Q310 258 460 208T737 194Q831 167 960 127V260Z"/>
+<path fill="#419f96" d="M375 260Q481 195 589 189T816 222L960 192V260Z"/>
+<path fill="#247881" d="M458 260Q587 204 698 206Q859 176 960 129V260Z"/>
+<path fill="#125669" d="M575 260C711 226 771 240 960 163V260Z"/>
+<path fill="#ffe1a4" d="M736 194c-71 16 63 9 41 27-11 10-116 13-122 39h-63c18-32 158-32 172-42 10-9-109-7-28-24Z"/>
+<g fill="#125669">
+  <use href="#pine" transform="translate(819 167) scale(1.35)"/>
+  <use href="#pine" transform="translate(835 176) scale(.94)"/>
+  <use href="#pine" transform="translate(856 143) scale(1.8)"/>
+  <use href="#pine" transform="translate(873 153) scale(1.42)"/>
+  <use href="#pine" transform="translate(890 131) scale(1.9)"/>
+</g>
+<g fill="#103e59">
+  <path d="M740 260Q861 234 960 189V260Z"/>
+  <use href="#pine" transform="translate(902 145) scale(2.45)"/>
+  <use href="#pine" transform="translate(927 101) scale(3.55)"/>
+  <use href="#pine" transform="translate(953 134) scale(2.6)"/>
+  <use href="#pine" transform="translate(863 180) scale(1.6)"/>
+  <use href="#pine" transform="translate(875 195) scale(1.05)"/>
+</g>
+<g fill="none" stroke="#fffde8" stroke-width="1.7">
+  <path stroke-dasharray="4 6" d="M480 215L621 135 739 192 868 111"/>
+  <g fill="#ffb94e" stroke-width="3">
+    <circle cx="480" cy="215" r="5"/><circle cx="621" cy="135" r="6"/>
+    <circle cx="739" cy="192" r="5"/><circle cx="868" cy="111" r="6"/>
+  </g>
+</g></g>
+<g transform="translate(26 32) scale(.74)">
+  <path fill="#147777" d="M10-17l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+  <text x="36" y="2" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="16" fill="#13656c" letter-spacing="3">JAMUI, INDIA</text>
+  <text x="-3" y="84" font-family="Georgia, 'Times New Roman', serif" font-weight="400" font-size="74" fill="#123658" letter-spacing="-3">Anurag Anand</text>
+  <text x="0" y="133" font-family="'Segoe UI', Arial, sans-serif" font-weight="500" font-size="26" fill="#123658" letter-spacing="0">Backend engineering &amp; applied ML</text>
+</g>
+</g>
+</svg>
