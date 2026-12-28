@@ -55,4 +55,4 @@ I build backend services and tooling in Java (Spring Boot) and Python (FastAPI, 
 - **[GoldenHour (`IIT-Bombay-Hackathon`)](https://github.com/aquasimp/IIT-Bombay-Hackathon)** — Serverless AWS Step Functions post-debit cyber-fraud recovery prototype with Python Lambdas, a React web client, and an Expo mobile app.
 - **[NEXUS AI](https://github.com/aquasimp/NexusAI)** — Simulated microservice lab combining a causal queueing generator, harmonic/AR(1) + Mahalanobis/IsolationForest anomaly detection, fault localization, and runbook-based triage.
 - **[Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper)** — Python CLI that builds static AST call graphs to trace callers, transitive dependents, and `coverage.py` line coverage.
-- **[Xencia (`ExpenseTrackerClone`)](https://github.com/aquasimp/ExpenseTrackerClone)** — Offline-first Flutter Android expense tracker using Drift SQLite, integer-paise arithmetic, budgets, and CSV/XLSX/PDF export.
+- **[Xencia](https://github.com/aquasimp/Xencia)** — Offline-first Flutter Android expense tracker using Drift SQLite, integer-paise arithmetic, budgets, and CSV/XLSX/PDF export.
