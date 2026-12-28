@@ -18,7 +18,7 @@ I build backend services and tooling in Java (Spring Boot) and Python (FastAPI, 
 
 **[Invictus](https://github.com/aquasimp/Invictus)** runs college events and campus hackathons from registration and QR check-in to rubric judging and PDF certificates. When a team submits a revision, old scorecards stay bound to the version judges saw, and results cannot publish until the panel reviews every team's latest revision.
 
-[Setup](https://github.com/aquasimp/Invictus#set-up-the-first-admin) · [Revision test](https://github.com/aquasimp/Invictus/blob/main/src/test/java/college/invictus/EventWorkflowTest.java#L101-L125)
+[Setup](https://github.com/aquasimp/Invictus#set-up-the-first-admin) · [Revision test](https://github.com/aquasimp/Invictus/blob/main/src/test/java/college/invictus/EventWorkflowTest.java#L100-L124)
 
 <a href="https://github.com/aquasimp/SIH26246">
 <picture>
@@ -54,5 +54,5 @@ I build backend services and tooling in Java (Spring Boot) and Python (FastAPI, 
 - **[Hazri (`JavaProject`)](https://github.com/aquasimp/JavaProject)** — Pure-Java classroom attendance rules engine, Spring Boot API with Flyway and BouncyCastle Android Key Attestation verification, and a native Java Android client.
 - **[GoldenHour (`IIT-Bombay-Hackathon`)](https://github.com/aquasimp/IIT-Bombay-Hackathon)** — Serverless AWS Step Functions post-debit cyber-fraud recovery prototype with Python Lambdas, a React web client, and an Expo mobile app.
 - **[NEXUS AI](https://github.com/aquasimp/NexusAI)** — Simulated microservice lab combining a causal queueing generator, harmonic/AR(1) + Mahalanobis/IsolationForest anomaly detection, fault localization, and runbook-based triage.
-- **[Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper)** — Python CLI that builds static AST call graphs to trace callers, transitive dependents, and pytest line coverage.
+- **[Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper)** — Python CLI that builds static AST call graphs to trace callers, transitive dependents, and `coverage.py` line coverage.
 - **[Xencia (`ExpenseTrackerClone`)](https://github.com/aquasimp/ExpenseTrackerClone)** — Offline-first Flutter Android expense tracker using Drift SQLite, integer-paise arithmetic, budgets, and CSV/XLSX/PDF export.
