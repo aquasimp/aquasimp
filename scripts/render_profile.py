@@ -1,36 +1,68 @@
-"""Build the static desktop and narrow-screen artwork with Python 3."""
+"""Generate dual-theme animated SVG panels for the aquasimp GitHub profile README.
+
+Pure SVG + SMIL animations only (no scripts, no external fetches), so GitHub renders
+and animates every panel directly inside <picture> tags.
+"""
 
 from html import escape
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets" / "profile"
-INK = "#123658"
-SERIF = "Georgia, 'Times New Roman', serif"
-SANS = "'Segoe UI', Arial, sans-serif"
 
+SANS = "ui-sans-serif, -apple-system, 'Segoe UI', system-ui, Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
 
-def text(x, y, label, size, *, font=SANS, color=INK, weight=400, spacing=0):
-    return (
-        f'<text x="{x}" y="{y}" font-family="{font}" font-weight="{weight}" '
-        f'font-size="{size}" fill="{color}" letter-spacing="{spacing}">{escape(label)}</text>'
-    )
+THEMES = {
+    "dark": {
+        "bg": "#0b0f14",
+        "panel": "#0f151d",
+        "panel2": "#131b26",
+        "grid": "#17202c",
+        "border": "#243040",
+        "ink": "#e6edf3",
+        "muted": "#8b949e",
+        "dim": "#6e7b8b",
+        "accent": "#2dd4bf",
+        "accent_soft": "#134e4a",
+        "accent_dim": "#0f3335",
+        "amber": "#f59e0b",
+        "amber_soft": "#452d0a",
+        "wire_low": "#1e3a4c",
+        "wire_mid": "#266e7a",
+        "wire_high": "#2dd4bf",
+        "fill_low": "#0c151f",
+        "fill_mid": "#102833",
+        "fill_high": "#164e52",
+        "bar_old": "#3b4859",
+        "ok": "#34d399",
+    },
+    "light": {
+        "bg": "#f6f7f9",
+        "panel": "#ffffff",
+        "panel2": "#eef1f5",
+        "grid": "#e3e7ed",
+        "border": "#cfd6e0",
+        "ink": "#111827",
+        "muted": "#526071",
+        "dim": "#64748b",
+        "accent": "#0d9488",
+        "accent_soft": "#ccfbf1",
+        "accent_dim": "#e6faf7",
+        "amber": "#d97706",
+        "amber_soft": "#fef3c7",
+        "wire_low": "#b8c7d4",
+        "wire_mid": "#4c959b",
+        "wire_high": "#0f766e",
+        "fill_low": "#edf2f7",
+        "fill_mid": "#cfe9e8",
+        "fill_high": "#99ddd5",
+        "bar_old": "#94a3b8",
+        "ok": "#059669",
+    },
+}
 
-
-def save(name, mobile, width, height, title, body):
-    suffix = "-mobile" if mobile else ""
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"
-     viewBox="0 0 {width} {height}" role="img">
-<title>{escape(title)}</title>
-<defs><clipPath id="frame"><rect width="{width}" height="{height}" rx="18"/></clipPath></defs>
-<g clip-path="url(#frame)">
-{body}
-</g>
-</svg>
-"""
-    (ASSETS / f"{name}{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
-
-
-# Real decimetre elevations downsampled to 15x15 from DepthWizard v1.1.0
+# Downsampled 15x15 decimetre elevations from DepthWizard v1.1.0
 # Philadelphia test tile prediction raster (test_PHL_4517_crop0_pred.tif).
 HEIGHTS = [
     [1, 1, 1, 1, 1, 1, 6, 24, 8, 6, 12, 15, 24, 3, 1],
@@ -51,146 +83,377 @@ HEIGHTS = [
 ]
 
 
-def landscape(mobile):
-    # The three ridges and the path use a common coordinate system in both layouts.
-    birds = "translate(102 -172)" if mobile else "translate(0 0)"
-    return f'''<defs>
-  <linearGradient id="sun" x2="0" y2="1">
-    <stop stop-color="#ffb14d"/><stop offset="1" stop-color="#ffe49a"/>
-  </linearGradient>
-  <path id="pine" d="M0 0l-4 11 2-1-5 10 4-2-6 12 8-2v6h2v-6l8 2-6-12 4 2-5-10 2 1Z"/>
-</defs>
-<circle cx="758" cy="123" r="99" fill="#fff4d2" opacity=".52"/>
-<circle cx="758" cy="123" r="82" fill="url(#sun)"/>
-<g fill="#fffefa" opacity=".92">
-  <path d="M457 77q6-9 25-8 8-16 30-12 19-35 52-10 16-1 23 12 22-4 30 9 22 0 27 9Z"/>
-  <path d="M825 61q10-12 31-10 16-23 38-12 22-41 66-27v49Z"/>
-  <path d="M573 89h143q-12-7-33-6-22-17-38-1-50-4-72 7Z"/>
-</g>
-<g transform="{birds}" stroke="#214966" fill="none" stroke-width="2" stroke-linecap="round">
-  <path d="M634 48q6-1 10 5 3-7 11-8M661 63q5 0 8 4 2-5 8-6M676 32q5 1 7 5 3-5 9-5"/>
-</g>
-<path fill="#a4cfda" d="M345 242l170-102 30 5 47-28 20 4 24-13 64 35 55-40 36 22 55-36 47 12 67-42v201H345Z"/>
-<path fill="#75b3c6" d="M420 230l151-87 28 7 84-34 65 47 48-33 47-10 56-36 15 3 46-15v188H420Z"/>
-<path fill="#448cac" d="M359 256l149-67 113-54 55 25 43 6 79 43 162-81v132H359Z"/>
-<path fill="#316995" d="M594 260l151-87 54-17 69-45 20 8 34-22 38-7v170Z"/>
-<path fill="#85caba" d="M156 260Q310 258 460 208T737 194Q831 167 960 127V260Z"/>
-<path fill="#419f96" d="M375 260Q481 195 589 189T816 222L960 192V260Z"/>
-<path fill="#247881" d="M458 260Q587 204 698 206Q859 176 960 129V260Z"/>
-<path fill="#125669" d="M575 260C711 226 771 240 960 163V260Z"/>
-<path fill="#ffe1a4" d="M736 194c-71 16 63 9 41 27-11 10-116 13-122 39h-63c18-32 158-32 172-42 10-9-109-7-28-24Z"/>
-<g fill="#125669">
-  <use href="#pine" transform="translate(819 167) scale(1.35)"/>
-  <use href="#pine" transform="translate(835 176) scale(.94)"/>
-  <use href="#pine" transform="translate(856 143) scale(1.8)"/>
-  <use href="#pine" transform="translate(873 153) scale(1.42)"/>
-  <use href="#pine" transform="translate(890 131) scale(1.9)"/>
-</g>
-<g fill="#103e59">
-  <path d="M740 260Q861 234 960 189V260Z"/>
-  <use href="#pine" transform="translate(902 145) scale(2.45)"/>
-  <use href="#pine" transform="translate(927 101) scale(3.55)"/>
-  <use href="#pine" transform="translate(953 134) scale(2.6)"/>
-  <use href="#pine" transform="translate(863 180) scale(1.6)"/>
-  <use href="#pine" transform="translate(875 195) scale(1.05)"/>
-</g>
-<g fill="none" stroke="#fffde8" stroke-width="1.7">
-  <path stroke-dasharray="4 6" d="M480 215L621 135 739 192 868 111"/>
-  <g fill="#ffb94e" stroke-width="3">
-    <circle cx="480" cy="215" r="5"/><circle cx="621" cy="135" r="6"/>
-    <circle cx="739" cy="192" r="5"/><circle cx="868" cy="111" r="6"/>
-  </g>
-</g>'''
+def save_svg(filename: str, w: int, h: int, title: str, defs: str, body: str, t: dict) -> None:
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}">\n'
+        f'<title>{escape(title)}</title>\n'
+        f'<defs>\n'
+        f'  <clipPath id="card"><rect width="{w}" height="{h}" rx="14"/></clipPath>\n'
+        f'  <pattern id="bpgrid" width="24" height="24" patternUnits="userSpaceOnUse">\n'
+        f'    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{t["grid"]}" stroke-width="1"/>\n'
+        f'  </pattern>\n'
+        f'{defs}\n'
+        f'</defs>\n'
+        f'<g clip-path="url(#card)">\n'
+        f'  <rect width="{w}" height="{h}" fill="{t["bg"]}"/>\n'
+        f'  <rect width="{w}" height="{h}" fill="url(#bpgrid)" opacity="0.72"/>\n'
+        f'{body}\n'
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="13.5" '
+        f'fill="none" stroke="{t["border"]}" stroke-width="1"/>\n'
+        f'</g>\n'
+        f'</svg>\n'
+    )
+    out = ASSETS / filename
+    out.write_text(svg, encoding="utf-8", newline="\n")
+    # Ensure well-formed XML
+    ET.fromstring(svg)
 
 
-def banner(mobile):
-    w, h = (480, 242) if mobile else (960, 260)
-    art = "translate(-10 112) scale(.51)" if mobile else "translate(96 26) scale(.90)"
-    copy = "translate(26 32) scale(.74)" if mobile else "translate(46 61)"
-    body = f'''<defs>
-  <linearGradient id="sky" x1="0" y1=".5" x2="1" y2="0">
-    <stop stop-color="#fff9e9"/><stop offset=".36" stop-color="#f7f8ed"/>
-    <stop offset=".72" stop-color="#c9ecf4"/><stop offset="1" stop-color="#99d7f3"/>
-  </linearGradient>
-</defs>
-<rect width="{w}" height="{h}" fill="url(#sky)"/>
-<g transform="{art}">{landscape(mobile)}</g>
-<g transform="{copy}">
-  <path fill="#147777" d="M10-17l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
-  {text(36, 2, "JAMUI, INDIA", 16, color="#13656c", weight=700, spacing=3)}
-  {text(-3, 84, "Anurag Anand", 74, font=SERIF, spacing=-3)}
-  {text(0, 133, "Backend engineering & applied ML", 26, weight=500)}
-</g>'''
-    save("anurag", mobile, w, h, "Anurag Anand · Backend engineering & applied ML", body)
+def corner_brackets(w: int, h: int, color: str, m: int = 16, arm: int = 10) -> str:
+    return (
+        f'<g fill="none" stroke="{color}" stroke-width="1.2" opacity="0.75">'
+        f'<path d="M {m} {m + arm} V {m} H {m + arm}"/>'
+        f'<path d="M {w - m - arm} {m} H {w - m} V {m + arm}"/>'
+        f'<path d="M {m} {h - m - arm} V {h - m} H {m + arm}"/>'
+        f'<path d="M {w - m - arm} {h - m} H {w - m} V {h - m - arm}"/>'
+        f'</g>'
+    )
 
 
-def surface():
-    """Project the original DepthWizard sample as an isometric height field."""
-    def project(i, j):
-        return f"{168 + 12 * (j - i)},{55 + 3.6 * (i + j) - .337 * HEIGHTS[i][j]:.1f}"
+def hero_terrain_mesh(t: dict) -> tuple[str, str]:
+    """Build an animated isometric wireframe from the real 15x15 HEIGHTS raster."""
+    ox, oy = 708, 94
+    sx, sy, sz = 13.8, 4.6, 0.34
 
-    faces = []
+    def pt(i: int, j: int, z_scale: float = 1.0) -> tuple[float, float]:
+        x = ox + sx * (j - i)
+        y = oy + sy * (i + j) - sz * HEIGHTS[i][j] * z_scale
+        return x, y
+
+    quads = []
     for i in range(14):
         for j in range(14):
-            corners = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
-            mean = sum(HEIGHTS[a][b] for a, b in corners) / 4
-            palette = ["#fff7e7", "#ffdda5", "#ffbd81", "#ff9563", "#f9764a"]
-            color = palette[min(4, int(mean / 40))]
-            points = " ".join(project(a, b) for a, b in corners)
-            faces.append(f'<polygon points="{points}" fill="{color}"/>')
-    return '<g stroke="#9f4735" stroke-width="1" stroke-linejoin="round">\n' + "\n".join(faces) + "\n</g>"
+            corners = [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)]
+            h_avg = (
+                HEIGHTS[i][j]
+                + HEIGHTS[i + 1][j]
+                + HEIGHTS[i + 1][j + 1]
+                + HEIGHTS[i][j + 1]
+            ) / 4.0
+            if h_avg >= 120:
+                fill, stroke, sw = t["fill_high"], t["wire_high"], "0.95"
+            elif h_avg >= 45:
+                fill, stroke, sw = t["fill_mid"], t["wire_mid"], "0.8"
+            else:
+                fill, stroke, sw = t["fill_low"], t["wire_low"], "0.65"
+            pstr = " ".join(f"{x:.1f},{y:.1f}" for x, y in corners)
+            quads.append(
+                f'<polygon points="{pstr}" fill="{fill}" fill-opacity="0.88" '
+                f'stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
+            )
+
+    # Pulse beacons on tallest building peaks
+    peaks = [(5, 6), (7, 5), (8, 5), (2, 4), (13, 4)]
+    beacons = []
+    for idx, (i, j) in enumerate(peaks):
+        px, py = pt(i, j)
+        delay = f"{idx * 0.75:.2f}s"
+        beacons.append(
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="{t["accent"]}">'
+            f'<animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>'
+            f'</circle>'
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="none" stroke="{t["accent"]}" stroke-width="1">'
+            f'<animate attributeName="r" values="2;10" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
+
+    # Subtle glowing scanline sweeping across the terrain bounds (vertically feathered)
+    defs = (
+        f'  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">\n'
+        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0"/>\n'
+        f'    <stop offset="50%" stop-color="{t["accent"]}" stop-opacity="0.24"/>\n'
+        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>\n'
+        f'  </linearGradient>\n'
+        f'  <linearGradient id="fadeY" x1="0" y1="0" x2="0" y2="1">\n'
+        f'    <stop offset="0%" stop-color="#fff" stop-opacity="0"/>\n'
+        f'    <stop offset="18%" stop-color="#fff" stop-opacity="1"/>\n'
+        f'    <stop offset="82%" stop-color="#fff" stop-opacity="1"/>\n'
+        f'    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>\n'
+        f'  </linearGradient>\n'
+        f'  <mask id="sweepMask"><rect x="490" y="14" width="435" height="200" fill="url(#fadeY)"/></mask>\n'
+        f'  <clipPath id="terrainBox"><rect x="490" y="14" width="435" height="200" rx="10"/></clipPath>'
+    )
+    body = (
+        f'  <g clip-path="url(#terrainBox)">\n'
+        f'    <g>\n'
+        f'      <animateTransform attributeName="transform" type="translate" '
+        f'values="0,0;0,-4;0,0" dur="6.5s" repeatCount="indefinite" '
+        f'calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>\n'
+        + "\n".join(f"      {q}" for q in quads)
+        + "\n"
+        + "\n".join(f"      {b}" for b in beacons)
+        + "\n    </g>\n"
+        f'    <g mask="url(#sweepMask)">\n'
+        f'      <rect x="440" y="14" width="66" height="200" fill="url(#sweep)">\n'
+        f'        <animateTransform attributeName="transform" type="translate" '
+        f'values="0,0;480,0;0,0" dur="5.8s" repeatCount="indefinite" '
+        f'calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>\n'
+        f'      </rect>\n'
+        f'    </g>\n'
+        f'  </g>'
+    )
+    return defs, body
 
 
-def scorecards():
-    return '''<g stroke-linejoin="round" stroke-width="2">
-  <g transform="translate(70 38) rotate(-13)">
-    <rect width="144" height="100" rx="10" fill="#98bfe9" stroke="#275990"/>
-    <path d="M12 16h86M12 29h42" stroke="#275990" stroke-width="5" stroke-linecap="round"/>
-  </g>
-  <g transform="translate(121 10) rotate(8)">
-    <rect width="151" height="105" rx="10" fill="#fffdf6" stroke="#275990"/>
-    <path d="M0 26V10Q0 0 10 0H141Q151 0 151 10V26Z" fill="#4478c2" stroke="#275990"/>
-    <path d="M16 13h32" stroke="white" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="136" cy="13" r="4" fill="#ffe19a" stroke="none"/>
-    <path d="M20 48h83M20 67h46M20 86h68" stroke="#acc9ed" stroke-width="6" stroke-linecap="round"/>
-  </g>
-  <circle cx="244" cy="79" r="29" stroke="#215185" fill="#ffcc65"/>
-  <path d="M230 79l10 10 18-21" stroke="#214d7d" stroke-width="6" stroke-linecap="round" fill="none"/>
-  <path d="M276 49l10-12m-2 21 16-5M55 68l-15-5m16 17-11 4" stroke="#4278b5" stroke-linecap="round"/>
-</g>'''
+def build_hero(theme_name: str, t: dict) -> None:
+    w, h = 960, 248
+    t_defs, t_body = hero_terrain_mesh(t)
+    defs = (
+        t_defs
+        + f'\n  <radialGradient id="glow" cx="76%" cy="52%" r="36%">\n'
+        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.16"/>\n'
+        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>\n'
+        f'  </radialGradient>'
+    )
+    body = (
+        f'  <rect width="{w}" height="{h}" fill="url(#glow)"/>\n'
+        f'{t_body}\n'
+        f'  {corner_brackets(w, h, t["dim"])}\n'
+        f'  <g transform="translate(46, 54)">\n'
+        f'    <circle cx="5" cy="-4" r="4" fill="{t["accent"]}">\n'
+        f'      <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>\n'
+        f'    </circle>\n'
+        f'    <text x="18" y="1" font-family="{MONO}" font-size="12" font-weight="600" '
+        f'fill="{t["accent"]}" letter-spacing="1.8">@AQUASIMP  ·  JAMUI, IN</text>\n'
+        f'    <text x="-2" y="64" font-family="{SANS}" font-size="56" font-weight="800" '
+        f'fill="{t["ink"]}" letter-spacing="-2">Anurag Anand</text>\n'
+        f'    <rect x="383" y="25" width="3" height="42" fill="{t["accent"]}">\n'
+        f'      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.1s" repeatCount="indefinite"/>\n'
+        f'    </rect>\n'
+        f'    <text x="0" y="102" font-family="{SANS}" font-size="19" font-weight="400" fill="{t["muted"]}">'
+        f'Java &amp; Python backends, applied ML, and</text>\n'
+        f'    <text x="0" y="128" font-family="{SANS}" font-size="19" font-weight="400" fill="{t["muted"]}">'
+        f'tools built so you can check the math.</text>\n'
+        f'    <g transform="translate(0, 160)" font-family="{MONO}" font-size="11.5" fill="{t["muted"]}">\n'
+        f'      <rect x="0" y="-14" width="96" height="22" rx="5" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
+        f'      <text x="48" y="1" text-anchor="middle" fill="{t["ink"]}">Spring Boot</text>\n'
+        f'      <rect x="104" y="-14" width="76" height="22" rx="5" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
+        f'      <text x="142" y="1" text-anchor="middle" fill="{t["ink"]}">FastAPI</text>\n'
+        f'      <rect x="188" y="-14" width="76" height="22" rx="5" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
+        f'      <text x="226" y="1" text-anchor="middle" fill="{t["ink"]}">PyTorch</text>\n'
+        f'      <rect x="272" y="-14" width="62" height="22" rx="5" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
+        f'      <text x="303" y="1" text-anchor="middle" fill="{t["ink"]}">PuLP</text>\n'
+        f'      <rect x="342" y="-14" width="74" height="22" rx="5" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
+        f'      <text x="379" y="1" text-anchor="middle" fill="{t["ink"]}">Next.js</text>\n'
+        f'    </g>\n'
+        f'  </g>\n'
+        f'  <text x="916" y="229" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{t["dim"]}" letter-spacing="0.8">'
+        f'PHL_4517 PREDICTED HEIGHT FIELD · 15×15</text>'
+    )
+    save_svg(f"hero-{theme_name}.svg", w, h, "Anurag Anand (@aquasimp) — Java, Python backends and applied ML", defs, body, t)
 
 
-def allocation():
-    return '''<g stroke="#186968" stroke-width="2" stroke-linejoin="round">
-  <circle cx="235" cy="51" r="35" fill="#ffce64" stroke="none"/>
-  <path d="M60 94h228M38 103h166m18 0h82" fill="none" stroke-linecap="round"/>
-  <path d="M83 93V65h26v28m12 0V49h26v44m12 0V29h26v64" fill="#57c1aa"/>
-  <path d="M54 48l51-23 24 5 30-19m-12-1 12 1-4 12" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <g transform="translate(196 43)">
-    <path d="M42 30v20h14V30" fill="#fff9e6"/>
-    <path d="M0 37 19 0h82L82 37Z" fill="#206e85"/>
-    <path d="M6 25h82M13 12h82M40 0 21 37M60 0 41 37M81 0 62 37" stroke="#c0f7ec" stroke-width="1.6"/>
-  </g>
-</g>'''
+def build_invictus(theme_name: str, t: dict) -> None:
+    """Animated revision-bound judging pipeline: rev 1 scores stay locked when rev 2 arrives."""
+    w, h = 960, 140
+    defs = (
+        f'  <linearGradient id="invGlow" x1="0" y1="0" x2="1" y2="0">\n'
+        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.08"/>\n'
+        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>\n'
+        f'  </linearGradient>'
+    )
+    body = (
+        f'  <rect width="380" height="{h}" fill="url(#invGlow)"/>\n'
+        f'  <line x1="406" y1="22" x2="406" y2="{h - 22}" stroke="{t["border"]}" stroke-dasharray="3 4"/>\n'
+        f'  <g transform="translate(36, 46)">\n'
+        f'    <text x="0" y="-14" font-family="{MONO}" font-size="11" fill="{t["accent"]}" letter-spacing="1.4">01 · EVENT ENGINE</text>\n'
+        f'    <text x="0" y="22" font-family="{SANS}" font-size="36" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">Invictus</text>\n'
+        f'    <text x="0" y="48" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">Java 21 · Spring Boot · H2 · React</text>\n'
+        f'    <text x="0" y="70" font-family="{SANS}" font-size="13.5" fill="{t["muted"]}">Row-locked seats &amp; versioned judging.</text>\n'
+        f'  </g>\n'
+        # Right interactive diagram: rev 1 -> packet -> rev 2 -> PUBLISH gate
+        f'  <g transform="translate(442, 26)">\n'
+        # Connector line rev1 -> rev2
+        f'    <line x1="126" y1="44" x2="196" y2="44" stroke="{t["border"]}" stroke-width="2" stroke-dasharray="5 5">\n'
+        f'      <animate attributeName="stroke-dashoffset" values="20;0" dur="1.4s" repeatCount="indefinite"/>\n'
+        f'    </line>\n'
+        # Connector line rev2 -> publish
+        f'    <line x1="336" y1="44" x2="394" y2="44" stroke="{t["accent"]}" stroke-width="2" stroke-dasharray="5 5">\n'
+        f'      <animate attributeName="stroke-dashoffset" values="20;0" dur="1.4s" repeatCount="indefinite"/>\n'
+        f'    </line>\n'
+        # Moving packet dot rev1 -> rev2
+        f'    <circle r="4" cy="44" fill="{t["amber"]}">\n'
+        f'      <animate attributeName="cx" values="126;196;196" keyTimes="0;0.55;1" dur="3.6s" repeatCount="indefinite"/>\n'
+        f'      <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.55;0.7" dur="3.6s" repeatCount="indefinite"/>\n'
+        f'    </circle>\n'
+        # Box 1: rev 1 (frozen scores)
+        f'    <rect x="0" y="6" width="126" height="76" rx="9" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.2"/>\n'
+        f'    <text x="14" y="27" font-family="{MONO}" font-size="11.2" font-weight="700" fill="{t["muted"]}">REV 1 · LOCKED</text>\n'
+        f'    <rect x="14" y="38" width="46" height="16" rx="4" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
+        f'    <text x="37" y="49" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t["ink"]}">J1: 8.2</text>\n'
+        f'    <rect x="66" y="38" width="46" height="16" rx="4" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
+        f'    <text x="89" y="49" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t["ink"]}">J2: 7.4</text>\n'
+        f'    <text x="14" y="70" font-family="{MONO}" font-size="9.5" fill="{t["dim"]}">scores stay pinned</text>\n'
+        # Box 2: rev 2 (fresh panel reviews ticking in)
+        f'    <rect x="196" y="6" width="140" height="76" rx="9" fill="{t["panel"]}" stroke="{t["accent"]}" stroke-width="1.4">\n'
+        f'      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3.6s" repeatCount="indefinite"/>\n'
+        f'    </rect>\n'
+        f'    <text x="210" y="27" font-family="{MONO}" font-size="11.2" font-weight="700" fill="{t["accent"]}">REV 2 · CURRENT</text>\n'
+        f'    <g transform="translate(210, 41)">\n'
+        f'      <circle cx="7" cy="5" r="5" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.1"/>\n'
+        f'      <path d="M 4.5 5 L 6.3 7 L 9.5 3.3" fill="none" stroke="{t["accent"]}" stroke-width="1.4" stroke-linecap="round">\n'
+        f'        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.35;0.85;1" dur="3.6s" repeatCount="indefinite"/>\n'
+        f'      </path>\n'
+        f'      <text x="18" y="8.5" font-family="{MONO}" font-size="9.5" fill="{t["ink"]}">Judge 1 review</text>\n'
+        f'    </g>\n'
+        f'    <g transform="translate(210, 58)">\n'
+        f'      <circle cx="7" cy="5" r="5" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.1"/>\n'
+        f'      <path d="M 4.5 5 L 6.3 7 L 9.5 3.3" fill="none" stroke="{t["accent"]}" stroke-width="1.4" stroke-linecap="round">\n'
+        f'        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.55;0.65;0.85;1" dur="3.6s" repeatCount="indefinite"/>\n'
+        f'      </path>\n'
+        f'      <text x="18" y="8.5" font-family="{MONO}" font-size="9.5" fill="{t["ink"]}">Judge 2 review</text>\n'
+        f'    </g>\n'
+        # Box 3: PUBLISH gate
+        f'    <rect x="394" y="21" width="90" height="46" rx="9" fill="{t["accent_dim"]}" stroke="{t["ok"]}" stroke-width="1.4">\n'
+        f'      <animate attributeName="opacity" values="0.45;0.45;1;1;0.45" keyTimes="0;0.62;0.7;0.88;1" dur="3.6s" repeatCount="indefinite"/>\n'
+        f'    </rect>\n'
+        f'    <text x="439" y="42" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" fill="{t["ok"]}">PUBLISH</text>\n'
+        f'    <text x="439" y="57" text-anchor="middle" font-family="{MONO}" font-size="9" fill="{t["muted"]}">PDF + QR</text>\n'
+        f'    <text x="242" y="100" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{t["muted"]}">'
+        f'panel must cover every team&apos;s latest revision before publication</text>\n'
+        f'  </g>'
+    )
+    save_svg(f"invictus-{theme_name}.svg", w, h, "Invictus — revision-bound judging workflow", defs, body, t)
 
 
-def project(mobile, name, label, stack, paper, accent, illustration):
-    w, h = (480, 108) if mobile else (960, 116)
-    art = "translate(279 16) scale(.57)" if mobile else "translate(588 0)"
-    x, size, small = (24, 38, 18) if mobile else (44, 44, 21)
-    body = f'''<rect width="{w}" height="{h}" fill="{paper}"/>
-<g transform="{art}">{illustration}</g>
-{text(x, 56 if mobile else 57, label, size, font=SERIF, spacing=-1)}
-{text(x + 1, 86 if mobile else 91, stack, small, color=accent, weight=600)}'''
-    save(name, mobile, w, h, f"{label} · {stack}", body)
+def build_kaushalyuva(theme_name: str, t: dict) -> None:
+    """Animated Gorakhpur LP seat-reallocation flow: 500 requested, capped at 97 seats."""
+    w, h = 960, 140
+    defs = (
+        f'  <linearGradient id="kyGlow" x1="0" y1="0" x2="1" y2="0">\n'
+        f'    <stop offset="0%" stop-color="{t["amber"]}" stop-opacity="0.08"/>\n'
+        f'    <stop offset="100%" stop-color="{t["amber"]}" stop-opacity="0"/>\n'
+        f'  </linearGradient>'
+    )
+    body = (
+        f'  <rect width="380" height="{h}" fill="url(#kyGlow)"/>\n'
+        f'  <line x1="406" y1="22" x2="406" y2="{h - 22}" stroke="{t["border"]}" stroke-dasharray="3 4"/>\n'
+        f'  <g transform="translate(36, 46)">\n'
+        f'    <text x="0" y="-14" font-family="{MONO}" font-size="11" fill="{t["amber"]}" letter-spacing="1.4">02 · LP SOLVER · SIH 2026</text>\n'
+        f'    <text x="0" y="22" font-family="{SANS}" font-size="36" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">KaushalYuva</text>\n'
+        f'    <text x="0" y="48" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">Next.js · FastAPI · PuLP (CBC)</text>\n'
+        f'    <text x="0" y="70" font-family="{SANS}" font-size="13.5" fill="{t["muted"]}">Seat reallocation on synthetic pilot data.</text>\n'
+        f'  </g>\n'
+        f'  <g transform="translate(442, 24)">\n'
+        # Donor box
+        f'    <rect x="0" y="8" width="136" height="62" rx="9" fill="{t["panel"]}" stroke="{t["border"]}"/>\n'
+        f'    <text x="14" y="27" font-family="{MONO}" font-size="10.2" fill="{t["muted"]}">DONOR</text>\n'
+        f'    <text x="14" y="44" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">Retail Sales</text>\n'
+        f'    <text x="14" y="60" font-family="{MONO}" font-size="9.5" fill="{t["ok"]}">score 47 → 52 OK</text>\n'
+        # Animated flow path Donor -> Gate -> Target
+        f'    <line x1="136" y1="39" x2="348" y2="39" stroke="{t["border"]}" stroke-width="2" stroke-dasharray="6 6">\n'
+        f'      <animate attributeName="stroke-dashoffset" values="24;0" dur="1.5s" repeatCount="indefinite"/>\n'
+        f'    </line>\n'
+        # Traveling seat particle stopping at cap gate
+        f'    <circle cy="39" r="4.5" fill="{t["amber"]}">\n'
+        f'      <animate attributeName="cx" values="140;242;344" dur="2.6s" repeatCount="indefinite"/>\n'
+        f'      <animate attributeName="fill" values="{t["amber"]};{t["amber"]};{t["accent"]}" dur="2.6s" repeatCount="indefinite"/>\n'
+        f'    </circle>\n'
+        # Strict cap gate in the middle
+        f'    <rect x="200" y="2" width="86" height="74" rx="8" fill="{t["amber_soft"]}" stroke="{t["amber"]}" stroke-width="1.4"/>\n'
+        f'    <text x="243" y="21" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{t["amber"]}">CAP GATE</text>\n'
+        f'    <text x="243" y="46" text-anchor="middle" font-family="{SANS}" font-size="23" font-weight="800" fill="{t["ink"]}">97</text>\n'
+        f'    <text x="243" y="62" text-anchor="middle" font-family="{MONO}" font-size="9" fill="{t["muted"]}">of 500 req</text>\n'
+        # Target box
+        f'    <rect x="348" y="8" width="136" height="62" rx="9" fill="{t["panel"]}" stroke="{t["accent"]}"/>\n'
+        f'    <text x="362" y="27" font-family="{MONO}" font-size="10.2" fill="{t["accent"]}">TARGET</text>\n'
+        f'    <text x="362" y="44" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">Solar PV</text>\n'
+        f'    <text x="362" y="60" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">deficit 711</text>\n'
+        # Horizontal ratio progress bar cleanly above its label
+        f'    <rect x="0" y="84" width="484" height="7" rx="3.5" fill="{t["panel2"]}"/>\n'
+        f'    <rect x="0" y="84" width="94" height="7" rx="3.5" fill="{t["accent"]}">\n'
+        f'      <animate attributeName="width" values="0;94;94" keyTimes="0;0.45;1" dur="3.8s" repeatCount="indefinite" '
+        f'calcMode="spline" keySplines="0.2 0.8 0.2 1;0 0 1 1"/>\n'
+        f'    </rect>\n'
+        f'    <line x1="94" y1="81" x2="94" y2="94" stroke="{t["amber"]}" stroke-width="2"/>\n'
+        f'    <text x="0" y="105" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">97 / 500 seats transferred  ·  donor gap ratio ≤ 0.05</text>\n'
+        f'  </g>'
+    )
+    save_svg(f"kaushalyuva-{theme_name}.svg", w, h, "KaushalYuva — Gorakhpur LP transfer capped at 97 of 500 seats", defs, body, t)
+
+
+def build_depthwizard(theme_name: str, t: dict) -> None:
+    """Animated LiDAR profile sweep and MedAE reduction bars (8.10 m -> 2.23 m on 20 DC crops)."""
+    w, h = 960, 140
+    # Cross-section sample taken straight from row 5 of HEIGHTS (normalized into plot box)
+    row = HEIGHTS[5]
+    lidar_pts = " ".join(f"{j * 16.5:.1f},{72 - val * 0.26:.1f}" for j, val in enumerate(row))
+    area_pts = f"0,72 {lidar_pts} 231,72"
+    defs = (
+        f'  <linearGradient id="dwGlow" x1="0" y1="0" x2="1" y2="0">\n'
+        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.09"/>\n'
+        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>\n'
+        f'  </linearGradient>\n'
+        f'  <linearGradient id="dwFill" x1="0" y1="0" x2="0" y2="1">\n'
+        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.28"/>\n'
+        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0.02"/>\n'
+        f'  </linearGradient>\n'
+        f'  <clipPath id="dwPlot"><rect x="0" y="0" width="232" height="84" rx="6"/></clipPath>'
+    )
+    body = (
+        f'  <rect width="380" height="{h}" fill="url(#dwGlow)"/>\n'
+        f'  <line x1="406" y1="22" x2="406" y2="{h - 22}" stroke="{t["border"]}" stroke-dasharray="3 4"/>\n'
+        f'  <g transform="translate(36, 46)">\n'
+        f'    <text x="0" y="-14" font-family="{MONO}" font-size="11" fill="{t["accent"]}" letter-spacing="1.4">03 · ISRO / SAC · SIH 2026</text>\n'
+        f'    <text x="0" y="22" font-family="{SANS}" font-size="36" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">DepthWizard</text>\n'
+        f'    <text x="0" y="48" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">PyTorch · DINOv2-S · FastAPI · Three.js</text>\n'
+        f'    <text x="0" y="70" font-family="{SANS}" font-size="13.5" fill="{t["muted"]}">Single-view heights &amp; 3D terrain viewer.</text>\n'
+        f'  </g>\n'
+        # Right half: elevation cross-section + MedAE comparison bars
+        f'  <g transform="translate(442, 24)">\n'
+        f'    <rect x="0" y="2" width="232" height="84" rx="8" fill="{t["panel"]}" stroke="{t["border"]}"/>\n'
+        f'    <g clip-path="url(#dwPlot)">\n'
+        f'      <line x1="0" y1="20" x2="232" y2="20" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="2 3"/>\n'
+        f'      <line x1="0" y1="46" x2="232" y2="46" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="2 3"/>\n'
+        f'      <line x1="0" y1="72" x2="232" y2="72" stroke="{t["grid"]}" stroke-width="1"/>\n'
+        f'      <polygon points="{area_pts}" fill="url(#dwFill)"/>\n'
+        f'      <polyline points="{lidar_pts}" fill="none" stroke="{t["accent"]}" stroke-width="2.2" stroke-linejoin="round"/>\n'
+        # Moving elevation scan cursor
+        f'      <line y1="2" y2="86" stroke="{t["amber"]}" stroke-width="1.5" opacity="0.8">\n'
+        f'        <animate attributeName="x1" values="6;226;6" dur="4.8s" repeatCount="indefinite"/>\n'
+        f'        <animate attributeName="x2" values="6;226;6" dur="4.8s" repeatCount="indefinite"/>\n'
+        f'      </line>\n'
+        f'    </g>\n'
+        f'    <text x="116" y="102" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">'
+        f'row 5 · PHL_4517 tile (0–20.4 m)</text>\n'
+        # Animated MedAE bars (20 DC test crops)
+        f'    <g transform="translate(258, 8)">\n'
+        f'      <text x="0" y="6" font-family="{MONO}" font-size="10" fill="{t["muted"]}" letter-spacing="0.8">MEDAE · 20 DC CROPS</text>\n'
+        f'      <text x="0" y="28" font-family="{MONO}" font-size="10.5" fill="{t["muted"]}">base zero-shot</text>\n'
+        f'      <text x="226" y="28" text-anchor="end" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{t["ink"]}">8.10 m</text>\n'
+        f'      <rect x="0" y="34" width="226" height="10" rx="5" fill="{t["panel2"]}"/>\n'
+        f'      <rect x="0" y="34" width="226" height="10" rx="5" fill="{t["bar_old"]}"/>\n'
+        f'      <text x="0" y="62" font-family="{MONO}" font-size="10.5" fill="{t["accent"]}">v1.1.0 best</text>\n'
+        f'      <text x="226" y="62" text-anchor="end" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{t["accent"]}">2.23 m</text>\n'
+        f'      <rect x="0" y="68" width="226" height="10" rx="5" fill="{t["panel2"]}"/>\n'
+        f'      <rect x="0" y="68" width="62" height="10" rx="5" fill="{t["accent"]}">\n'
+        f'        <animate attributeName="width" values="226;62;62" keyTimes="0;0.42;1" dur="4.2s" repeatCount="indefinite" '
+        f'calcMode="spline" keySplines="0.2 0.8 0.2 1;0 0 1 1"/>\n'
+        f'      </rect>\n'
+        f'      <text x="0" y="94" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">RMSE 5.88 m · 670,820 valid px</text>\n'
+        f'    </g>\n'
+        f'  </g>'
+    )
+    save_svg(f"depthwizard-{theme_name}.svg", w, h, "DepthWizard — 20 DC crops MedAE 8.10 m to 2.23 m", defs, body, t)
 
 
 if __name__ == "__main__":
-    for mobile in (False, True):
-        banner(mobile)
-        project(mobile, "invictus", "Invictus", "Java 21 · Spring Boot · React",
-                "#e1efff", "#25578d", scorecards())
-        project(mobile, "training", "KaushalYuva", "Next.js · FastAPI · PuLP",
-                "#dbf5ed", "#15655c", allocation())
-        project(mobile, "terrain", "DepthWizard", "PyTorch · Three.js",
-                "#ffeedc", "#97442a", surface())
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    for name, palette in THEMES.items():
+        build_hero(name, palette)
+        build_invictus(name, palette)
+        build_kaushalyuva(name, palette)
+        build_depthwizard(name, palette)
+    print(f"Generated 8 animated SVGs in {ASSETS}")
