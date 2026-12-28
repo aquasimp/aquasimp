@@ -1,65 +1,58 @@
 <picture>
   <source media="(max-width: 767px)" srcset="./assets/profile/anurag-mobile.svg">
-  <img src="./assets/profile/anurag.svg" width="100%" alt="Anurag Anand · Backend engineering and applied machine learning · Jamui, India">
+  <img src="./assets/profile/anurag.svg" width="100%" alt="Anurag Anand - Backend engineering and applied ML - Jamui, India">
 </picture>
 
-I’m Anurag, a computer science student specialising in AI and ML at **Government Engineering College, Jamui**. I build backends in Java and Python. For Smart India Hackathon, I worked on two projects that use machine learning to plan job training and map building heights.
+I build backend services and tooling in Java (Spring Boot) and Python (FastAPI, PyTorch), alongside Next.js, React, and Android frontends.
 
-I’m looking for **backend, full-stack, or applied ML internships**.
+[Email](mailto:anicondilyaa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/anicondilya/) · [KaushalYuva demo](https://kaushalyuva.vercel.app/scenarios?preset=rec01)
 
-[Email me](mailto:anicondilyaa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/anicondilya/) · [KaushalYuva demo](https://kaushalyuva.vercel.app/scenarios?preset=rec01)
-
-## Selected projects
+## Featured projects
 
 <a href="https://github.com/aquasimp/Invictus">
 <picture>
   <source media="(max-width: 767px)" srcset="./assets/profile/invictus-mobile.svg">
-  <img src="./assets/profile/invictus.svg" width="100%" alt="Invictus · Java 21, Spring Boot and React">
+  <img src="./assets/profile/invictus.svg" width="100%" alt="Invictus - Java 21, Spring Boot and React">
 </picture>
 </a>
 
-I built **[Invictus](https://github.com/aquasimp/Invictus)** to run campus events from registration to certificates. When a team submits a revision, the old scores stay with the version the judges saw. The same panel has to review every team’s latest submission before the organiser can publish results.
+**[Invictus](https://github.com/aquasimp/Invictus)** runs college events and campus hackathons from registration and QR check-in to rubric judging and PDF certificates. When a team submits a revision, old scorecards stay bound to the version judges saw, and results cannot publish until the panel reviews every team's latest revision.
 
-[Run a test event](https://github.com/aquasimp/Invictus#rehearse-the-event) · [See the revision test](https://github.com/aquasimp/Invictus/blob/main/src/test/java/college/invictus/EventWorkflowTest.java#L101-L124)
+[Setup](https://github.com/aquasimp/Invictus#set-up-the-first-admin) · [Revision test](https://github.com/aquasimp/Invictus/blob/main/src/test/java/college/invictus/EventWorkflowTest.java#L101-L125)
 
 <a href="https://github.com/aquasimp/SIH26246">
 <picture>
   <source media="(max-width: 767px)" srcset="./assets/profile/training-mobile.svg">
-  <img src="./assets/profile/training.svg" width="100%" alt="KaushalYuva · Next.js, FastAPI and PuLP">
+  <img src="./assets/profile/training.svg" width="100%" alt="KaushalYuva - Next.js, FastAPI and PuLP">
 </picture>
 </a>
 
-Can Gorakhpur shift 500 training seats from retail sales to solar installation? In **[KaushalYuva](https://github.com/aquasimp/SIH26246)**, the strict rule caps the transfer at **97 seats** to limit the projected shortage in retail. Change the rule in the demo to see how both trades fare.
+**[KaushalYuva](https://github.com/aquasimp/SIH26246)** (SIH 2026, PS 26246) models district skill demand and training seat reallocation using a PuLP linear program on synthetic pilot data. In the Gorakhpur scenario (500 seats requested from Retail Sales Associate to Solar PV Installer), the strict donor-safety rule caps the transfer at **97 seats** so the donor trade stays balanced.
 
-[Try the scenario](https://kaushalyuva.vercel.app/scenarios?preset=rec01) · [Read the solver](https://github.com/aquasimp/SIH26246/blob/main/ml/seat_reallocation_solver.py)
+[Scenario demo](https://kaushalyuva.vercel.app/scenarios?preset=rec01) · [LP solver](https://github.com/aquasimp/SIH26246/blob/main/ml/seat_reallocation_solver.py)
 
 <a href="https://github.com/aquasimp/DepthWizard-SIH26175">
 <picture>
   <source media="(max-width: 767px)" srcset="./assets/profile/terrain-mobile.svg">
-  <img src="./assets/profile/terrain.svg" width="100%" alt="DepthWizard · PyTorch and Three.js · Height estimates from a Philadelphia test image">
+  <img src="./assets/profile/terrain.svg" width="100%" alt="DepthWizard - PyTorch and Three.js">
 </picture>
 </a>
 
-**[DepthWizard](https://github.com/aquasimp/DepthWizard-SIH26175)** turns a single aerial image into a 3D surface. I fine-tuned Depth Anything V3 Small and compared its height estimates with airborne LiDAR. Across 20 test crops, median absolute error fell from **8.10 m** for the base model to **2.23 m** for the best v1.1.0 checkpoint.
+**[DepthWizard](https://github.com/aquasimp/DepthWizard-SIH26175)** (SIH 2026, ISRO / SAC) reconstructs 3D terrain surfaces from single aerial or satellite images and compares fine-tuned Depth Anything V3 Small checkpoints against airborne LiDAR. In the committed 20-crop DC test evaluation (`artifacts/v1.1.0/metrics_v1.1.0.json`, 670,820 valid pixels), median absolute error drops from **8.10 m** (zero-shot base) to **2.23 m** (`v1_1_0_best`, RMSE 5.88 m).
 
-[Run the viewer](https://github.com/aquasimp/DepthWizard-SIH26175#try-a-sample) · [Check the evaluation](https://github.com/aquasimp/DepthWizard-SIH26175/blob/master/artifacts/v1.1.0/metrics_v1.1.0.json)
+[Viewer setup](https://github.com/aquasimp/DepthWizard-SIH26175#try-a-sample) · [Evaluation JSON](https://github.com/aquasimp/DepthWizard-SIH26175/blob/master/artifacts/v1.1.0/metrics_v1.1.0.json)
 
 <details>
-<summary>Compare the predicted heights with LiDAR in Philadelphia</summary>
+<summary>Sample Philadelphia prediction tile compared with LiDAR (0 to 40 m)</summary>
 
-![LiDAR reference and DepthWizard prediction for the same Philadelphia tile, both on a 0 to 40 m scale](./assets/depth-comparison.webp)
+![LiDAR reference and DepthWizard v1.1.0 prediction for a Philadelphia test tile on a 0 to 40 m scale](./assets/depth-comparison.webp)
 
 </details>
 
-## More work
+## More repositories
 
-- **[NEXUS AI](https://github.com/aquasimp/NexusAI)** traces failures across nine simulated services. In [53 of 60 test cases](https://github.com/aquasimp/NexusAI#reproduce-the-evaluation), it ranked the faulty service in the top three.
-- **[Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper)** shows which Python functions depend on the one you’re about to change and which lines your tests covered.
-
-## Hackathons and leadership
-
-As **Chief Hackathon Coordinator** for TEJAS India Hackathon 2026 at GEC Jamui, I managed registration and prepared judging materials.
-
-I presented **SurakshaAI** at India Innovates 2026 in New Delhi. My contributions included research, finding data sources, and developing the risk score.
-
-[anicondilyaa@gmail.com](mailto:anicondilyaa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/anicondilya/)
+- **[Hazri (`JavaProject`)](https://github.com/aquasimp/JavaProject)** — Pure-Java classroom attendance rules engine, Spring Boot API with Flyway and BouncyCastle Android Key Attestation verification, and a native Java Android client.
+- **[GoldenHour (`IIT-Bombay-Hackathon`)](https://github.com/aquasimp/IIT-Bombay-Hackathon)** — Serverless AWS Step Functions post-debit cyber-fraud recovery prototype with Python Lambdas, a React web client, and an Expo mobile app.
+- **[NEXUS AI](https://github.com/aquasimp/NexusAI)** — Simulated microservice lab combining a causal queueing generator, harmonic/AR(1) + Mahalanobis/IsolationForest anomaly detection, fault localization, and runbook-based triage.
+- **[Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper)** — Python CLI that builds static AST call graphs to trace callers, transitive dependents, and pytest line coverage.
+- **[Xencia (`ExpenseTrackerClone`)](https://github.com/aquasimp/ExpenseTrackerClone)** — Offline-first Flutter Android expense tracker using Drift SQLite, integer-paise arithmetic, budgets, and CSV/XLSX/PDF export.
