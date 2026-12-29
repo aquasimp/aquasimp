@@ -6,9 +6,9 @@
     <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e3e7ed" stroke-width="1"/>
   </pattern>
   <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#0d9488" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#0d9488" stop-opacity="0.24"/>
-    <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#087969" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#087969" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#087969" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="fadeY" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
@@ -19,8 +19,8 @@
   <mask id="sweepMask"><rect x="490" y="14" width="435" height="200" fill="url(#fadeY)"/></mask>
   <clipPath id="terrainBox"><rect x="490" y="14" width="435" height="200" rx="10"/></clipPath>
   <radialGradient id="glow" cx="76%" cy="52%" r="36%">
-    <stop offset="0%" stop-color="#0d9488" stop-opacity="0.16"/>
-    <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#087969" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#087969" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <g clip-path="url(#card)">
@@ -226,11 +226,11 @@
       <polygon points="680.4,186.7 666.6,204.6 680.4,207.8 694.2,185.5" fill="#edf2f7" fill-opacity="0.88" stroke="#b8c7d4" stroke-width="0.65" stroke-linejoin="round"/>
       <polygon points="694.2,185.5 680.4,207.8 694.2,213.8 708.0,211.9" fill="#edf2f7" fill-opacity="0.88" stroke="#b8c7d4" stroke-width="0.65" stroke-linejoin="round"/>
       <polygon points="708.0,211.9 694.2,213.8 708.0,196.6 721.8,191.7" fill="#edf2f7" fill-opacity="0.88" stroke="#b8c7d4" stroke-width="0.65" stroke-linejoin="round"/>
-      <circle cx="721.8" cy="75.2" r="2.2" fill="#0d9488"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="0.00s" repeatCount="indefinite"/></circle><circle cx="721.8" cy="75.2" r="2.2" fill="none" stroke="#0d9488" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="0.00s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="0.00s" repeatCount="indefinite"/></circle>
-      <circle cx="680.4" cy="78.5" r="2.2" fill="#0d9488"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="0.75s" repeatCount="indefinite"/></circle><circle cx="680.4" cy="78.5" r="2.2" fill="none" stroke="#0d9488" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="0.75s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="0.75s" repeatCount="indefinite"/></circle>
-      <circle cx="666.6" cy="83.4" r="2.2" fill="#0d9488"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="1.50s" repeatCount="indefinite"/></circle><circle cx="666.6" cy="83.4" r="2.2" fill="none" stroke="#0d9488" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="1.50s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="1.50s" repeatCount="indefinite"/></circle>
-      <circle cx="735.6" cy="52.9" r="2.2" fill="#0d9488"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="2.25s" repeatCount="indefinite"/></circle><circle cx="735.6" cy="52.9" r="2.2" fill="none" stroke="#0d9488" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="2.25s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="2.25s" repeatCount="indefinite"/></circle>
-      <circle cx="583.8" cy="113.0" r="2.2" fill="#0d9488"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="3.00s" repeatCount="indefinite"/></circle><circle cx="583.8" cy="113.0" r="2.2" fill="none" stroke="#0d9488" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="3.00s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="3.00s" repeatCount="indefinite"/></circle>
+      <circle cx="721.8" cy="75.2" r="2.2" fill="#087969"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="0.00s" repeatCount="indefinite"/></circle><circle cx="721.8" cy="75.2" r="2.2" fill="none" stroke="#087969" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="0.00s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="0.00s" repeatCount="indefinite"/></circle>
+      <circle cx="680.4" cy="78.5" r="2.2" fill="#087969"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="0.75s" repeatCount="indefinite"/></circle><circle cx="680.4" cy="78.5" r="2.2" fill="none" stroke="#087969" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="0.75s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="0.75s" repeatCount="indefinite"/></circle>
+      <circle cx="666.6" cy="83.4" r="2.2" fill="#087969"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="1.50s" repeatCount="indefinite"/></circle><circle cx="666.6" cy="83.4" r="2.2" fill="none" stroke="#087969" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="1.50s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="1.50s" repeatCount="indefinite"/></circle>
+      <circle cx="735.6" cy="52.9" r="2.2" fill="#087969"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="2.25s" repeatCount="indefinite"/></circle><circle cx="735.6" cy="52.9" r="2.2" fill="none" stroke="#087969" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="2.25s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="2.25s" repeatCount="indefinite"/></circle>
+      <circle cx="583.8" cy="113.0" r="2.2" fill="#087969"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" begin="3.00s" repeatCount="indefinite"/></circle><circle cx="583.8" cy="113.0" r="2.2" fill="none" stroke="#087969" stroke-width="1"><animate attributeName="r" values="2;10" dur="2.6s" begin="3.00s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="3.00s" repeatCount="indefinite"/></circle>
     </g>
     <g mask="url(#sweepMask)">
       <rect x="440" y="14" width="66" height="200" fill="url(#sweep)">
@@ -240,12 +240,12 @@
   </g>
   <g fill="none" stroke="#64748b" stroke-width="1.2" opacity="0.75"><path d="M 16 26 V 16 H 26"/><path d="M 934 16 H 944 V 26"/><path d="M 16 222 V 232 H 26"/><path d="M 934 232 H 944 V 222"/></g>
   <g transform="translate(46, 54)">
-    <circle cx="5" cy="-4" r="4" fill="#0d9488">
+    <circle cx="5" cy="-4" r="4" fill="#087969">
       <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="18" y="1" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="600" fill="#0d9488" letter-spacing="1.8">@AQUASIMP  ·  JAMUI, IN</text>
+    <text x="18" y="1" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="600" fill="#087969" letter-spacing="1.8">@AQUASIMP  ·  JAMUI, IN</text>
     <text x="-2" y="64" font-family="ui-sans-serif, -apple-system, 'Segoe UI', system-ui, Arial, sans-serif" font-size="56" font-weight="800" fill="#111827" letter-spacing="-2">Anurag Anand</text>
-    <rect x="383" y="25" width="3" height="42" fill="#0d9488">
+    <rect x="383" y="25" width="3" height="42" fill="#087969">
       <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.1s" repeatCount="indefinite"/>
     </rect>
     <text x="0" y="102" font-family="ui-sans-serif, -apple-system, 'Segoe UI', system-ui, Arial, sans-serif" font-size="19" font-weight="400" fill="#526071">Java &amp; Python backends, applied ML, and</text>

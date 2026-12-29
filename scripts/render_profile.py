@@ -1,7 +1,7 @@
 """Generate dual-theme animated SVG panels for the aquasimp GitHub profile README.
 
 Pure SVG + SMIL animations only (no scripts, no external fetches), so GitHub renders
-and animates every panel directly inside <picture> tags.
+each panel directly inside <picture> tags.
 """
 
 from html import escape
@@ -46,10 +46,10 @@ THEMES = {
         "ink": "#111827",
         "muted": "#526071",
         "dim": "#64748b",
-        "accent": "#0d9488",
+        "accent": "#087969",
         "accent_soft": "#ccfbf1",
         "accent_dim": "#e6faf7",
-        "amber": "#d97706",
+        "amber": "#994b05",
         "amber_soft": "#fef3c7",
         "wire_low": "#b8c7d4",
         "wire_mid": "#4c959b",
@@ -255,205 +255,60 @@ def build_hero(theme_name: str, t: dict) -> None:
     save_svg(f"hero-{theme_name}.svg", w, h, "Anurag Anand (@aquasimp) — Java, Python backends and applied ML", defs, body, t)
 
 
-def build_invictus(theme_name: str, t: dict) -> None:
-    """Animated revision-bound judging pipeline: rev 1 scores stay locked when rev 2 arrives."""
-    w, h = 960, 140
-    defs = (
-        f'  <linearGradient id="invGlow" x1="0" y1="0" x2="1" y2="0">\n'
-        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.08"/>\n'
-        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>\n'
-        f'  </linearGradient>'
-    )
+def build_compact_hero(name: str, t: dict) -> None:
+    defs, mesh = hero_terrain_mesh(t)
     body = (
-        f'  <rect width="380" height="{h}" fill="url(#invGlow)"/>\n'
-        f'  <line x1="406" y1="22" x2="406" y2="{h - 22}" stroke="{t["border"]}" stroke-dasharray="3 4"/>\n'
-        f'  <g transform="translate(36, 46)">\n'
-        f'    <text x="0" y="-14" font-family="{MONO}" font-size="11" fill="{t["accent"]}" letter-spacing="1.4">01 · EVENT ENGINE</text>\n'
-        f'    <text x="0" y="22" font-family="{SANS}" font-size="36" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">Invictus</text>\n'
-        f'    <text x="0" y="48" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">Java 21 · Spring Boot · H2 · React</text>\n'
-        f'    <text x="0" y="70" font-family="{SANS}" font-size="13.5" fill="{t["muted"]}">Row-locked seats &amp; versioned judging.</text>\n'
-        f'  </g>\n'
-        # Right interactive diagram: rev 1 -> packet -> rev 2 -> PUBLISH gate
-        f'  <g transform="translate(442, 26)">\n'
-        # Connector line rev1 -> rev2
-        f'    <line x1="126" y1="44" x2="196" y2="44" stroke="{t["border"]}" stroke-width="2" stroke-dasharray="5 5">\n'
-        f'      <animate attributeName="stroke-dashoffset" values="20;0" dur="1.4s" repeatCount="indefinite"/>\n'
-        f'    </line>\n'
-        # Connector line rev2 -> publish
-        f'    <line x1="336" y1="44" x2="394" y2="44" stroke="{t["accent"]}" stroke-width="2" stroke-dasharray="5 5">\n'
-        f'      <animate attributeName="stroke-dashoffset" values="20;0" dur="1.4s" repeatCount="indefinite"/>\n'
-        f'    </line>\n'
-        # Moving packet dot rev1 -> rev2
-        f'    <circle r="4" cy="44" fill="{t["amber"]}">\n'
-        f'      <animate attributeName="cx" values="126;196;196" keyTimes="0;0.55;1" dur="3.6s" repeatCount="indefinite"/>\n'
-        f'      <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.55;0.7" dur="3.6s" repeatCount="indefinite"/>\n'
-        f'    </circle>\n'
-        # Box 1: rev 1 (frozen scores)
-        f'    <rect x="0" y="6" width="126" height="76" rx="9" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.2"/>\n'
-        f'    <text x="14" y="27" font-family="{MONO}" font-size="11.2" font-weight="700" fill="{t["muted"]}">REV 1 · LOCKED</text>\n'
-        f'    <rect x="14" y="38" width="46" height="16" rx="4" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
-        f'    <text x="37" y="49" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t["ink"]}">J1: 8.2</text>\n'
-        f'    <rect x="66" y="38" width="46" height="16" rx="4" fill="{t["panel2"]}" stroke="{t["border"]}"/>\n'
-        f'    <text x="89" y="49" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t["ink"]}">J2: 7.4</text>\n'
-        f'    <text x="14" y="70" font-family="{MONO}" font-size="9.5" fill="{t["dim"]}">scores stay pinned</text>\n'
-        # Box 2: rev 2 (fresh panel reviews ticking in)
-        f'    <rect x="196" y="6" width="140" height="76" rx="9" fill="{t["panel"]}" stroke="{t["accent"]}" stroke-width="1.4">\n'
-        f'      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3.6s" repeatCount="indefinite"/>\n'
-        f'    </rect>\n'
-        f'    <text x="210" y="27" font-family="{MONO}" font-size="11.2" font-weight="700" fill="{t["accent"]}">REV 2 · CURRENT</text>\n'
-        f'    <g transform="translate(210, 41)">\n'
-        f'      <circle cx="7" cy="5" r="5" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.1"/>\n'
-        f'      <path d="M 4.5 5 L 6.3 7 L 9.5 3.3" fill="none" stroke="{t["accent"]}" stroke-width="1.4" stroke-linecap="round">\n'
-        f'        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.35;0.85;1" dur="3.6s" repeatCount="indefinite"/>\n'
-        f'      </path>\n'
-        f'      <text x="18" y="8.5" font-family="{MONO}" font-size="9.5" fill="{t["ink"]}">Judge 1 review</text>\n'
-        f'    </g>\n'
-        f'    <g transform="translate(210, 58)">\n'
-        f'      <circle cx="7" cy="5" r="5" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.1"/>\n'
-        f'      <path d="M 4.5 5 L 6.3 7 L 9.5 3.3" fill="none" stroke="{t["accent"]}" stroke-width="1.4" stroke-linecap="round">\n'
-        f'        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.55;0.65;0.85;1" dur="3.6s" repeatCount="indefinite"/>\n'
-        f'      </path>\n'
-        f'      <text x="18" y="8.5" font-family="{MONO}" font-size="9.5" fill="{t["ink"]}">Judge 2 review</text>\n'
-        f'    </g>\n'
-        # Box 3: PUBLISH gate
-        f'    <rect x="394" y="21" width="90" height="46" rx="9" fill="{t["accent_dim"]}" stroke="{t["ok"]}" stroke-width="1.4">\n'
-        f'      <animate attributeName="opacity" values="0.45;0.45;1;1;0.45" keyTimes="0;0.62;0.7;0.88;1" dur="3.6s" repeatCount="indefinite"/>\n'
-        f'    </rect>\n'
-        f'    <text x="439" y="42" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" fill="{t["ok"]}">PUBLISH</text>\n'
-        f'    <text x="439" y="57" text-anchor="middle" font-family="{MONO}" font-size="9" fill="{t["muted"]}">PDF + QR</text>\n'
-        f'    <text x="242" y="100" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{t["muted"]}">'
-        f'panel must cover every team&apos;s latest revision before publication</text>\n'
-        f'  </g>'
+        f'<g transform="translate(-45,4) scale(.53)">{mesh}</g>'
+        f'<text x="22" y="36" font-family="{MONO}" font-weight="600" font-size="15" fill="{t["accent"]}">@AQUASIMP</text>'
+        f'<text x="21" y="78" font-family="{SANS}" font-size="32" font-weight="800" letter-spacing="-1" fill="{t["ink"]}">Anurag Anand</text>'
+        f'<text x="22" y="109" font-family="{SANS}" font-size="17" fill="{t["muted"]}">Java · Python · Applied ML</text>'
     )
-    save_svg(f"invictus-{theme_name}.svg", w, h, "Invictus — revision-bound judging workflow", defs, body, t)
+    save_svg(f"compact-{name}.svg", 440, 138, "Anurag Anand · Java, Python and applied ML", defs, body, t)
 
 
-def build_kaushalyuva(theme_name: str, t: dict) -> None:
-    """Animated Gorakhpur LP seat-reallocation flow: 500 requested, capped at 97 seats."""
-    w, h = 960, 140
-    defs = (
-        f'  <linearGradient id="kyGlow" x1="0" y1="0" x2="1" y2="0">\n'
-        f'    <stop offset="0%" stop-color="{t["amber"]}" stop-opacity="0.08"/>\n'
-        f'    <stop offset="100%" stop-color="{t["amber"]}" stop-opacity="0"/>\n'
-        f'  </linearGradient>'
-    )
-    body = (
-        f'  <rect width="380" height="{h}" fill="url(#kyGlow)"/>\n'
-        f'  <line x1="406" y1="22" x2="406" y2="{h - 22}" stroke="{t["border"]}" stroke-dasharray="3 4"/>\n'
-        f'  <g transform="translate(36, 46)">\n'
-        f'    <text x="0" y="-14" font-family="{MONO}" font-size="11" fill="{t["amber"]}" letter-spacing="1.4">02 · LP SOLVER · SIH 2026</text>\n'
-        f'    <text x="0" y="22" font-family="{SANS}" font-size="36" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">KaushalYuva</text>\n'
-        f'    <text x="0" y="48" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">Next.js · FastAPI · PuLP (CBC)</text>\n'
-        f'    <text x="0" y="70" font-family="{SANS}" font-size="13.5" fill="{t["muted"]}">Seat reallocation on synthetic pilot data.</text>\n'
-        f'  </g>\n'
-        f'  <g transform="translate(442, 24)">\n'
-        # Donor box
-        f'    <rect x="0" y="8" width="136" height="62" rx="9" fill="{t["panel"]}" stroke="{t["border"]}"/>\n'
-        f'    <text x="14" y="27" font-family="{MONO}" font-size="10.2" fill="{t["muted"]}">DONOR</text>\n'
-        f'    <text x="14" y="44" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">Retail Sales</text>\n'
-        f'    <text x="14" y="60" font-family="{MONO}" font-size="9.5" fill="{t["ok"]}">score 47 → 52 OK</text>\n'
-        # Animated flow path Donor -> Gate -> Target
-        f'    <line x1="136" y1="39" x2="348" y2="39" stroke="{t["border"]}" stroke-width="2" stroke-dasharray="6 6">\n'
-        f'      <animate attributeName="stroke-dashoffset" values="24;0" dur="1.5s" repeatCount="indefinite"/>\n'
-        f'    </line>\n'
-        # Traveling seat particle stopping at cap gate
-        f'    <circle cy="39" r="4.5" fill="{t["amber"]}">\n'
-        f'      <animate attributeName="cx" values="140;242;344" dur="2.6s" repeatCount="indefinite"/>\n'
-        f'      <animate attributeName="fill" values="{t["amber"]};{t["amber"]};{t["accent"]}" dur="2.6s" repeatCount="indefinite"/>\n'
-        f'    </circle>\n'
-        # Strict cap gate in the middle
-        f'    <rect x="200" y="2" width="86" height="74" rx="8" fill="{t["amber_soft"]}" stroke="{t["amber"]}" stroke-width="1.4"/>\n'
-        f'    <text x="243" y="21" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{t["amber"]}">CAP GATE</text>\n'
-        f'    <text x="243" y="46" text-anchor="middle" font-family="{SANS}" font-size="23" font-weight="800" fill="{t["ink"]}">97</text>\n'
-        f'    <text x="243" y="62" text-anchor="middle" font-family="{MONO}" font-size="9" fill="{t["muted"]}">of 500 req</text>\n'
-        # Target box
-        f'    <rect x="348" y="8" width="136" height="62" rx="9" fill="{t["panel"]}" stroke="{t["accent"]}"/>\n'
-        f'    <text x="362" y="27" font-family="{MONO}" font-size="10.2" fill="{t["accent"]}">TARGET</text>\n'
-        f'    <text x="362" y="44" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{t["ink"]}">Solar PV</text>\n'
-        f'    <text x="362" y="60" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">deficit 711</text>\n'
-        # Horizontal ratio progress bar cleanly above its label
-        f'    <rect x="0" y="84" width="484" height="7" rx="3.5" fill="{t["panel2"]}"/>\n'
-        f'    <rect x="0" y="84" width="94" height="7" rx="3.5" fill="{t["accent"]}">\n'
-        f'      <animate attributeName="width" values="0;94;94" keyTimes="0;0.45;1" dur="3.8s" repeatCount="indefinite" '
-        f'calcMode="spline" keySplines="0.2 0.8 0.2 1;0 0 1 1"/>\n'
-        f'    </rect>\n'
-        f'    <line x1="94" y1="81" x2="94" y2="94" stroke="{t["amber"]}" stroke-width="2"/>\n'
-        f'    <text x="0" y="105" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">97 / 500 seats transferred  ·  donor gap ratio ≤ 0.05</text>\n'
-        f'  </g>'
-    )
-    save_svg(f"kaushalyuva-{theme_name}.svg", w, h, "KaushalYuva — Gorakhpur LP transfer capped at 97 of 500 seats", defs, body, t)
+def label(x: int, y: int, text: str, color: str, size: int = 22, anchor: str = "middle") -> str:
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{SANS}" '
+            f'font-size="{size}" font-weight="600" fill="{color}">{escape(text)}</text>')
 
 
-def build_depthwizard(theme_name: str, t: dict) -> None:
-    """Animated LiDAR profile sweep and MedAE reduction bars (8.10 m -> 2.23 m on 20 DC crops)."""
-    w, h = 960, 140
-    # Cross-section sample taken straight from row 5 of HEIGHTS (normalized into plot box)
-    row = HEIGHTS[5]
-    lidar_pts = " ".join(f"{j * 16.5:.1f},{72 - val * 0.26:.1f}" for j, val in enumerate(row))
-    area_pts = f"0,72 {lidar_pts} 231,72"
-    defs = (
-        f'  <linearGradient id="dwGlow" x1="0" y1="0" x2="1" y2="0">\n'
-        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.09"/>\n'
-        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>\n'
-        f'  </linearGradient>\n'
-        f'  <linearGradient id="dwFill" x1="0" y1="0" x2="0" y2="1">\n'
-        f'    <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.28"/>\n'
-        f'    <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0.02"/>\n'
-        f'  </linearGradient>\n'
-        f'  <clipPath id="dwPlot"><rect x="0" y="0" width="232" height="84" rx="6"/></clipPath>'
-    )
-    body = (
-        f'  <rect width="380" height="{h}" fill="url(#dwGlow)"/>\n'
-        f'  <line x1="406" y1="22" x2="406" y2="{h - 22}" stroke="{t["border"]}" stroke-dasharray="3 4"/>\n'
-        f'  <g transform="translate(36, 46)">\n'
-        f'    <text x="0" y="-14" font-family="{MONO}" font-size="11" fill="{t["accent"]}" letter-spacing="1.4">03 · ISRO / SAC · SIH 2026</text>\n'
-        f'    <text x="0" y="22" font-family="{SANS}" font-size="36" font-weight="800" fill="{t["ink"]}" letter-spacing="-1">DepthWizard</text>\n'
-        f'    <text x="0" y="48" font-family="{MONO}" font-size="12.5" fill="{t["muted"]}">PyTorch · DINOv2-S · FastAPI · Three.js</text>\n'
-        f'    <text x="0" y="70" font-family="{SANS}" font-size="13.5" fill="{t["muted"]}">Single-view heights &amp; 3D terrain viewer.</text>\n'
-        f'  </g>\n'
-        # Right half: elevation cross-section + MedAE comparison bars
-        f'  <g transform="translate(442, 24)">\n'
-        f'    <rect x="0" y="2" width="232" height="84" rx="8" fill="{t["panel"]}" stroke="{t["border"]}"/>\n'
-        f'    <g clip-path="url(#dwPlot)">\n'
-        f'      <line x1="0" y1="20" x2="232" y2="20" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="2 3"/>\n'
-        f'      <line x1="0" y1="46" x2="232" y2="46" stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="2 3"/>\n'
-        f'      <line x1="0" y1="72" x2="232" y2="72" stroke="{t["grid"]}" stroke-width="1"/>\n'
-        f'      <polygon points="{area_pts}" fill="url(#dwFill)"/>\n'
-        f'      <polyline points="{lidar_pts}" fill="none" stroke="{t["accent"]}" stroke-width="2.2" stroke-linejoin="round"/>\n'
-        # Moving elevation scan cursor
-        f'      <line y1="2" y2="86" stroke="{t["amber"]}" stroke-width="1.5" opacity="0.8">\n'
-        f'        <animate attributeName="x1" values="6;226;6" dur="4.8s" repeatCount="indefinite"/>\n'
-        f'        <animate attributeName="x2" values="6;226;6" dur="4.8s" repeatCount="indefinite"/>\n'
-        f'      </line>\n'
-        f'    </g>\n'
-        f'    <text x="116" y="102" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">'
-        f'row 5 · PHL_4517 tile (0–20.4 m)</text>\n'
-        # Animated MedAE bars (20 DC test crops)
-        f'    <g transform="translate(258, 8)">\n'
-        f'      <text x="0" y="6" font-family="{MONO}" font-size="10" fill="{t["muted"]}" letter-spacing="0.8">MEDAE · 20 DC CROPS</text>\n'
-        f'      <text x="0" y="28" font-family="{MONO}" font-size="10.5" fill="{t["muted"]}">base zero-shot</text>\n'
-        f'      <text x="226" y="28" text-anchor="end" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{t["ink"]}">8.10 m</text>\n'
-        f'      <rect x="0" y="34" width="226" height="10" rx="5" fill="{t["panel2"]}"/>\n'
-        f'      <rect x="0" y="34" width="226" height="10" rx="5" fill="{t["bar_old"]}"/>\n'
-        f'      <text x="0" y="62" font-family="{MONO}" font-size="10.5" fill="{t["accent"]}">v1.1.0 best</text>\n'
-        f'      <text x="226" y="62" text-anchor="end" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{t["accent"]}">2.23 m</text>\n'
-        f'      <rect x="0" y="68" width="226" height="10" rx="5" fill="{t["panel2"]}"/>\n'
-        f'      <rect x="0" y="68" width="62" height="10" rx="5" fill="{t["accent"]}">\n'
-        f'        <animate attributeName="width" values="226;62;62" keyTimes="0;0.42;1" dur="4.2s" repeatCount="indefinite" '
-        f'calcMode="spline" keySplines="0.2 0.8 0.2 1;0 0 1 1"/>\n'
-        f'      </rect>\n'
-        f'      <text x="0" y="94" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">RMSE 5.88 m · 670,820 valid px</text>\n'
-        f'    </g>\n'
-        f'  </g>'
-    )
-    save_svg(f"depthwizard-{theme_name}.svg", w, h, "DepthWizard — 20 DC crops MedAE 8.10 m to 2.23 m", defs, body, t)
+def build_flow(name: str, t: dict, project: str, steps: list[str], accent: str) -> None:
+    """Three short labels fit a phone without zooming. The arrows also work without motion."""
+    parts = []
+    for i, step in enumerate(steps):
+        x = 12 + 204 * i
+        parts.append(
+            f'<rect x="{x}" y="14" width="168" height="64" rx="11" fill="{t["panel"]}" '
+            f'stroke="{accent if i == 1 else t["border"]}" stroke-width="1.6"/>'
+        )
+        parts.append(label(x + 84, 54, step, accent if i == 1 else t["ink"], 23))
+        if i < 2:
+            parts.append(
+                f'<path d="M{x+174} 46 h23 l-7 -7 m7 7 l-7 7" stroke="{accent}" '
+                f'stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+    save_svg(f"{project}-{name}.svg", 600, 92, " → ".join(steps), "", "\n".join(parts), t)
+
+
+def build_comparison(name: str, t: dict) -> None:
+    # Common zero origin. Both bar lengths are proportional to median absolute error.
+    parts = []
+    for y, title, value, color in [(33, "Base", 8.10, t["bar_old"]), (77, "Tuned", 2.23, t["accent"])]:
+        width = 340 * value / 8.10
+        parts.extend([
+            label(25, y + 8, title, t["ink"], 24, "start"),
+            f'<rect x="126" y="{y-10}" width="340" height="20" rx="5" fill="{t["panel2"]}"/>',
+            f'<rect x="126" y="{y-10}" width="{width:.2f}" height="20" rx="5" fill="{color}"/>',
+            label(576, y + 8, f"{value:.2f} m", t["ink"], 24, "end"),
+        ])
+    save_svg(f"depthwizard-{name}.svg", 600, 110, "Median absolute error on 20 DC crops", "", "\n".join(parts), t)
 
 
 if __name__ == "__main__":
     ASSETS.mkdir(parents=True, exist_ok=True)
     for name, palette in THEMES.items():
         build_hero(name, palette)
-        build_invictus(name, palette)
-        build_kaushalyuva(name, palette)
-        build_depthwizard(name, palette)
-    print(f"Generated 8 animated SVGs in {ASSETS}")
+        build_compact_hero(name, palette)
+        build_flow(name, palette, "invictus", ["New revision", "All reviews", "Publish"], palette["accent"])
+        build_flow(name, palette, "kaushalyuva", ["Request 500", "5% limit", "Move 97"], palette["amber"])
+        build_comparison(name, palette)
+    print(f"Generated 10 SVGs in {ASSETS}")
