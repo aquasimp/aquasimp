@@ -31,7 +31,7 @@ DepthWizard turns a single aerial image into a 3D surface. On **20 Washington, D
 </picture>
 
 PyTorch · FastAPI · Three.js<br>
-[Run a sample](https://github.com/aquasimp/depthwizard#try-a-sample) · [Inspect the metrics](https://github.com/aquasimp/depthwizard/blob/master/artifacts/v1.1.0/metrics_v1.1.0.json)
+[Explore the 3D preview](https://depthwizardd.vercel.app/) · [Run the model locally](https://github.com/aquasimp/depthwizard#try-a-sample) · [Inspect the metrics](https://github.com/aquasimp/depthwizard/blob/master/artifacts/v1.1.0/metrics_v1.1.0.json)
 
 <details>
 <summary>Compare a separate Philadelphia prediction with LiDAR</summary>
@@ -54,7 +54,7 @@ Next.js · FastAPI · PuLP<br>
 
 ### More projects
 
-- [NexusAI](https://github.com/aquasimp/NexusAI) simulates failures across nine services so you can compare a diagnosis with the fault that caused it.
+- [NexusAI](https://github.com/aquasimp/NexusAI) simulates failures across nine services so you can compare a diagnosis with the fault that caused it. [See the 27-episode benchmark](https://github.com/aquasimp/NexusAI#reproduce-a-benchmark).
 - [Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper) traces Python callers and tests before you change a function.
 - [Hazri](https://github.com/aquasimp/hazri) checks signed Android attendance submissions and routes ambiguous cases to a teacher.
 - [GoldenHour](https://github.com/aquasimp/goldenhour) turns synthetic payment evidence into draft reports using AWS Step Functions.
