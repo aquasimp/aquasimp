@@ -1,61 +1,52 @@
 <picture>
-  <source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/profile/compact-light.svg">
-  <source media="(max-width: 700px)" srcset="./assets/profile/compact-dark.svg">
+  <source media="(max-width: 930px) and (prefers-color-scheme: light)" srcset="./assets/profile/compact-light.svg">
+  <source media="(max-width: 930px)" srcset="./assets/profile/compact-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile/hero-light.svg">
-  <img src="./assets/profile/hero-dark.svg" width="100%" alt="Anurag Anand · Java and Python backends, applied ML and tools built so you can check the math">
+  <img src="./assets/profile/hero-dark.svg" width="100%" alt="Anurag Anand · Backend systems and developer tools · Java and Python">
 </picture>
 
-I'm Anurag, a developer in Jamui, India. I build Java and Python backends and work on applied ML. I like questions I can turn into tests. What happens to a judge’s score when a team edits its entry? How far off is a height estimate from a single image?
+I’m Anurag from Jamui, India. I like questions I can turn into tests. Here’s one from my checkout simulator. **Can a harmless release trick the system into recommending a rollback?**
 
-[Email](mailto:anicondilyaa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/anicondilya/) · [Try the seat planner](https://kaushalyuva.vercel.app/scenarios?preset=rec01)
+[Email](mailto:anicondilyaa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/anicondilya/) · [3D terrain](https://depthwizardd.vercel.app/) · [Seat planner](https://kaushalyuva.vercel.app/scenarios?preset=rec01)
 
-### [Invictus](https://github.com/aquasimp/Invictus) · Hackathon judging
+### [NexusAI](https://github.com/aquasimp/NexusAI) · Diagnosing outages
 
-A team can edit its entry after a judge scores it. Invictus keeps the old scores with the original revision and blocks publication until every judge reviews the latest one.
+I replayed **108 synthetic episodes** across nine simulated services. When the rules could see older deployments, they identified **12 of 12 failed releases**, up from 7.
+
+Then I added a misleading release signal to 12 database slowdowns. The rules blamed the release **all 12 times**. I’d want a second piece of evidence before recommending a rollback.
+
+[Read the experiment](https://github.com/aquasimp/aquasimp/tree/main/notes/incident-replay) · [Inspect every episode](https://github.com/aquasimp/aquasimp/blob/main/notes/incident-replay/episodes.csv) · [Run the simulator](https://github.com/aquasimp/NexusAI#run-it)
+
+### [Invictus](https://github.com/aquasimp/Invictus) · Two people, one team seat
+
+Two students try to take the last spot on a hackathon team. In this Java 21 and Spring Boot app, each request locks the event row before checking capacity. Only one joins. The trade-off is that **unrelated teams also wait on that lock**.
+
+[See the race test](https://github.com/aquasimp/Invictus/blob/ab581b4ad7bfc0ae151ca669ea548cc4a18fa863/src/test/java/college/invictus/PrivateEventTest.java#L179-L211) · [Follow the transaction](https://github.com/aquasimp/Invictus/blob/ab581b4ad7bfc0ae151ca669ea548cc4a18fa863/src/main/java/college/invictus/service/PeopleService.java#L239-L247) · [Inspect the lock](https://github.com/aquasimp/Invictus/blob/ab581b4ad7bfc0ae151ca669ea548cc4a18fa863/src/main/java/college/invictus/service/EventGate.java#L20-L39)
+
+### [Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper) · Which tests reach a function?
+
+My Python call graph could find `e = Engine()` but lost track of `e.tick()`. I prototyped a way to follow those local variables and compared the predictions with what actually ran in two pytest suites.
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/invictus-light.svg">
-  <img src="./assets/profile/invictus-dark.svg" width="600" alt="New revision → collect fresh reviews from every judge → publish">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/recall-light.svg">
+  <img src="./assets/profile/recall-dark.svg" width="600" alt="Share of observed test and function pairs found. NexusAI rose from 23.9% to 51.8%. The mapper’s own suite rose from 62.7% to 77.6%.">
 </picture>
 
-Java 21 · Spring Boot · H2 · React<br>
-[Run locally](https://github.com/aquasimp/Invictus#set-up-the-first-admin) · [Read the revision test](https://github.com/aquasimp/Invictus/blob/main/src/test/java/college/invictus/EventWorkflowTest.java#L100-L124) · [Publication rules](https://github.com/aquasimp/Invictus/blob/main/src/main/java/college/invictus/service/PublicationService.java)
+The prototype found **61 more connections** in NexusAI and **80 more** in the mapper. It still missed 105 in NexusAI alone. I’d use it to prioritize tests and keep running the full suite.
 
-### [DepthWizard](https://github.com/aquasimp/depthwizard) · Aerial height estimation
+[See the misses](https://github.com/aquasimp/aquasimp/tree/main/notes/test-selection) · [Read the prototype](https://github.com/aquasimp/aquasimp/blob/main/notes/test-selection/receivers.py) · [Try the CLI](https://github.com/aquasimp/blast-radius-mapper#install-and-run)
 
-DepthWizard turns a single aerial image into a 3D surface. On **20 Washington, DC test crops**, median absolute error fell from **8.10 m to 2.23 m** after fine-tuning. The tuned model’s RMSE was 5.88 m across 670,820 valid pixels.
+### More work
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/depthwizard-light.svg">
-  <img src="./assets/profile/depthwizard-dark.svg" width="600" alt="Median absolute error on the DC test set, base 8.10 m and fine-tuned 2.23 m">
-</picture>
-
-PyTorch · FastAPI · Three.js<br>
-[Explore the 3D preview](https://depthwizardd.vercel.app/) · [Run the model locally](https://github.com/aquasimp/depthwizard#try-a-sample) · [Inspect the metrics](https://github.com/aquasimp/depthwizard/blob/master/artifacts/v1.1.0/metrics_v1.1.0.json)
+- [DepthWizard](https://github.com/aquasimp/depthwizard) estimates terrain height from a single image. On 20 Washington, DC crops, median absolute error fell from **8.10 m to 2.23 m** after fine-tuning. [Saved metrics](https://github.com/aquasimp/depthwizard/blob/master/artifacts/v1.1.0/metrics_v1.1.0.json) · [Browser preview](https://depthwizardd.vercel.app/) (illustrative)
+- [Hazri](https://github.com/aquasimp/hazri) checks signed attendance submissions on a Spring Boot server and lets teachers review ambiguous readings. [Walkthrough](https://github.com/aquasimp/hazri/blob/main/docs/DEMO_SCRIPT.md)
+- [KaushalYuva](https://github.com/aquasimp/kaushalyuva) models a training seat transfer. In the [synthetic example](https://kaushalyuva.vercel.app/scenarios?preset=rec01), the district can move only **97 of 500** requested seats under a 5% shortfall limit.
 
 <details>
-<summary>Compare a separate Philadelphia prediction with LiDAR</summary>
+<summary>Where the header comes from</summary>
 
-![LiDAR reference alongside the v1.1.0 prediction for a Philadelphia tile, both on a 0–40 m scale](./assets/depth-comparison.webp)
+The mesh uses 15 × 15 height samples from a separate DepthWizard prediction for Philadelphia. The comparison below shows the LiDAR reference and the prediction on the same scale.
+
+![Philadelphia tile shown as a LiDAR reference and a model prediction, on a 0–40 m scale](./assets/depth-comparison.webp)
 
 </details>
-
-### [KaushalYuva](https://github.com/aquasimp/kaushalyuva) · Training seat allocation
-
-In a synthetic Gorakhpur scenario, moving 500 seats from retail to solar installation would leave too few retail trainees. A 5% limit on the retail shortfall caps the transfer at **97 seats**. Change the limit in the browser to see the trade-off.
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile/kaushalyuva-light.svg">
-  <img src="./assets/profile/kaushalyuva-dark.svg" width="600" alt="Request 500 seats → limit the retail deficit to 5% → move 97 seats">
-</picture>
-
-Next.js · FastAPI · PuLP<br>
-[Try the simulation](https://kaushalyuva.vercel.app/scenarios?preset=rec01) · [Read the Python solver](https://github.com/aquasimp/kaushalyuva/blob/main/ml/seat_reallocation_solver.py)
-
-### More projects
-
-- [NexusAI](https://github.com/aquasimp/NexusAI) simulates failures across nine services so you can compare a diagnosis with the fault that caused it. [See the 27-episode benchmark](https://github.com/aquasimp/NexusAI#reproduce-a-benchmark).
-- [Blast Radius Mapper](https://github.com/aquasimp/blast-radius-mapper) traces Python callers and tests before you change a function.
-- [Hazri](https://github.com/aquasimp/hazri) checks signed Android attendance submissions and routes ambiguous cases to a teacher.
-- [GoldenHour](https://github.com/aquasimp/goldenhour) turns synthetic payment evidence into draft reports using AWS Step Functions.
-- [Xencia](https://github.com/aquasimp/Xencia) tracks expenses offline in Flutter and stores every amount in integer paise.
