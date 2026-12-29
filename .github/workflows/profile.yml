@@ -1,0 +1,43 @@
+name: Profile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Rebuild profile artwork
+        run: python scripts/render_profile.py
+      - name: Verify committed artwork matches the renderer
+        run: |
+          git diff --exit-code -- assets/profile
+          test -z "$(git ls-files --others --exclude-standard -- assets/profile)"
+      - name: Check README images in both themes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          from xml.etree import ElementTree
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          images = re.findall(r'(?:src|srcset)="(\./assets/[^"]+)"|!\[.*?\]\((\./assets/[^)]+)\)', readme)
+          paths = {Path(html or markdown) for html, markdown in images}
+          for path in paths:
+              assert path.is_file() and path.stat().st_size, f"Missing image: {path}"
+              if path.suffix == ".svg":
+                  ElementTree.parse(path)
+          for svg in Path("assets/profile").glob("*.svg"):
+              assert svg in paths, f"Unused panel: {svg}"
+          PY
